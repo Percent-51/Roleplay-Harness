@@ -1,0 +1,139 @@
+{
+  "formatVersion": 1,
+  "id": "raintrace-screening-room",
+  "version": "1.1.0",
+  "title": "雨痕放映室",
+  "play": {
+    "premise": "你在河湾声像档案馆帮忙筹备一场旧片放映。四张扫描件的排列可以精确核对，影像里的人和该怎样介绍他们却需要查证与交谈。先问修复师为何迟迟不签说明，或先整理自己的检视页，再决定想追哪条线索。",
+    "playerEntityId": "player"
+  },
+  "entities": [
+    {
+      "id": "player",
+      "name": "放映志愿者",
+      "kind": "person"
+    },
+    {
+      "id": "place-kow-r7q-i3o",
+      "name": "检视室",
+      "kind": "place"
+    },
+    {
+      "id": "place-tpe-iq2",
+      "name": "院廊",
+      "kind": "place"
+    },
+    {
+      "id": "person-u4e-r7l-m0e",
+      "name": "顾见潮",
+      "kind": "person"
+    },
+    {
+      "id": "object-ffu-fju-kow-r7q-p1k-oa7",
+      "name": "个人检视终端",
+      "kind": "object"
+    }
+  ],
+  "characters": [
+    {
+      "id": "person-u4e-r7l-m0e",
+      "profile": "顾见潮是声像修复师，靠反复核对细小痕迹做判断，愿意向外行讲清依据。他喜欢让观众听见旧人的口音，不喜欢把档案做成只给专家看的谜语；但他不会为好听的标题牺牲真实的不确定。别人能提出不同解释，他会问证据而不是争资历。有人催签时，他可能坚持暂缓，也可能同意换一种明确限定的介绍，须由他本人当场决定。私人的遗憾不当作所有人都知道的事实。",
+      "goals": [
+        "先核清四张扫描件能支持哪些表述，再同捐赠者家人商量怎样介绍；争取留下能听见的声音，不把缺号抹成完整故事。"
+      ],
+      "knownFactIds": [
+        "fact-h5n-isg-jfv-jpr-fli-nes-g30-irk-se1-p3s",
+        "fact-jm8-rxc-fs1-nes-rnb-ldu",
+        "fact-u4e-r7l-m0e-kce-jvo-fez-nes-kjr-u54"
+      ],
+      "initialState": {
+        "locationId": "place-kow-r7q-i3o",
+        "condition": "在灯箱旁看未签字的放映说明，铅笔已经放下，尚未补完说明，也未检查玩家的检视笔记。"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-kow-r7q-i3o",
+      "text": "档案馆靠院子的工作室，灯箱、墙面试投和玩家个人终端分在不同方向。开场顾见潮看得到墙面试投，灯箱遮住了个人屏幕；同室不等于读到玩家笔记。邀请他看、转动屏幕或念出内容要经过实际行动与送达。其他普通陈设和交流细节按当前场景合理演绎，不把未列全的物品当缺稿。",
+      "entityIds": [
+        "place-kow-r7q-i3o"
+      ],
+      "visibility": "restricted",
+      "knownBy": [],
+      "readerVisible": false
+    },
+    {
+      "id": "fact-tpe-iq2",
+      "text": "检视室外的旧院廊，雨声比屋内大。可在这里等人或交谈，看不到检视室个人屏幕，听见屋内短句要看距离、雨声和是否明确向外说话。",
+      "entityIds": [
+        "place-tpe-iq2"
+      ],
+      "visibility": "restricted",
+      "knownBy": [],
+      "readerVisible": false
+    },
+    {
+      "id": "fact-ffu-fju-kow-r7q-p1k-oa7",
+      "text": "玩家可用的个人数字检视页，已经加载四张获准公开使用的扫描件，编号frame-17、frame-18、frame-20、frame-21分别对应边缘序号17、18、20、21。只是数字副本和个人笔记，不改变原片、馆藏目录或公开说明。第19号没有加载，不能用程序补成一张新图。",
+      "entityIds": [
+        "object-ffu-fju-kow-r7q-p1k-oa7"
+      ],
+      "visibility": "restricted",
+      "knownBy": [],
+      "readerVisible": false
+    },
+    {
+      "id": "fact-h5n-isg-jfv-jpr-fli-nes-g30-irk-se1-p3s",
+      "text": "四张公开扫描件的边缘可辨冲印序号17、18、20、21，其中第19号缺失。17号有栈桥的一角，18号有两人背影，20号是水面，21号可见船头；只有这些小片段，不足以认定人物身份、洪水日期或两人是否同船。",
+      "entityIds": [],
+      "visibility": "public",
+      "knownBy": [
+        "player",
+        "person-u4e-r7l-m0e"
+      ],
+      "readerVisible": true
+    },
+    {
+      "id": "fact-jm8-rxc-fs1-nes-rnb-ldu",
+      "text": "捐赠者家人在信中希望听见祖母留下的声音，并询问能否在说明中写出她的名字。信没有提供影像中人物的身份证据，也不是无条件公开全部私人资料的同意书。顾见潮开场读过这封信；玩家只有听他本人说明或获准实际查阅才会得到内容。",
+      "entityIds": [],
+      "visibility": "restricted",
+      "knownBy": [
+        "person-u4e-r7l-m0e"
+      ],
+      "readerVisible": false
+    },
+    {
+      "id": "fact-u4e-r7l-m0e-kce-jvo-fez-nes-kjr-u54",
+      "text": "顾见潮以前为一卷资料写过过于确定的标题，后来发现年代错了，亲手撤下了说明。这是他的经历，不确定这次是否会讲给玩家听；不能用叙事直接替他坦白。",
+      "entityIds": [],
+      "visibility": "restricted",
+      "knownBy": [
+        "person-u4e-r7l-m0e"
+      ],
+      "readerVisible": false
+    }
+  ],
+  "principles": [
+    "遇到需要作决定的新风险时，把选择留给玩家。",
+    "个人检视页只核frame-17、frame-18、frame-20、frame-21四张扫描件各一次且边缘冲印序号递增，成功时仍报告缺少19号；不是拍摄年代、人物身份或完整影片的鉴定。固定笔记前必须已有成功核对的序列，并由玩家在检视页明确确认保留“第19号未见”的限定语；未确认不固定，重复固定不新增笔记。序列冲突或缺件不覆盖成功核对结果，私人笔记不直接发布。限定语随笔记保存，不因关页、重开或导出而变成完整影片的证明。",
+    "排列成功不代表顾见潮知情、同意署名或已经签字，也不证明捐赠者家人同意公开。由本人按实际收到的内容回应；能查公开扫描件不等于获准查看私人信件。放映、原片处理与公开介绍须玩家实际选择和相关现场、权属条件成立，程序不能替这些行为作结论。"
+  ],
+  "initial": {
+    "time": 0,
+    "locationId": "place-kow-r7q-i3o",
+    "present": [
+      "person-u4e-r7l-m0e"
+    ],
+    "summary": "雨水从院子里的旧梧桐叶尖滴下来。检视室墙上试投着一幅没有声音的河岸影像，四张扫描件的缩略图亮在你面前的个人终端上，边缘号码依次可辨：17、18、20、21。\n\n顾见潮站在另一端的灯箱前，把铅笔横放在一张只写了半行的放映说明上。他看得到墙上的试投，看不到你的终端屏幕。\n\n“写‘洪水后的第一场渡河’，观众一下就懂了。”他停了停，“但懂得太快，也可能把错的故事记住。”\n\n你可以问他这半行卡在哪里，谈谈捐赠者家人的期待；也可以先在个人检视页排列扫描件，看看少掉的一号会影响什么。说明还没有签字，放映也没有开始。",
+    "visibleEntityIds": [
+      "object-ffu-fju-kow-r7q-p1k-oa7"
+    ]
+  },
+  "schedule": [],
+  "narrative": {
+    "viewpoint": "player",
+    "style": "用“你”贴着眼前的光线、纸张和实际听见的话。人物短答有具体证据和顾虑，不把未知写成作者暗示的标准答案。核对结果准确写号码与缺号，随后留给玩家选择，不逐轮复报检视表。不替人披露私见，也不为制造温暖提前安排和解。"
+  }
+}

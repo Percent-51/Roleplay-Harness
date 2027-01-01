@@ -1,0 +1,52 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author-token" content="__AUTHOR_TOKEN__">
+<title>人物工作稿</title>
+<link rel="stylesheet" href="/author-ui/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">B29 · 本机人物工作稿</p>
+    <h1>人物工作稿</h1>
+    <p class="notice">仅保存未应用候选，不修改原作品。</p>
+    <p class="notice">未保存编辑仅在当前页面保留，刷新或关闭会丢失。</p>
+    <p class="meta">来源：三人避雨 · 固定原创示例</p>
+    <p id="candidate" class="meta">候选身份读取中…</p>
+  </header>
+  <section class="grid" aria-label="人物工作稿">
+    <form id="editor" autocomplete="off">
+      <label for="person">选择人物</label>
+      <select id="person" name="person"></select>
+      <p class="current"><span>当前已保存动机</span><strong id="current-motive"></strong></p>
+      <p id="edit-state" class="meta" role="status">已保存</p>
+      <label for="motive">新的动机</label>
+      <textarea id="motive" name="motive" rows="5" required></textarea>
+      <p class="hint">保存为新候选；父候选和固定源不会被覆盖。中文、引号、换行按原文保留。</p>
+      <div class="actions"><button id="save" type="submit">保存新候选</button><button id="export" type="button" disabled>导出已保存候选</button><button id="discard" type="button" disabled>放弃当前未保存编辑</button></div>
+      <p class="hint">“放弃”只清除当前人物在本页的未保存文本，不改变磁盘候选、<br>不发送请求，也不影响其他人物的编辑。</p>
+      <p id="status" role="status" aria-live="polite">正在读取作者状态…</p>
+      <p id="export-status" class="meta" role="status" aria-live="polite">保存后可在本页导出完整候选包；导出不等于安装或试玩。</p>
+    </form>
+    <section id="impact" aria-label="职责材料影响">
+      <h2>已保存候选的职责材料影响</h2>
+      <p id="impact-note" class="hint">以下只反映最近一次成功保存的候选；本页未保存编辑尚未进入职责材料。</p>
+      <p id="impact-summary" class="meta">保存后显示实际投影差异。</p>
+      <div id="role-list"></div>
+      <p class="hint">这是维护者预览，不是角色 ACL、真实请求或可运行作品。crew 包含完整人物资料，不等于每个 NPC 硬隔离。四职责不是固定四次调用。</p>
+    </section>
+  </section>
+  <section class="pending" aria-labelledby="pending-title">
+    <h2 id="pending-title">本页待保存修改</h2>
+    <p id="pending-summary" class="meta">没有待保存修改。</p>
+    <div id="pending-list"></div>
+    <p class="hint">以下为当前页面缓冲与最近已保存文本的逐字对照；不是已应用作品、不是候选，也没有发送请求或推进修订。</p>
+  </section>
+  <footer><p>候选始终 applied:false。关闭本机服务不会改变已被你保存的候选文件。</p></footer>
+</main>
+<script type="module" src="/author-ui/app.js"></script>
+</body>
+</html>

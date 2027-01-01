@@ -1,0 +1,38 @@
+import { bindOriginalProxyCheckpointStop } from './proxy-lifecycle-connectors.mjs';
+import { readFileSync } from 'node:fs';
+import { readOriginalJobIdentity } from './private-job-transport.mjs';
+import { registerOriginalNormalHost } from './original-handle-registration.mjs';
+import { createNormalLifecycleCheckpointAuthority } from './normal-lifecycle-authority.mjs';
+import { bindOriginalNormalCheckpointStop } from './original-lifecycle-connectors.mjs';
+const fail=(code,message)=>Object.assign(new Error(message),{code});
+let installed,bootstrapProvider;
+/** Private fusion/bootstrap only. Original r4 scalar/Session and observer are not renderer inputs. */
+export function installOriginalNormalLifecycleUsage(usage){if(installed||bootstrapProvider)throw fail('NORMAL_USAGE_DUPLICATE','private normal usage already supplied');if(!usage||typeof usage.closeProcessAdmissionAndDrain!=='function'||typeof usage.assertCompleteOwnedProcessSet!=='function'||(typeof usage.connectCheckpoint!=='function'&&typeof usage.connectEarlyCheckpoint!=='function')||typeof usage.acceptOwnedStart!=='function'||typeof usage.assertTrustedOwner!=='function')throw new TypeError('original native checkpoint and process observer required');installed=usage;}
+/** Exact imported private provider is invoked only with original Electron/launch intent, never without capabilities. */
+export function installOriginalNormalLifecycleBootstrapProvider(provider){if(installed||bootstrapProvider)throw fail('NORMAL_USAGE_DUPLICATE','private normal usage already supplied');if(typeof provider!=='function')throw new TypeError('original private bootstrap provider required');bootstrapProvider=provider;}
+export function attachOriginalNormalMain({app,session,environment=process.env,usage:providedUsage}){
+ const file=environment.RPH_NORMAL_LIFECYCLE_INTENT;
+ if(file===undefined)return undefined;
+ const intent=JSON.parse(readFileSync(file,'utf8'));if(intent.contract!=='rph-normal-launch-intent/v1')throw fail('NORMAL_INTENT','private launch intent required');
+ if(providedUsage&&(installed||bootstrapProvider))throw fail('NORMAL_USAGE_DUPLICATE','explicit and installed original usage cannot both own main');
+ const usage=providedUsage??installed??bootstrapProvider?.({app,session,intent});
+ if(!usage||typeof usage.assertTrustedOwner!=='function'||typeof usage.closeProcessAdmissionAndDrain!=='function'||typeof usage.assertCompleteOwnedProcessSet!=='function'||typeof usage.acceptOwnedStart!=='function'||typeof usage.connectCheckpoint!=='function'&&typeof usage.connectEarlyCheckpoint!=='function')throw fail('NORMAL_USAGE_MISSING','explicit normal lifecycle needs original parameterized fusion owner');
+ const authority=usage.crossProcess?{externalLifecycle:usage.externalLifecycle,readFailureResult:error=>({primary:error,secondary:error.lifecycleDiagnosticErrors??[]})}:createNormalLifecycleCheckpointAuthority({lifecycleRoot:intent.lifecycleRoot,activeEnvironmentFile:intent.activeEnvironmentFile,assertTrustedOwner:usage.assertTrustedOwner});
+ const owner=usage.crossProcess?usage.lifecycleOwner:authority.attachOriginalLifecycle(intent.ticket);owner.assertManagedAdmission();
+ const checkpoint=typeof usage.connectEarlyCheckpoint==='function'?usage.connectEarlyCheckpoint({app,session,owner,externalLifecycle:authority.externalLifecycle,intent}):usage.connectCheckpoint({app,session,owner,externalLifecycle:authority.externalLifecycle});
+ if(!checkpoint||typeof checkpoint.beforeProductStop!=='function'||typeof checkpoint.readCommittedAssociations!=='function'||typeof checkpoint.partitions?.trackedSession?.fromPartition!=='function')throw fail('NORMAL_NATIVE_SCALAR_UNCONNECTED','same-controller committed NativeStore checkpoint authority required');
+ const managedSession=new Proxy(session,{get(target,key){if(key==='fromPartition')return(...args)=>{owner.assertManagedAdmission();checkpoint.assertManagedAdmission?.();return checkpoint.partitions.trackedSession.fromPartition(...args);};if(key==='fromPath')return(...args)=>{owner.assertManagedAdmission();checkpoint.assertManagedAdmission?.();return target.fromPath(...args);};const value=target[key];return typeof value==='function'?value.bind(target):value;}});
+ const hosts=new WeakMap();
+ function hostContext(host){let context=hosts.get(host);if(!context){context={acceptStart(){const accept=()=>{checkpoint.assertManagedAdmission?.();const accepted=owner.acceptOriginalManagedStart();if(usage.crossProcess)return Promise.resolve(accepted).then(value=>({async register(child){const started=await value.registerOriginalSpawn(child);return started.identity;},complete:()=>value.complete(),failed:error=>value.unknown(error)}));let started;return{async register(child){started=await registerOriginalNormalHost({child,accepted,readOriginalJobIdentity:pid=>usage.readOriginalJobIdentity?usage.readOriginalJobIdentity(pid):readOriginalJobIdentity(intent.privateTransport,pid)});if(!started||typeof started.identity!=='object')throw fail('NORMAL_PROCESS_OBSERVER','original owned child identity missing');return started.identity;},complete(){accepted.complete();},failed(error){accepted.unknown(error);}};};return usage.crossProcess?usage.channelReady.then(accept):accept();}};hosts.set(host,context);}return context;}
+ let proxyConnector,proxyConnectorHost;
+ async function beforeNormalQuit(host,browserStorage){
+  if(usage.crossProcess&&proxyConnector&&proxyConnectorHost!==host)throw fail('NORMAL_OWNED_HOST_REPLACED','same-attempt Stop belongs to the original Host');
+  if(!host?.hasOwnedChild&&!(usage.crossProcess&&proxyConnectorHost===host&&proxyConnector?.readState().shutdown))throw fail('NORMAL_OWNED_HOST_MISSING','normal proof requires original owned Host');
+  try {
+  if(!usage.crossProcess){await checkpoint.closeAdmissionAndDrain?.();await usage.drainOriginalRegistrations?.({owner});}
+  const buildConnector=usage.crossProcess?bindOriginalProxyCheckpointStop:bindOriginalNormalCheckpointStop;
+  const connector=usage.crossProcess&&proxyConnector?proxyConnector:buildConnector({checkpointMain:{async beforeProductStop(){const facts=await checkpoint.beforeProductStop();if(facts?.contract!=='normal-unscoped-resources-prepared/v1')await browserStorage?.beforeProductStop();if(usage.crossProcess)await usage.drainOriginalRegistrations({owner});return facts;}},lifecycle:owner,readCommittedAssociations:()=>checkpoint.readCommittedAssociations(),originalProductStop:input=>host.prepareOriginalNormalProductStop(input)});
+  if(usage.crossProcess){proxyConnector=connector;proxyConnectorHost=host;}const ack=await connector.stop();if(ack.kind==='unscoped-owned-resources')await host.prepareProductStop();if(!usage.crossProcess||!connector.readState().shutdown)await host.stopOriginalNormalGracefully({attempt:ack.attempt,ack,hostShutdown:outcome=>connector.hostShutdown(outcome)});await usage.closeProcessAdmissionAndDrain({owner,attempt:ack.attempt});return ack;}catch(error){await owner.stopFailed(error);throw error;}
+ }
+ return Object.freeze({owner,authority,session:managedSession,createOriginalBrowserStorageIntegration:(factory,input)=>typeof checkpoint.createOriginalBrowserStorageIntegration==='function'?checkpoint.createOriginalBrowserStorageIntegration(factory,input):factory(input),hostContext,beforeNormalQuit,checkpoint,connectOriginalRealm(integration,{primaryOwner}){if(typeof checkpoint.attachRealm==='function')checkpoint.attachRealm({realm:integration?.realm,instanceId:integration?.instanceId,primaryOwner});},originalPrimaryAvailable(primary){usage.connectPrimary?.(primary);checkpoint.originalPrimaryAvailable?.(primary);},readFailureResult:authority.readFailureResult});
+}

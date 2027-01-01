@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world-runtime.local/schemas/tool-result.schema.json",
+  "title": "ToolResult",
+  "description": "工具层裁决后的机械结果。只允许状态差值，不允许正文、故事或未登记事实。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["access", "goal", "commit", "narration", "reason", "tool", "delta"],
+  "properties": {
+    "access": {
+      "enum": ["understood", "needs_clarification", "unsupported", "unavailable"]
+    },
+    "goal": {
+      "enum": ["not_started", "completed", "partial", "blocked", "failed"]
+    },
+    "commit": {
+      "enum": ["none", "candidate", "committed", "unknown", "rolled_back"]
+    },
+    "narration": {
+      "enum": ["pending", "ready", "failed"]
+    },
+    "reason": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "tool": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "delta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "location": { "type": "string" },
+        "minutes": { "type": "number", "minimum": 0 },
+        "noise": { "type": "number", "minimum": 0 },
+        "inventory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["itemId", "delta"],
+            "properties": {
+              "itemId": { "type": "string", "minLength": 1 },
+              "name": { "type": "string" },
+              "delta": { "type": "number" }
+            }
+          }
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "state": { "type": "object" }
+            }
+          }
+        },
+        "places": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "state": { "type": "object" }
+            }
+          }
+        },
+        "vitals": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        },
+        "npc": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "state": { "type": "object" }
+            }
+          }
+        },
+        "flags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "canMove": { "type": "boolean" },
+        "canTake": { "type": "boolean" },
+        "canChangeNpc": { "type": "boolean" },
+        "canRevealTruth": { "type": "boolean" }
+      }
+    }
+  }
+}

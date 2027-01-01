@@ -1,0 +1,878 @@
+/* OpenDesign Source-As-Client minimal production overlay (First Slice).
+ * Layered AFTER frozen @layer od-layout + verbatim frozen styles.css (126,248 B).
+ * Every rule below is strictly scoped to host mount, real WorkFrame/WorkLayers containment,
+ * real session picker / cover fallback / recovery banners, or honest slice-boundary affordances.
+ * Desktop-only per 2026-11-20 ruling (mobile/tablet layout remains with user design, unpatched).
+ * Desktop layout of #app-shell / .app-sidebar / .play-topbar / #story-stream-scroll /
+ * #play-floor-index / .input-island / #works-3d-world / #works-inspect-panel stays faithful to frozen styles.css.
+ */
+
+/* 1. Host root mount containment inside DSH SlotCore #root + transparent frozen HTML host & React slot adoption */
+[data-rph-app-root="opendesign-v1"] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.rph-frozen-html-host,
+.rph-slot-contents {
+  display: contents;
+}
+
+/* Existing managed frame, inside OpenDesign's original workshop content slot. */
+.multi-runtime-shell.rph-original-native-manager {
+  background: transparent;
+  padding: 0;
+  min-height: 0;
+}
+#view-workshop .rph-workshop-pane[hidden] { display: none; }
+
+/* Keep the original topbar/body/island order. The empty host recovery slot is zero-height. */
+#view-play .play-stage {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+
+#view-play .play-stage > .play-topbar + .rph-slot-contents {
+  display: block;
+}
+
+.play-stage-body {
+  position: relative;
+  isolation: isolate;
+}
+
+.play-stage-body.is-execution-takeover .mrp-layer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* 2. User logo in the SAME frozen media box, not an in-flow replacement div.
+ * Original square PNG: center the complete symbol (top 78%), crop only wordmark.
+ * Image coordinates map to the 3:4 frame with equal X/Y scale (no stretching).
+ */
+.spatial-cover-wrap { aspect-ratio: 3 / 4; }
+.spatial-cover-wrap > .od-media:not(.rph-default-work-cover) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Anchor the cropped fallback to the original circular avatar, not the entire top bar. */
+.story-capsule-avatar { position: relative; }
+
+.spatial-cover-wrap .rph-default-work-cover,
+.inspect-unified-cover .rph-default-work-cover,
+.story-pop-cover .rph-default-work-cover,
+.story-capsule-avatar .rph-default-work-cover {
+  position: absolute;
+  width: 135%;
+  height: auto;
+  max-width: none;
+  aspect-ratio: 1;
+  left: -17.5%;
+  top: 2%;
+  object-fit: contain;
+  object-position: center;
+  clip-path: inset(0 0 22% 0);
+}
+
+.spatial-cover-wrap:has(> .rph-default-work-cover),
+.inspect-unified-cover:has(> .rph-default-work-cover),
+.story-pop-cover:has(> .rph-default-work-cover),
+.story-capsule-avatar:has(> .rph-default-work-cover) { background: #fff; }
+
+/* Original styles opt every slot into will-change; the finite DOM scheduler
+ * owns it while moving and releases it afterwards. */
+[data-rph-app-root="opendesign-v1"] .spatial-card-slot { will-change: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rph-app-root="opendesign-v1"] .spatial-card,
+  [data-rph-app-root="opendesign-v1"] .inspect-unified-card { transform: none; }
+}
+
+.rph-default-cover-error {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+/* 3. Real session picker & inspect panel action layout */
+/* The original click-away layer also serves the flat player, outside the 3D arena. */
+#view-play > #play-inspect-scrim {
+  inset: 0;
+  transform: none;
+  z-index: 950;
+}
+
+#view-play > #play-inspect-scrim.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: zoom-out;
+}
+
+.rph-inspect-actions-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.rph-inspect-actions-row .inspect-launch-btn {
+  flex: 1 1 auto;
+}
+
+.rph-inspect-new-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+
+.rph-session-status {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.rph-session-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  color: var(--text-primary);
+  font-size: 12.5px;
+}
+
+/* 4. Real WorkFrame / WorkLayers / execution takeover inside OpenDesign Play Stage
+ * Never modifies author iframe internal documents.
+ */
+.rph-play-stage-zone {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+.rph-play-textual {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+.mrp-reading-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.mrp-work-frame {
+  display: block;
+  width: 100%;
+  min-height: 18rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  border-radius: var(--radius-md);
+}
+
+.mrp-execution {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  border: 0;
+}
+
+.mrp-execution.is-content {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 18rem;
+  opacity: 1;
+  pointer-events: auto;
+  background: var(--bg-panel);
+  border-radius: var(--radius-md);
+}
+
+.mrp-execution.is-content.is-takeover {
+  position: absolute;
+  /* The OpenDesign stage is the containing block, not a sibling of this frame. */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex: none;
+  z-index: 4;
+  border-radius: 0;
+}
+
+.mrp-content-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+.mrp-layer {
+  position: absolute;
+  pointer-events: none;
+}
+
+.mrp-layer.is-backdrop {
+  inset: 0;
+  z-index: 0;
+}
+
+.mrp-layer.is-backdrop iframe {
+  pointer-events: none;
+}
+
+.mrp-layer.is-hud {
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+}
+
+.mrp-layer.is-takeover {
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-base);
+  pointer-events: auto;
+}
+
+.mrp-layer-document {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.mrp-layer-document[hidden] {
+  display: none;
+}
+
+.mrp-layer.is-takeover .mrp-layer-document {
+  flex: 1 1 auto;
+  height: auto;
+}
+
+.mrp-layer.is-hud .mrp-layer-document {
+  max-width: 100%;
+  height: auto;
+  overflow: auto;
+  pointer-events: auto;
+}
+
+.mrp-layer-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.mrp-layer.is-hud .mrp-layer-frame {
+  /* 回报尚未到达时保可用面板；可信内联height/minHeight仍可向下收缩。 */
+  min-height: min(32rem, 65dvh);
+}
+
+.mrp-layer-toggle,
+.mrp-layer-exit {
+  pointer-events: auto;
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.mrp-layer-exit {
+  align-self: flex-start;
+  margin: 8px 12px;
+}
+
+.rph-play-stage-zone.is-execution-takeover > .mrp-layer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* 5. Real play status / error / recovery banners & save-close button */
+.rph-play-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.rph-play-save-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.rph-play-save-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rph-banner-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(100%, 740px);
+  margin: 0 auto 8px;
+}
+
+.rph-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rph-banner.is-error {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+}
+
+.rph-banner code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-surface);
+}
+
+.rph-banner-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.rph-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.rph-host-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.rph-host-action-btn {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.rph-host-action-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.rph-host-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rph-welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.mrp-text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Original paragraph children use the unchanged .msg-prose gap.
+ * Separator whitespace remains readable as the exact original text, without
+ * turning into anonymous flex boxes or extra blank lines between paragraphs. */
+.msg-prose.mrp-text { white-space: normal; }
+.msg-prose.mrp-text > p { white-space: pre-wrap; }
+
+/* AT prose is paint-only: the original paragraphs and literal text stay intact. */
+.msg-prose.mrp-text.msg-prose-agent-tavern {
+  line-height: 1.9;
+  gap: 0.9em;
+  max-width: 36em;
+}
+.message-reading-body:not(.is-collapsed) .msg-prose-agent-tavern { white-space: normal; }
+.message-reading-body.is-collapsed .msg-prose.mrp-text.msg-prose-agent-tavern { max-height: 15.2em; }
+.msg-prose-agent-tavern::highlight(at-message-narration) { color: var(--text-secondary); }
+
+.rph-msg-floor-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 2px 6px;
+}
+
+/* 6. Honest disabled state for prototype-only controls not yet wired in First Slice */
+[data-slice-unavailable="true"] {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.rph-slice-card {
+  max-width: 680px;
+  margin: 20px auto;
+  padding: 24px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rph-slice-card-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rph-slice-mascot {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.rph-runtime-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+}
+
+.rph-runtime-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  margin-right: 6px;
+}
+
+.rph-runtime-dot.is-ready {
+  background: var(--moss);
+}
+
+.rph-runtime-dot.is-error {
+  background: var(--danger);
+}
+
+.rph-works-error-strip {
+  margin: 8px 28px 0;
+}
+
+.rph-play-diag {
+  width: min(100%, 740px);
+  margin: 8px auto 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.rph-play-diag dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 6px 0 0;
+}
+
+.rph-play-diag dt {
+  font-weight: 600;
+}
+
+.rph-play-diag dd {
+  margin: 0;
+  font-family: var(--font-mono);
+}
+
+/* 7. Play input-island extras (rebirth confirm gate, host actions, generation status) — hidden when empty */
+.rph-island-extras {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 14px 4px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.rph-island-extras:empty {
+  display: none;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.rph-generation-line {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.rph-notice-line {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.rph-message-edits {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.rph-message-edits summary {
+  cursor: pointer;
+  user-select: none;
+  padding: 2px 0;
+}
+
+.rph-message-edits .rph-host-actions-bar {
+  margin-top: 6px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* 8. Scoped container for reused Workshop / Memory / Settings / Extensions feature modules inside frozen HTML slots */
+.rph-scoped-feature {
+  width: 100%;
+  min-width: 0;
+  color: var(--text-primary);
+}
+
+.rph-scoped-feature .mrs-primary,
+.rph-island-extras .mrs-primary {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rph-scoped-feature .mrs-primary:disabled,
+.rph-island-extras .mrs-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rph-scoped-feature .mrs-quiet,
+.rph-island-extras .mrs-quiet {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rph-scoped-feature .mrs-quiet:disabled,
+.rph-island-extras .mrs-quiet:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rph-trial-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--border-subtle));
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg-panel));
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.rph-rebirth-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--danger) 42%, var(--border-subtle));
+  background: color-mix(in srgb, var(--danger) 9%, var(--bg-panel));
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.rph-rebirth-confirm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 220px;
+}
+
+.rph-rebirth-confirm-body p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+.rph-rebirth-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.rph-workshop-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 9. Workshop left rail real items inside frozen #workshop-card-rail */
+.rph-ws-rail-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 10px;
+}
+
+.rph-ws-rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 4px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.rph-ws-rail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.rph-ws-rail-item:hover {
+  background: var(--bg-hover);
+}
+
+.rph-ws-rail-item.is-active {
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-surface));
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.rph-ws-rail-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.rph-ws-rail-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.rph-ws-rail-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Desktop: reserve the true origin/context bar inside the frozen workshop pane.
+ * Only the original assistant stream scrolls, with the original island in flow.
+ */
+@media (min-width: 1025px) {
+  .rph-workshop-pane[data-workshop-assistant] {
+    height: 100%;
+  }
+  .rph-workshop-pane[data-workshop-assistant] > :not(.rph-workshop-assistant-slot) {
+    flex: none;
+  }
+  .rph-workshop-pane[data-workshop-assistant] > .rph-workshop-assistant-slot {
+    display: flex;
+    flex: 1 1 0;
+    min-height: 0;
+    flex-direction: column;
+  }
+  .rph-workshop-assistant-slot > .ws-agent-shell {
+    flex: 1 1 0;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+  .rph-workshop-assistant-slot .ws-agent-stream {
+    min-height: 0;
+  }
+  .rph-workshop-assistant-slot .ws-agent-composer-wrap {
+    flex: none;
+  }
+}
+
+/* Reuse the existing play-polish button. With author content it sits outside the stage. */
+#view-play .od-scroll-bottom-btn .od-micro-glyph {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#view-play button.od-scroll-bottom-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--bg-panel) 92%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 550;
+  box-shadow: var(--shadow-float, 0 12px 28px rgba(0, 0, 0, 0.24));
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+#view-play .play-stage-body button.od-scroll-bottom-btn {
+  position: absolute;
+  right: 20px;
+  bottom: 14px;
+  z-index: 5;
+}
+#view-play button.od-scroll-bottom-btn:hover,
+#view-play button.od-scroll-bottom-btn:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+#view-play button.od-scroll-bottom-btn.has-unread {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg, #ffffff);
+}
+@media (max-width: 1024px) {
+  #view-play .topbar-right button.od-scroll-bottom-btn {
+    min-width: 36px;
+    justify-content: center;
+    padding-inline: 8px;
+  }
+  #view-play .topbar-right .od-scroll-bottom-btn span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #view-play button.od-scroll-bottom-btn {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* 中文作者表单在原工坊的剩余空间内滚动，不改变其他运行系统的输入岛。 */
+@media (min-width: 1025px) {
+  .rph-workshop-assistant-slot > [data-region="od-cooperative-author"],
+  .rph-workshop-assistant-slot > [data-region="od-cooperative-author-unavailable"] {
+    min-height: 0;
+    overflow: auto;
+  }
+}
+
+.rph-bubble-failure { margin: 8px 0 20px; }

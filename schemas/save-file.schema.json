@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world-runtime.local/schemas/save-file.schema.json",
+  "title": "SaveFile",
+  "description": "单机手动存档/导出文件。导入时先候选校验/迁移，成功后才整体切换。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format", "saveVersion", "protocolVersion", "createdAt",
+    "world", "run", "meta", "contentRefs", "pendingTasks", "randomState"
+  ],
+  "properties": {
+    "format": { "const": "world-runtime-save" },
+    "saveVersion": { "const": 1 },
+    "protocolVersion": {
+      "enum": ["0.1.2", "0.2.0"],
+      "description": "0.2.0 为当前导出格式；0.1.2 为兼容导入的旧档。"
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "world": { "type": "object" },
+    "run": { "type": "object" },
+    "meta": { "type": "object" },
+    "contentRefs": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "id", "version", "data"],
+            "properties": {
+              "kind": { "const": "embedded" },
+              "id": { "type": "string", "minLength": 1 },
+              "version": { "type": "string", "minLength": 1 },
+              "data": { "type": "object" }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "id", "version"],
+            "properties": {
+              "kind": { "const": "catalog" },
+              "id": { "type": "string", "minLength": 1 },
+              "version": { "type": "string", "minLength": 1 }
+            }
+          }
+        ]
+      }
+    },
+    "pendingTasks": {
+      "type": "array",
+      "maxItems": 0,
+      "description": "导出时不应包含未提交任务；导入时也会清空当前会话任务。"
+    },
+    "randomState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "seed": { "type": "string" },
+        "rolls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "value", "policyVersion"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "value": { "type": "number" },
+              "policyVersion": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "digest"],
+      "properties": {
+        "algorithm": { "enum": ["sha256"] },
+        "digest": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
+      }
+    }
+  }
+}

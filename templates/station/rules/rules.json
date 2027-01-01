@@ -1,0 +1,43 @@
+{
+  "intentAliases": {
+    "take": {
+      "objectId": "locker",
+      "itemId": "brass_key",
+      "objectWords": ["储物柜", "柜子"],
+      "itemWords": ["钥匙", "黄铜钥匙"]
+    },
+    "put": {
+      "objectId": "locker",
+      "itemId": "brass_key",
+      "objectWords": ["储物柜", "柜子"],
+      "itemWords": ["钥匙", "黄铜钥匙"]
+    },
+    "check": {
+      "npcId": "attendant",
+      "objectId": "locker",
+      "itemId": "brass_key"
+    }
+  },
+  "time": {
+    "dawnStart": 300,
+    "dayStart": 420,
+    "duskStart": 1080,
+    "nightStart": 1200
+  },
+  "weather": {
+    "periodMinutes": 180,
+    "sequence": ["clear", "overcast", { "kind": "rain", "intensity": 1 }, "clear"]
+  },
+  "boundaries": {
+    "rating": "{{contentRating}}",
+    "note": "边界评级必须与 manifest.contentRating / Profile.contentPolicy.rating 一致；真正的边界判定在 Profile 与内核，这里只是内容声明。"
+  },
+  "demoChain": [
+    "move:waiting_room",
+    "take:brass_key",
+    "unlock:storage_door",
+    "open:storage_door",
+    "move:storage",
+    "search"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "platform": {
+    "id": "platform",
+    "name": "站台",
+    "skylight": true
+  },
+  "waiting_room": {
+    "id": "waiting_room",
+    "name": "候车室"
+  },
+  "storage": {
+    "id": "storage",
+    "name": "储物间"
+  }
+}

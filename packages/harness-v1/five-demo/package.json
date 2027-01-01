@@ -1,0 +1,64 @@
+{
+  "apiVersion": 1,
+  "id": "five-demo",
+  "version": "0.1.0",
+  "template": { "id": "five-layer", "version": "0.1.0" },
+  "entry": "./entry.mjs",
+  "mock": "./mock.mjs",
+  "code": {
+    "dependencies": ["./fold.mjs"],
+    "nodeBuiltins": ["node:crypto"]
+  },
+  "agents": [
+    {
+      "id": "front",
+      "definition": "agents/front.md",
+      "skills": ["skills/front.md"],
+      "execution": "model",
+      "capabilities": [{ "name": "model.invoke", "scope": "instance" }]
+    },
+    {
+      "id": "curator",
+      "definition": "agents/curator.md",
+      "skills": ["skills/curator.md"],
+      "execution": "program",
+      "implementation": { "file": "programs/curator.mjs", "export": "execute" },
+      "context": {
+        "scope": "auto-injection",
+        "autoInject": { "worldRecords": "committed-records" }
+      },
+      "capabilities": [{ "name": "state.read", "scope": "instance" }]
+    },
+    {
+      "id": "judge",
+      "definition": "agents/judge.md",
+      "skills": ["skills/judge.md"],
+      "execution": "model",
+      "capabilities": [{ "name": "model.invoke", "scope": "instance" }]
+    },
+    {
+      "id": "crew",
+      "definition": "agents/crew.md",
+      "skills": ["skills/crew.md"],
+      "execution": "model",
+      "capabilities": [{ "name": "model.invoke", "scope": "instance" }]
+    },
+    {
+      "id": "historian",
+      "definition": "agents/historian.md",
+      "skills": ["skills/historian.md"],
+      "execution": "program",
+      "implementation": { "file": "programs/historian.mjs", "export": "execute" },
+      "capabilities": [{ "name": "state.propose", "scope": "instance" }]
+    }
+  ],
+  "state": { "mode": "records", "format": "open-facts@1", "fold": "./fold.mjs" },
+  "claims": {
+    "conventions": [
+      "法官先判、剧组后演：正文不进判决",
+      "史官原样保留判定、正文与来源并形成提案；宿主唯一提交，正文附注不改世界值",
+      "种子只有入口、玩家、一扇门与规则原文；咖啡馆与店员由判决现场生成"
+    ],
+    "verified": []
+  }
+}

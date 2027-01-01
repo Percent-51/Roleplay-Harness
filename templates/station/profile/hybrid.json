@@ -1,0 +1,74 @@
+{
+  "id": "{{profileId}}",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "actions": [
+    "move",
+    "take",
+    "put",
+    "give",
+    "consume",
+    "use",
+    "open",
+    "close",
+    "unlock",
+    "hide",
+    "search",
+    "ask",
+    "talk",
+    "observe",
+    "approach",
+    "propose",
+    "accept",
+    "withdraw",
+    "aftercare",
+    "boundary",
+    "reset"
+  ],
+  "stateDomains": [
+    "space",
+    "doors",
+    "inventory",
+    "perception",
+    "knowledge",
+    "social",
+    "time",
+    "weather",
+    "intimate"
+  ],
+  "validators": [
+    "space.reachability",
+    "door.state",
+    "inventory.quantity",
+    "perception.light",
+    "sensory.propagation",
+    "belief.source",
+    "social.change",
+    "time.clock",
+    "weather.config",
+    "player.view.fields",
+    "intimate.phase",
+    "intimate.consent",
+    "intimate.boundaries",
+    "intimate.privacy"
+  ],
+  "resolutionPolicy": {
+    "mode": "deterministic",
+    "adjudicator": "kernel",
+    "conflict": "kernel"
+  },
+  "contextPolicy": {
+    "retrieval": "push+pull",
+    "disclosure": "observation/telling",
+    "budget": "hybrid-default"
+  },
+  "narrationPolicy": {
+    "contract": "observable-only",
+    "style": "neutral"
+  },
+  "contentPolicy": {
+    "rating": "mature",
+    "ageGate": true,
+    "boundariesRequired": true
+  }
+}

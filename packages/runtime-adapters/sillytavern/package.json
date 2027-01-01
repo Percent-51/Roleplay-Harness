@@ -1,0 +1,8 @@
+{
+  "name": "@world-runtime/sillytavern-adapter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0",
+  "exports": { ".": "./index.mjs", "./batch": "./batch-instance.mjs", "./unified": "./unified-entry.mjs" }
+}

@@ -1,0 +1,22 @@
+.ws-home { display: grid; gap: 28px; color: var(--text-primary, #e7e8f0); font: 15px/1.7 var(--font-family, "Microsoft YaHei", sans-serif); }
+.ws-home h2, .ws-home h3, .ws-home p { margin: 0; }
+.ws-home h2 { font-size: 24px; line-height: 1.4; }
+.ws-home h3 { font-size: 18px; margin-bottom: 14px; }
+.ws-home-header, .ws-home-actions, .ws-home-list li { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.ws-home-header p, .ws-home-list p, .ws-home-list small { color: var(--text-muted, #afb3c5); }
+.ws-home-actions { justify-content: start; flex-wrap: wrap; padding-block: 12px; border-block: 1px solid var(--border-color, #666b80); }
+.ws-home-unsupported { display: flex; gap: 12px; color: var(--text-muted, #afb3c5); }
+.ws-home-list { padding: 0; margin: 0; list-style: none; }
+.ws-home-list li { padding-block: 18px; border-bottom: 1px solid var(--border-color, #666b80); }
+.ws-home-list li > div { min-width: 0; overflow-wrap: anywhere; }
+.ws-home-list li > button { flex-shrink: 0; }
+.ws-home-state { display: inline-block; margin-inline-start: 14px; color: var(--text-muted, #afb3c5); font-size: 14px; }
+.ws-home small { display: block; font-size: 14px; }
+.ws-home button { min-height: 40px; cursor: pointer; }
+.ws-home button:disabled { opacity: .55; cursor: default; }
+.ws-home :focus-visible { outline: 2px solid var(--accent-primary, #a6b4ed); outline-offset: 3px; }
+.ws-home [role="alert"] { color: #f1b9b3; }
+.ws-version-summary ul { margin: 6px 0 0; padding-inline-start: 22px; }
+.ws-home .ws-version-summary li { display: list-item; padding: 0; border: 0; }
+.ws-version-summary time { font-variant-numeric: tabular-nums; }
+@media (max-width: 540px) { .ws-home-header, .ws-home-list li { align-items: start; flex-direction: column; gap: 12px; } .ws-home-actions { align-items: start; flex-direction: column; } }

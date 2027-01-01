@@ -1,0 +1,33 @@
+{
+  "defaultNpcLocation": "waiting_room",
+  "npcs": {
+    "attendant": {
+      "id": "attendant",
+      "name": "站务员",
+      "role": "station_attendant",
+      "summary": "值守候车室的人。知道储物间的门锁着，也知道钥匙在储物柜里。",
+      "profile": {
+        "voice": "说话短促，句末不加叹号。仅在真的生气时才提高声音。"
+      },
+      "knowledge": [
+        {
+          "subject": "storage_door",
+          "predicate": "is_locked",
+          "value": true
+        },
+        {
+          "subject": "brass_key",
+          "predicate": "location",
+          "value": "locker"
+        }
+      ]
+    }
+  },
+  "generation": {
+    "attendant": {
+      "tier": 0,
+      "source": "template/station",
+      "note": "站务员是固定档案，不由生成器产出；生成配置留空即可。"
+    }
+  }
+}

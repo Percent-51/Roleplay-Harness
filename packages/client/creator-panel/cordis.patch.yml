@@ -1,0 +1,19 @@
+# 候选 patch（C96 文本描述符，未启用、未安装、未应用到任何 profile）
+#
+# 形状按本机已装 bundle 的实际 patch 核对：
+#   dsh-experimental-plugin-market-bundle/cordis.patch.yml
+#     - insert:
+#         - id: ui-plugin-market
+#           name: '@deepseek-ai/dsh-client-ui-plugin-market'
+#   dsh-web-app/cordis.patch.yml 使用同一 `insert` + `id`/`name` 形态。
+#
+# 本行只登记宿主面（src/host/index.js，空 apply）。浏览器面由包清单
+# `dsh.client` 声明、经 lib/client.js 产物提供；该产物尚未构建。
+#
+# 未验（不写成已实现）：
+#   - 同一包同时作为 bundle 与 client 是否被 plugin_manager.install_bundle 接受：
+#     上游 0.2.1-rc.3 无“单包自声明 dsh.bundle.patch”的先例；
+#   - 本文件未添加到 package.json 的 dsh.bundle，也未在 profile 中启用。
+- insert:
+    - id: creator-panel
+      name: '@world-runtime/creator-panel'

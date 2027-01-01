@@ -1,0 +1,19 @@
+{
+  "0.1.0": {
+    "programVersion": "yu-tactile-0.1.0",
+    "initialParts": 8,
+    "recipes": [
+      { "id": "corner-marker", "title": "转角标记", "parts": 3 },
+      { "id": "crossing-marker", "title": "路口标记", "parts": 2 }
+    ]
+  },
+  "0.2.0": {
+    "programVersion": "yu-tactile-0.2.0",
+    "initialParts": 8,
+    "recipes": [
+      { "id": "corner-marker", "title": "粗纹转角标记", "parts": 4 },
+      { "id": "crossing-marker", "title": "路口标记", "parts": 2 },
+      { "id": "ramp-marker", "title": "坡道标记", "parts": 2 }
+    ]
+  }
+}

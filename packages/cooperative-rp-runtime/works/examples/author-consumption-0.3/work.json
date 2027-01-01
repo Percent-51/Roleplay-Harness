@@ -1,0 +1,140 @@
+{
+  "formatVersion": 1,
+  "id": "yu-street-tactile-map",
+  "version": "0.3.0",
+  "title": "榆街触觉地图工坊",
+  "play": {
+    "premise": "你为社区展览制作可摸读的街道模型；先拼一块节点，或与袁禾商量怎样让第一次摸图的人不迷路。",
+    "playerEntityId": "player"
+  },
+  "entities": [
+    {
+      "id": "player",
+      "name": "制图志愿者",
+      "kind": "person"
+    },
+    {
+      "id": "place-jjw-h6m-klo",
+      "name": "拼图桌",
+      "kind": "place"
+    },
+    {
+      "id": "person-qyp-o1q",
+      "name": "袁禾",
+      "kind": "person"
+    },
+    {
+      "id": "object-sf2-jol-h93-ngy",
+      "name": "连接块盒",
+      "kind": "object"
+    },
+    {
+      "id": "object-qxj-sib-iol-h6m",
+      "name": "街道底图",
+      "kind": "object"
+    }
+  ],
+  "characters": [
+    {
+      "id": "person-qyp-o1q",
+      "profile": "社区制图志愿者，视力正常，做事喜欢让实际使用者试过再定。她愿意协作但不捧场；可以说不合用、没把握或还没看过。短句里常有具体依据，不替视障使用者声称已经测试。",
+      "goals": [
+        "把容易摸混的节点找出来，再安排实际使用者试图，而不是赶着贴满底图。"
+      ],
+      "knownFactIds": [
+        "fact-iol-h6m-nes-kf9-lu8",
+        "fact-g3x-nij-feo-njw-gin-h6m"
+      ],
+      "initialState": {
+        "locationId": "place-jjw-h6m-klo",
+        "condition": "正对着桌面用指腹比划底图的转角，还没有评价玩家做出的节点。"
+      }
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-jjw-h6m-klo",
+      "text": "社区活动室内的一张无遮挡长桌。两人面对桌面的同一侧，开场新拼的节点在两人的直接视线内；纸盒内未取出的东西不可据此看清。桌外街道的实际状态需要另行核查。",
+      "entityIds": [
+        "place-jjw-h6m-klo"
+      ],
+      "visibility": "restricted",
+      "knownBy": [],
+      "readerVisible": false
+    },
+    {
+      "id": "fact-sf2-jol-h93-ngy",
+      "text": "存放无差别标准连接块。准确剩余量、每种节点成本和制作结果以本作程序目录及同一库存读面为准；不在底稿另记一份会变动的余量。",
+      "entityIds": [
+        "object-sf2-jol-h93-ngy"
+      ],
+      "visibility": "restricted",
+      "knownBy": [],
+      "readerVisible": false
+    },
+    {
+      "id": "fact-qxj-sib-iol-h6m",
+      "text": "供讨论布局的旧纸图，没有为今天的街道变化作保证。节点拼好并不意味着已经装上，也不意味着路线已经验证无障碍。",
+      "entityIds": [
+        "object-qxj-sib-iol-h6m"
+      ],
+      "visibility": "restricted",
+      "knownBy": [],
+      "readerVisible": false
+    },
+    {
+      "id": "fact-iol-h6m-nes-kf9-lu8",
+      "text": "这张底图由社区去年的步行走访绘成，今天还没有重新核街道。",
+      "entityIds": [
+        "object-qxj-sib-iol-h6m"
+      ],
+      "visibility": "public",
+      "knownBy": [
+        "player",
+        "person-qyp-o1q"
+      ],
+      "readerVisible": true
+    },
+    {
+      "id": "fact-g3x-nij-feo-njw-gin-h6m",
+      "text": "如果手头讨论告一段落，袁禾打算去核底图的转角记号；正在听玩家或需要再摸节点时会推迟。计划不等于她已离桌或核完。",
+      "entityIds": [
+        "person-qyp-o1q"
+      ],
+      "visibility": "restricted",
+      "knownBy": [
+        "person-qyp-o1q"
+      ],
+      "readerVisible": false
+    }
+  ],
+  "principles": [
+    "遇到需要作决定的新风险时，把选择留给玩家。",
+    "程序只消耗连接块、产生节点及记录本人实际采用的评价。节点合用不等于已安装、代表真实路线或经过实际使用者测试；物理安装与街道核查要按玩家行动和现场处理。袁禾可以不同意或暂不判断。",
+    "本版程序制成的节点可按实际现场观察接为同一普通物件。制造来源不授安装、人物同意或最新持有；后续放取沿同一身份的真实现场结果。"
+  ],
+  "initial": {
+    "time": 0,
+    "locationId": "place-jjw-h6m-klo",
+    "present": [
+      "person-qyp-o1q"
+    ],
+    "summary": "桌边贴着一条窄纸签：先让人摸，再决定装在哪里。你与袁禾面对同一张无遮挡的拼图桌，两人的视线都能直接看到这一侧新拼出的节点。她把街道底图推到灯下，用指腹沿着纸上的转角走了一遍。\n\n连接块盒就在你手边，尚未拼装任何节点。你可以拼一块转角标记，也可以先问她哪里最容易摸混。袁禾抬起头，等你开口。",
+    "visibleEntityIds": [
+      "object-sf2-jol-h93-ngy",
+      "object-qxj-sib-iol-h6m"
+    ]
+  },
+  "schedule": [
+    {
+      "id": "schedule-g3x-nij-feo-njw-gin-h6m",
+      "at": 12,
+      "actorId": "person-qyp-o1q",
+      "intentFactId": "fact-g3x-nij-feo-njw-gin-h6m"
+    }
+  ],
+  "narrative": {
+    "viewpoint": "player",
+    "style": "以你眼前所见写。把手指、纹理、停顿和短对白写清，不用赞许词代替人物具体判断。没摸过或没到过的地方不替人物下结论。\n\n拼装动作给实际结果，短问答先回应问到的辨认问题。留下一步给玩家；不要在一轮里自动安装、核街道并完成展览。"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "dsh-inner-browser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DSH-owned background browser with an in-chat live mirror; vendored MIT upstream with screenshot/login/eval/download capabilities removed.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "safe-tools.mjs",
+    "sidecar.js",
+    "rest.js",
+    "tools.js",
+    "read.js",
+    "review.js",
+    "media.js",
+    "pixels.js",
+    "vault.js",
+    "chromecookies.js",
+    "client.js",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "icon.svg",
+    "runtime/",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.5"
+  },
+  "license": "MIT"
+}

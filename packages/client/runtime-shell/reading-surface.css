@@ -1,0 +1,71 @@
+/* 原生双端共用的阅读与控件表面。色阶沿用客户端主题；作者文档不参与。 */
+:root {
+  --rph-ease: cubic-bezier(.18, .76, .22, 1);
+  --rph-spring: cubic-bezier(.2, .84, .22, 1.04);
+  --rph-fine: color-mix(in srgb, var(--text-primary) 11%, transparent);
+  --rph-inset: color-mix(in srgb, var(--text-primary) 4%, var(--bg-elevated));
+  --rph-paper: color-mix(in srgb, var(--bg-elevated) 78%, var(--bg-base));
+}
+:root[data-theme="tide-harbor"] {
+  --rph-paper: #152b2e;
+  --text-muted: #a2bdba;
+}
+:root[data-theme^="tide-"] { --hairline: var(--rph-fine); }
+/* 墨滴/柔光圆形主题切换转场（参考 Stringers ink-drop-circular-theme-flip，MIT） */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: rph-theme-reveal 380ms var(--rph-ease);
+  }
+}
+@keyframes rph-theme-reveal {
+  from { clip-path: circle(0% at var(--rph-vt-x, 50%) var(--rph-vt-y, 12%)); }
+  to { clip-path: circle(150% at var(--rph-vt-x, 50%) var(--rph-vt-y, 12%)); }
+}
+.rph-advanced summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rph-advanced { min-width: 0; border-top: 1px solid var(--rph-fine); }
+.rph-advanced summary {
+  list-style: none;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.rph-advanced summary::after {
+  content: ''; width: 7px; height: 7px; margin-right: 6px;
+  border: solid currentColor; border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg); transition: transform 200ms var(--rph-ease);
+}
+.rph-advanced[open] summary::after { transform: rotate(225deg); }
+.rph-advanced[open] summary { color: var(--accent); }
+.rph-role { min-width: 0; gap: 6px; }
+.rph-role > label { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.rph-role-source { color: var(--text-muted); font: 400 12px/1.5 var(--font-ui); }
+.rph-role[data-custom] .rph-role-source { color: var(--accent); font-weight: 600; }
+.rph-route { overflow-wrap: anywhere; color: var(--text-secondary); font-size: 12.5px; line-height: 1.6; }
+.rph-role select, select[data-quick-main-model], select[data-quick-bg-model] {
+  max-width: 100%; min-width: 0; text-overflow: ellipsis;
+  background-color: var(--rph-inset); border-color: var(--rph-fine); border-radius: 9px;
+}
+:is(.seg-group, .m-seg, .seg-bar):has([data-action="lw-set-effort"]) {
+  background: var(--bg-surface); padding: 4px; border-radius: 12px; gap: 4px;
+}
+[data-action="lw-set-effort"][aria-pressed="true"] { background: var(--bg-elevated); color: var(--accent); box-shadow: var(--elev-1); }
+:is(.m-island-send-btn, .send-btn).is-streaming { animation: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+:is(.m-island-send-btn, .send-btn).is-streaming::before {
+  content: ''; display: block; width: 7px; height: 7px; flex: none; background: currentColor; border-radius: 2px;
+  animation: rph-breathe 1.6s ease-in-out infinite;
+}
+@keyframes rph-breathe { 0%,100% { opacity: .55; transform: scale(.84); } 50% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion:reduce) {
+  .rph-resume *, .rph-advanced summary::after, :is(.m-island-send-btn, .send-btn).is-streaming::before { transition: none; animation: none; }
+}

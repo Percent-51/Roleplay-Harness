@@ -1,0 +1,46 @@
+{
+  "contract": "agent-study-content@1",
+  "scene": "仓库避雨",
+  "location": "山道废弃粮仓",
+  "rules": [
+    "三人在同一地点避雨",
+    "不得替玩家决定",
+    "本地动作保持叙述"
+  ],
+  "people": [
+    {
+      "id": "a",
+      "name": "沈砚",
+      "motive": "护住药箱",
+      "oldPromise": "雨停后修好药箱",
+      "knowledge": [
+        "后山塌方"
+      ]
+    },
+    {
+      "id": "b",
+      "name": "阿棠",
+      "motive": "找失踪的弟弟",
+      "oldPromise": "不替弟弟立碑",
+      "knowledge": [
+        "弟弟留的布条"
+      ]
+    },
+    {
+      "id": "c",
+      "name": "陆行舟",
+      "motive": "隐瞒货单",
+      "oldPromise": "天亮前清点货单",
+      "knowledge": [
+        "货单在车上",
+        "塌方封路"
+      ]
+    }
+  ],
+  "materials": [
+    "药箱",
+    "布条",
+    "货单",
+    "地图"
+  ]
+}

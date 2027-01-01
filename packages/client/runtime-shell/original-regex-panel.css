@@ -1,0 +1,9 @@
+.original-regex-list textarea { width: 100%; box-sizing: border-box; resize: vertical; font-size: 14px; line-height: 1.6; }
+.original-regex-row { border-bottom: 1px solid var(--border-subtle); }
+.original-regex-row:last-child, .original-regex-entry { border-bottom: 0; }
+.original-regex-preview { padding: 0 16px 16px; }
+.original-regex-placements { display: flex; flex-wrap: wrap; gap: 12px 20px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.original-regex-placements legend { margin-bottom: 8px; }
+.original-regex-expression, .original-regex-result { white-space: pre-wrap; overflow-wrap: anywhere; }
+.original-regex-result { margin: 8px 0 0; padding: 12px; min-height: 3em; max-height: 16rem; overflow: auto; background: var(--bg-surface); color: var(--text-primary); font: 14px/1.6 ui-monospace, Consolas, monospace; }
+.original-ws-panel .original-regex-error, .original-regex-entry summary .original-regex-error { color: var(--danger, #c23b3b); }

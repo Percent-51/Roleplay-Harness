@@ -1,0 +1,11 @@
+{
+  "id": "belief-someone-took-eggs-001",
+  "holderId": "npc_house_d01",
+  "subject": "冰箱里的鸡蛋",
+  "predicate": "少了一个",
+  "value": true,
+  "source": "observation",
+  "confidence": 0.8,
+  "clock": 1146,
+  "basedOn": ["obs-missing-eggs-001"]
+}

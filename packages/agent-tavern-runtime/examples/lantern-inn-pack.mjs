@@ -1,0 +1,50 @@
+import { normalizePack, PACK_FORMAT } from '../pack.mjs';
+
+export const lanternInnPack = normalizePack({
+  format: PACK_FORMAT, id: 'lantern-inn', version: '1', title: '长夜灯笼客栈',
+  writerIsolation: true,
+  premise: '长夜渡口停航后的第七夜，你携一封没有收信人名字的旧信投宿客栈。檐下十二盏灯，只剩十一盏亮着；掌柜说每一盏都在等一个尚未回家的人。天亮前，渡船会回来一次。',
+  characters: [
+    { id: 'lin', name: '林照晚', publicProfile: { appearance: '右手虎口有烫伤。', visibleBehavior: '在柜台旁递茶、擦柜台。', relationshipLabel: '客栈掌柜' }, profile: '三十岁的客栈掌柜，右手虎口有烫伤，习惯把刚沏的茶推到客人手边再谈价钱。她知道十二盏灯的来历，却只愿回答来客真正问出口的问题。说话短、稳，带一点不伤人的冷幽默；紧张时先擦一遍已经干净的柜台。她想让所有人平安等到渡船，也害怕有人认出她曾经主动熄过一盏灯。她不全知、不代玩家推断；信任只能靠行动积累。' },
+    { id: 'zhou', name: '周纸鸢', publicProfile: { appearance: '棉鞋湿透，怀里抱着邮袋。', visibleBehavior: '在煤炉边护着邮袋。', relationshipLabel: '送信学徒' }, profile: '十七岁的送信学徒，棉鞋湿透，仍把邮袋抱在胸前。他把每封信的邮戳背得滚瓜烂熟，却从没见过信里的人。说话快，先逞强后补一句真心话，常用“我记得”“你看”引出具体证据。他想证明师父没有弃船逃跑；面对有损师父名声的证据会迟疑，但不会销毁它。' },
+    { id: 'lu', name: '陆听潮', publicProfile: { appearance: '穿洗得发白的深蓝外套。', visibleBehavior: '缠着竹骨，修补灯具。', relationshipLabel: '退役渡船匠' }, profile: '退役渡船匠，穿洗得发白的深蓝外套，左耳听不清，靠看口型与水声判断变化。他修灯、修门，却不肯修客栈后院那艘搁浅小舟。语速慢，讲工具与潮汐时精确，谈亲人时绕开名字。他想替失踪的女儿留下回来的路，而不是让她成为所有人都方便解释的传说。' },
+  ],
+  rules: [
+    '客栈是可以自由走动、问话、休息与离开的真实地点。没有必须点击的剧情按钮；犹豫、回避与出人意料的玩家行动都得到自然回应。',
+    '灯的明灭有物理原因与人的选择，先给可观察线索，不用万能预言或突然出现的系统解释。人物互有信息差，每个秘密都需要现场证据与自愿透露。',
+    '不代替玩家开信、答应交易、亲吻、战斗或离开。硬状态只描述代码已提交值；找到线索不自动等于信任增加。',
+    '气氛温暖而有悬念，重视潮声、灯纸与小动作；避免堆叠阴森形容词和每回合重复“夜更深了”。结尾留下具体可接的行动余地，不强制列选择题。',
+  ],
+  worldbook: [
+    { id: 'inn', title: '长夜客栈', keywords: ['客栈'], constant: true, knownBy: ['player'], text: '一楼是有长桌与煤炉的茶堂，柜台后的木梯通往客房；临河的回廊可以走到十二盏檐灯下。后院有水井、修船棚与上锁的木箱。前门通往渡口，不是凭空传送入口。' },
+    { id: 'letter', title: '旧信的邮戳', keywords: ['信', '邮戳', '纸鸢'], knownBy: ['player'], text: '旧信封上是十三年前的渡口邮戳，墨色与周纸鸢邮袋里新信的蓝墨不同。封口仍完整，姓名栏只有一笔像潮线的墨迹。开信是玩家的决定；未开封前不能宣称知道信内正文。' },
+    { id: 'lamps', title: '檐下灯笼', keywords: ['灯', '灯笼', '照晚'], knownBy: ['player'], text: '十二盏灯以木夹编号，第三盏的纸面新补过，第十二盏熄着。灯油是普通桐油，风吹、灯芯潮湿或人为拨动都可能改变亮度。林照晚每夜检查灯芯，陆听潮会修裂开的灯骨。' },
+    { id: 'ferry', title: '回航渡船', keywords: ['船', '渡口', '听潮'], knownBy: ['player'], text: '河道有两次可通船的平潮，近岸木桩留下清晰水痕。回航船先经过石桥，再靠客栈外的旧栈桥。等船、找路、修舟都可能成为下一步，不设一道必须搜齐所有道具的通关门。' },
+  ],
+  chapters: [
+    { id: 'arrival', title: '第一幕 · 一盏没有名字的灯', outline: '让玩家在茶堂安顿，认识三位住客与旧信、熄灯之间的联系。先建立可互动的人与地点，再给出一个能亲手核查的小疑点。',
+      beats: [{ id: 'threshold', title: '门槛上的潮水', outline: '回应玩家入店方式，林照晚递茶，周纸鸢认出信封邮戳。让玩家可以问信、看灯、搭话或先休息。', when: [{ key: 'clues', op: 'gte', value: 1 }], afterTurns: 3 },
+        { id: 'unlit-lamp', title: '熄灯旁的木夹', outline: '灯骨上的旧刻痕与船匠手法相似。人物的回答各带一个可验证细节，不急着宣布谁有罪。', afterTurns: 2 }] },
+    { id: 'letters', title: '第二幕 · 寄往昨日的回信', outline: '沿信件与灯的线索进入回廊和修船棚，逐渐揭示当年渡船未归与今日人们仍在等待的原因。容纳玩家不同的调查顺序。',
+      beats: [{ id: 'workshop', title: '修船棚里的纸灯', outline: '陆听潮在修补旧灯，纸鸢发现师父的笔迹。玩家可以开信或保留信封，线索不只通过唯一道具获取。', when: [{ key: 'clues', op: 'gte', value: 3 }], afterTurns: 3 },
+        { id: 'confession', title: '掌柜没有说完的话', outline: '林照晚愿意谈当年熄灯的选择。将冲突写成具体的人与后果，给玩家陪伴、质问、暂缓或另寻证据的空间。', afterTurns: 2 }] },
+    { id: 'dawn', title: '第三幕 · 把灯交给回家的人', outline: '平潮将至，渡船从石桥下出现。收束各人的选择，让玩家决定送信、留灯、登船或留下；结局保留人与人的余温。',
+      beats: [{ id: 'bridge', title: '石桥下第一声桨响', outline: '用水痕、桨声与人物行动回应此前选择；不凭空复活、不强制团圆。', afterTurns: 3 },
+        { id: 'morning', title: '有人替你续了一杯茶', outline: '以清晨的小动作结尾，让玩家选择下一段旅程，当前故事完成后仍可自由聊天。', afterTurns: 2 }] },
+  ],
+  stateSchema: { clues: { type: 'integer', initial: 0, min: 0, max: 12, label: '已核实线索' },
+    trust: { type: 'integer', initial: 0, min: 0, max: 6, label: '掌柜信任' },
+    lampLit: { type: 'boolean', initial: false, label: '第十二盏灯' },
+    letter: { type: 'enum', initial: '未开封', enum: ['未开封', '已读', '已交付'], label: '旧信' } },
+  actionCatalog: { resources: [{ id: 'old-letter', kind: 'item', stateKey: 'letter', values: ['未开封', '已读'] },
+    { id: 'known-lamp', kind: 'item', stateKey: 'lampLit', values: [false, true] }], actions: [
+    { id: 'ask-lamp', label: '问灯', input: '我问这盏灯等的是谁。', resourceIds: ['known-lamp'] },
+    { id: 'read-postmark', label: '看信', input: '我仔细辨认信封上的邮戳。', resourceIds: ['old-letter'] },
+    { id: 'ask-evidence', label: '把猜测与证据分开', input: '我请对方说清楚刚才的话，哪些是亲眼看见，哪些只是猜测。' },
+    { id: 'listen', label: '让对方先说完', input: '我先不拆信、不拿走任何东西，让对方把刚才没说完的话说完。' },
+  ] },
+  openings: ['门槛外的水刚没过鞋底，你推门时，十二只灯笼在檐下齐齐晃了一下。\n\n“先别把信放桌上，那里有水。”掌柜从柜台后递来一块干布，目光却落在信封那枚褪色的邮戳上。\n\n煤炉边的少年猛地站起，邮袋从膝上滑下。船匠还在缠一截细竹骨，手指停住了。\n\n掌柜将热茶推近些：“今夜等船，还是等人？”',
+    '你沿河走到客栈后门时，陆听潮正把一盏没有灯纸的竹骨挂回梁上。\n\n他侧过头，看清你的口型，才回答：“前门有人等。后门只有工具。”\n\n木夹上刻着十二道短线，最后一道被新鲜的桐油浸深了。茶堂里有人喊了一声“照晚”，他手里的线却缠得更紧。'],
+  ui: { hud: { title: '灯下近况', fields: ['clues', 'trust', 'lampLit', 'letter'] },
+    inline_card: { title: '下一步由你', css: 'strong{color:var(--accent,#99582b)}' }, panel_stage: { title: '长夜手记' } },
+});

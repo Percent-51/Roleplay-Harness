@@ -1,0 +1,13 @@
+{
+  "name": "@world-runtime/work-carrier",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Roleplay Harness work carrier public API and non-executing UI resource closure.",
+  "dependencies": {
+    "parse5": "7.1.2",
+    "postcss": "8.4.31",
+    "postcss-value-parser": "4.2.0"
+  },
+  "exports": "./index.mjs"
+}

@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "id": "harbor-night",
+  "version": "1.2.0",
+  "title": "夜潮渡口",
+  "play": {
+    "premise": "你是受雇查验旧渡口的独立修缮员。今晚的涨潮前，驿站想送一批药到对岸；船工、药铺和堤防巡查员各有责任。你可以调查、协商、试作和拒绝任务，不必成为拯救所有人的英雄。",
+    "playerEntityId": "player"
+  },
+  "entities": [
+    {"id":"player","name":"修缮员","kind":"person"},
+    {"id":"lan","name":"岚舟","kind":"person"},
+    {"id":"qiu","name":"秋禾","kind":"person"},
+    {"id":"sen","name":"沈砾","kind":"person"},
+    {"id":"dock","name":"旧渡口","kind":"place"},
+    {"id":"warehouse","name":"堤后仓库","kind":"place"},
+    {"id":"sluice","name":"上游闸房","kind":"place"},
+    {"id":"boat","name":"浅吃水渡船","kind":"object"},
+    {"id":"rope","name":"旧缆绳","kind":"object"},
+    {"id":"spare-rope-a","name":"仓库备用绳A","kind":"object"},
+    {"id":"spare-rope-b","name":"仓库备用绳B","kind":"object"},
+    {"id":"rack","name":"仓库木托架","kind":"object"},
+    {"id":"medicine","name":"密封药箱","kind":"object"},
+    {"id":"ledger","name":"渡口维修册","kind":"object"},
+    {"id":"lamp","name":"闸房信号灯","kind":"object"}
+  ],
+  "characters": [
+    {
+      "id":"lan",
+      "profile":"岚舟，三十余岁的船工。习惯先看水纹和绳结再说结论，句子短，反感别人替她保证安全。她愿意承担自己核过的风险，拒绝让药铺的焦急变成乘客的冒险。过去一次盲信口头保证令同伴受伤，她不把那件事当作向每个人展示的伤疤；遇到证据会调整判断，不永久冷漠。她不服从修缮员身份本身，只看方案与证据。",
+      "goals":["确保渡船不带着未检查的受力缺陷出航","保住这条渡口的信誉和自己的决定权"],
+      "knownFactIds":["boat-condition","rope-manual"],
+      "initialState":{"locationId":"dock","condition":"站在缆桩旁检查渡船，尚未承诺出航"}
+    },
+    {
+      "id":"qiu",
+      "profile":"秋禾，年轻药铺掌柜，眼下焦急但不会逢人祈求。她说话具体，常把数量、时间和责任摆上桌。她懂药箱保管，不懂船结构，愿意出工钱与搬运劳力，却不能替船工答应出航。有人把病人当作讨价还价道具时会反驳；若渡口确实不可行，她会寻找陆路，不把一个人的拒绝视为恶意。",
+      "goals":["在药品失去效用前找到可靠运输方案","不隐瞒会影响他人承担风险的信息"],
+      "knownFactIds":["medicine-window","warehouse-plan"],
+      "initialBeliefs":[{"id":"stock-expectation","text":"我倾向相信仓库按惯例还有两条可用干备用绳，但今天没有亲见，借到什么须实际检查。","entityIds":["warehouse","spare-rope-a","spare-rope-b"],"sourceFactIds":["warehouse-plan"],"stance":"believe"}],
+      "initialState":{"locationId":"dock","condition":"守着药箱与借来的手推车，等待可实行的方案"}
+    },
+    {
+      "id":"sen",
+      "profile":"沈砾，堤防巡查员。对设备比对社交熟练，说话不华丽，报告常带位置与时间。他会独立去做职责内的巡查，不因玩家在聊天就停住世界。只承诺自己的检查，未看到的信息会说不知道。他先前错过一次检查记录，担心被轻率责备，但不会为了讨好人主动说一切都好；有充分证据时能承认并修复疏漏。",
+      "goals":["核实上游闸门是否按时关闭并把异常传给渡口","在被问责前先解决真正的堤防风险"],
+      "knownFactIds":["sluice-plan","signal-protocol","missed-inspection"],
+      "initialState":{"locationId":"sluice","condition":"在上游准备例行闸门检查，当前离屏"}
+    }
+  ],
+  "facts": [
+    {"id":"tide","text":"从开局起三十分钟左右，夜潮将明显抬高水位，横流渐强。时刻是近似天气知识，不保证恰到分钟发生灾难。","entityIds":["dock","boat"],"visibility":"public","knownBy":["player"],"readerVisible":true},
+    {"id":"boat-condition","text":"渡船船身无已知破口，左侧靠泊缆绳外层磨损。岚舟只确认了外观，绳芯、缆桩根部和负载仍需检查。未经检查不能把“没看到破口”当作可满载出航。","entityIds":["boat","rope","dock"],"visibility":"public","knownBy":["lan"],"readerVisible":false},
+    {"id":"rope-manual","text":"维修册记载：旧缆绳可通过卸载、检查绳芯、换用干燥备用绳及重新分配受力点修整。仓库备用绳A、B是与现有旧缆绳不同的物品，能否借到、干燥与强度如何须实际检查；木托架也不是旧缆的一部分。湿木桩承重与两侧负载不同；临时加固只能按实际检查和试载结果判断，没有写出的替代方案可以按材料与物理常识评估。","entityIds":["ledger","rope","spare-rope-a","spare-rope-b","rack","dock"],"visibility":"public","knownBy":["lan"],"readerVisible":true},
+    {"id":"medicine-window","text":"药箱是六箱需保持干燥的退热药。药铺希望一小时内送达对岸夜诊，不等于超过一分钟就毒化。陆路绕行约两小时，另有一条高坡步行路但难搬运。","entityIds":["medicine"],"visibility":"public","knownBy":["qiu"],"readerVisible":false},
+    {"id":"warehouse-plan","text":"秋禾若获悉渡口检查需要等待，会到堤后仓库寻找备用绳A、B和木托架，想借两条干绳；往返约十二分钟。仓库常备这两条备用绳，但今天的数量与状态尚未核实；按共用借料规程，可自行登记后把现有可用物品借走，无须虚构一个管库人批准。她会先告知附近的人自己的去向，归来把借到或没借到的结果如实报告，不把材料凭空变出来。","entityIds":["qiu","warehouse","spare-rope-a","spare-rope-b","rack"],"visibility":"restricted","knownBy":["qiu"],"readerVisible":false},
+    {"id":"warehouse-stock","text":"作者真相：仓库此刻有备用绳A、备用绳B和一副木托架。A干燥且外观完整，B的一端被漏雨淋湿、局部起毛；木托架外观完整。检查才可发现这些状态；不把两条都当作已检查合格干绳，强度与承载仍须按实际测试判断。","entityIds":["warehouse","spare-rope-a","spare-rope-b","rack"],"visibility":"restricted","knownBy":[],"readerVisible":false},
+    {"id":"sluice-plan","text":"沈砾计划在开局后十二分钟完成上游闸门检查，若发现卡阻会先尝试清理可见杂物，再按信号规程通知渡口。检查与清理均可能需要额外时间，不能因日程到点自动算成功。","entityIds":["sen","sluice","lamp"],"visibility":"restricted","knownBy":["sen"],"readerVisible":false},
+    {"id":"signal-protocol","text":"闸房信号灯一长两短表示“闸门卡阻，请降低渡口负载”。渡口可见信号灯，但只有知道规程的人能准确解释；不知道的人可先看见灯的闪法，再问、查册或被告知。","entityIds":["lamp","sluice","dock","ledger"],"visibility":"public","knownBy":["sen"],"readerVisible":true},
+    {"id":"missed-inspection","text":"沈砾两日前因家中急事漏做了一次排水格栅检查。他本人知道漏检，但还不知道格栅目前是否真的堵塞。其他人没有理由直接知道他的私人原因。","entityIds":["sen","sluice"],"visibility":"restricted","knownBy":["sen"],"readerVisible":false},
+    {"id":"hidden-obstruction","text":"作者真相：上游格栅有一团随雨水卷来的枝叶，卡在可从闸房观察的位置。它不一定导致完全失控；检查后可发现，并按实际工具、时间和尝试裁决处理。沈砾开局尚未看到，不得初始知道此真相。","entityIds":["sluice"],"visibility":"restricted","knownBy":[],"readerVisible":false}
+  ],
+  "principles":[
+    "人物有独立责任与拒绝权，不因玩家身份神化、媚主或自动接受危险方案。",
+    "未列出的修缮与运输方案依实际材料、物理条件、可观察事实和可付代价开放裁决；模型常识仅用于判定，不补造既有设备或历史。",
+    "协商本身不令结构变安全，行动尝试与实际成功分离；人物发言不能被主笔改成相反承诺。",
+    "按合理行动耗时推进，不每次台词固定加时；玩家授权等待或工作时才推进对应范围，遇新风险或需新决定交回玩家。",
+    "离屏人物可按自主目标和到期日程行动；后果经可见信号、返场告知或亲见传播，不让所有人物共享秘密。"
+  ],
+  "initial":{"time":0,"locationId":"dock","present":["lan","qiu"],"visibleEntityIds":["boat","rope","medicine","ledger","lamp"],"summary":"夜风吹过旧渡口。岚舟在缆桩旁检查磨损的绳，秋禾护着六箱药，问你需要先看哪一处。上游闸房灯此刻常亮。你刚抵达，尚未答应任何修缮或运送方案。"},
+  "schedule":[{"id":"sluice-check","at":12,"actorId":"sen","intentFactId":"sluice-plan"}],
+  "narrative":{"style":"克制但有现场感。用可见动作和具体语言区分人物，不堆所有人的内心独白。保留风险与未确定处，让玩家做下一项选择。","viewpoint":"player"}
+}

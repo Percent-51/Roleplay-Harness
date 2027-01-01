@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world-runtime.local/schemas/intent.schema.json",
+  "title": "Intent",
+  "description": "玩家/NPC 想做什么。不得包含结果、效果、事实或正文。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "kind", "confidence"],
+  "properties": {
+    "version": { "const": 1 },
+    "kind": {
+      "enum": [
+        "move", "search", "use", "take", "put", "drop", "give", "consume",
+        "open", "close", "unlock", "read", "hide", "observe", "listen",
+        "talk", "ask", "wait", "escape", "eat", "attempt", "compound"
+      ]
+    },
+    "object": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "target": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "targetName": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "approach": { "type": "string", "minLength": 1, "maxLength": 240 },
+    "plan": {
+      "description": "Phase 1 传输/防嵌套预算，最多 5 步；不是所有世界统一的玩法行动上限，也不得截断玩家目标后冒充完成。",
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind"],
+        "properties": {
+          "kind": {
+            "enum": [
+              "move", "search", "use", "take", "put", "drop", "give",
+              "consume", "open", "close", "unlock", "read", "hide",
+              "observe", "listen", "talk", "ask", "wait", "escape", "eat", "attempt"
+            ]
+          },
+          "object": { "type": "string", "maxLength": 160 },
+          "target": { "type": "string", "maxLength": 160 },
+          "targetName": { "type": "string", "maxLength": 80 },
+          "approach": { "type": "string", "maxLength": 240 }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "type": "string", "minLength": 1, "maxLength": 160 }
+    },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "needsClarification": { "type": "boolean" }
+  }
+}

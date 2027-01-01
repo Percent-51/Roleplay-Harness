@@ -1,0 +1,12 @@
+.rainroom-panel{--paper:#f4f1e9;--ink:#263b40;--secondary:#526265;--edge:#8b9c9c;--accent:#294f56;--accent-ink:#fff;--control:#fff;--danger:#9b3030;--focus:#bd783a;font:15px/1.6 "Microsoft YaHei UI","PingFang SC","Segoe UI",sans-serif;color:var(--ink);background:var(--paper);padding:20px;width:100%;max-width:440px;box-sizing:border-box}
+[data-scheme=dark] .rainroom-panel{--paper:#18262a;--ink:#eaf0ec;--secondary:#bbc9c8;--edge:#708c8e;--accent:#a6c9c4;--accent-ink:#152a30;--control:#26393e;--danger:#ffa59c;--focus:#efbd7e}
+.rainroom-panel *{box-sizing:border-box}.rainroom-panel h1{font-size:22px;line-height:1.4;margin:0 0 10px;font-weight:650}.rainroom-panel h2{font-size:17px;margin:0 0 12px;font-weight:650}.rainroom-intro{color:var(--secondary);margin:0 0 22px}
+.rainroom-panel fieldset{border:0;padding:0;margin:0 0 14px;display:grid;gap:10px}.rainroom-panel legend{font-weight:650;margin-bottom:12px}
+.rainroom-panel label{display:flex;gap:10px;align-items:center;margin-bottom:10px}.rainroom-panel select{flex:1;min-width:0;font-variant-numeric:tabular-nums}
+.rainroom-panel select,.rainroom-panel button{font:inherit;color:var(--ink);border:1px solid var(--edge);border-radius:6px;background:var(--control);padding:9px 11px;min-height:42px}
+.rainroom-panel button{cursor:pointer;margin:0 6px 8px 0}.rainroom-panel button[data-action=check]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);width:100%;margin:4px 0 0}
+.rainroom-panel button:hover:not(:disabled){border-color:var(--focus)}.rainroom-panel :disabled{cursor:default;opacity:.6}.rainroom-panel :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.rainroom-note-section{margin:22px 0;padding-top:18px;border-top:1px solid var(--edge)}.rainroom-panel [data-inspection-result]{font-weight:650}.rainroom-panel [data-pinned-note],.rainroom-panel [role=status]{color:var(--secondary)}
+.rainroom-panel [role=alert]{color:var(--danger)}.rainroom-panel [hidden]{display:none}.rainroom-panel [data-recovery-list]{overflow-wrap:anywhere}.rainroom-panel input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);flex:none}
+.rainroom-panel ::selection{background:var(--accent);color:var(--accent-ink)}
+@media(max-width:340px){.rainroom-panel{padding:14px}.rainroom-panel label{flex-wrap:wrap}.rainroom-panel select{width:100%}}

@@ -1,0 +1,9 @@
+{
+  "id": "flow-demo",
+  "name": "生成与显示接缝示例",
+  "version": "1.0.0",
+  "capabilities": ["message.postprocess", "variables.provide", "generation.before", "event.message", "event.settlement", "event.save"],
+  "permissions": ["messages.read", "messages.write", "variables.provide", "variables.read", "prompts.write", "events.message", "events.settlement", "events.save"],
+  "namespaces": ["flow-demo"],
+  "entry": "index.js"
+}

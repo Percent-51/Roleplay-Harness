@@ -1,0 +1,24 @@
+import {fail} from './budget.mjs';
+const clone=value=>JSON.parse(JSON.stringify(value));
+/** Fixed browser client: existing authenticated prepare transport; no Node functions/owner/rawhandle over JSON. */
+export function createHistoryFixedClient({request,assertDocument,encodeBundle,readAccepted}={}){
+  if([request,assertDocument,readAccepted].some(fn=>typeof fn!=='function'))throw fail('ST_HISTORY_CLIENT','须constructor原request/doc/accepted');
+  const operations=new WeakMap(),preparations=new WeakMap(),failures=new WeakMap();let current=null,closing=false;
+  const check=handle=>{const row=operations.get(handle);if(!row||row.closed||closing)throw fail('ST_HISTORY_OPERATION','未知/退休原browser行动');assertDocument();row.accepted.assertCurrent();row.accepted.signal.throwIfAborted();return row;};
+  const send=async message=>{assertDocument();const result=await request('prepare',{historyTool:message});assertDocument();return result;};
+  return Object.freeze({contract:'st-history-tool-fixed-client@1',
+    async beginOperation(accepted){if(current||closing)throw fail('ST_HISTORY_BUSY','已有原行动');if(readAccepted()!==accepted)throw fail('ST_HISTORY_ACCEPTANCE','须原private binding accepted对象');accepted.assertCurrent();const row={accepted,operationId:null,closed:false};const handle=Object.freeze({});operations.set(handle,row);current=row;
+      try{const reply=await send({phase:'begin',requestId:accepted.requestId});if(reply.contract!=='st-history-tool-operation@1')throw fail('ST_HISTORY_REPLY','begin原关联错');row.operationId=reply.operationId;return handle;}catch(error){row.closed=true;if(current===row)current=null;throw error;}},
+    async prepare(handle,originalPrepared,baseline){const row=check(handle);const reply=await send({phase:'qualify',operationId:row.operationId,prototype:clone(baseline)});check(handle);if(reply.contract!=='st-history-tool-qualification@1'||typeof reply.eligible!=='boolean')throw fail('ST_HISTORY_REPLY','qualification原关联错');const p=Object.freeze({});preparations.set(p,{row,handle,originalPrepared,qualificationId:reply.qualificationId,eligible:reply.eligible,subtoken:null,response:null});return p;},
+    eligible(p){return !!preparations.get(p)?.eligible&&!closing;},
+    async dispatch(p,body,start){const prepared=preparations.get(p);if(!prepared||prepared.subtoken)throw fail('ST_HISTORY_PREPARED','缺本笔prepared或已使用');check(prepared.handle);const reply=await send({phase:'prepare',operationId:prepared.row.operationId,qualificationId:prepared.qualificationId,body:clone(body)});check(prepared.handle);if(reply.contract!=='st-history-tool-prepared@1')throw fail('ST_HISTORY_REPLY','subrequest原关联错');prepared.subtoken=reply.subtoken;
+      // Final same-stack authority/start lives in Node's original generate proxy, not this ACK.
+      return start({'X-ST-History-Subrequest':reply.subtoken});},
+    async readResponse(p){const prepared=preparations.get(p);if(!prepared?.subtoken)throw fail('ST_HISTORY_PREPARED','子request未派发');check(prepared.handle);const reply=await send({phase:'response',operationId:prepared.row.operationId,subtoken:prepared.subtoken});check(prepared.handle);if(reply.contract!=='st-history-tool-response@1'||!Array.isArray(reply.calls)||reply.reasoning!==null&&typeof reply.reasoning!=='string')throw fail('ST_HISTORY_REPLY','原response关联错');return reply;},
+    async invoke(p,response,call,args,wireForResult){const prepared=preparations.get(p);if(!prepared?.subtoken)throw fail('ST_HISTORY_PREPARED','子request未派发');check(prepared.handle);const candidate=wireForResult({});const bundle=candidate.messages.slice(-2);const reply=await send({phase:'lookup',operationId:prepared.row.operationId,subtoken:prepared.subtoken,callId:call.id,purpose:args.purpose,query:args.query,bundle});check(prepared.handle);if(reply.contract!=='st-history-tool-result@1'||typeof reply.text!=='string')throw fail('ST_HISTORY_REPLY','lookup原关联错');return reply.text;},
+    async saved(invocations){if(!current)return;assertDocument();const reply=await send({phase:'saved',operationId:current.operationId,invocations:clone(invocations)});if(reply.saved!==true)throw fail('ST_HISTORY_SAVE','原JSONL保存未确认');},
+    async finish(handle){const row=operations.get(handle);if(!row)return;try{const reply=await send({phase:'finish',operationId:row.operationId});if(reply.finished!==true)throw fail('ST_HISTORY_FINISH','本操作未结清');row.closed=true;}finally{if(current===row)current=null;}},
+    protect(error){const wrapper=Object.assign(new Error(error.message),{code:error.code??'ST_HISTORY_REMOTE_ERROR'});failures.set(wrapper,{originalError:error});return wrapper;},readFailure:error=>failures.get(error),
+    beginRetire(){closing=true;},async flush(){const reply=await send({phase:'drain'});if(reply.drained!==true)throw fail('ST_HISTORY_DRAIN','Node原accepted未排空');},async retire(){const reply=await send({phase:'drain'});if(reply.drained!==true)throw fail('ST_HISTORY_DRAIN','Node未排空');},
+  });
+}

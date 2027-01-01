@@ -1,0 +1,34 @@
+{
+  "bench": {
+    "id": "bench",
+    "name": "长椅",
+    "place": "platform"
+  },
+  "locker": {
+    "id": "locker",
+    "name": "储物柜",
+    "place": "waiting_room",
+    "initialContents": [
+      {
+        "itemId": "brass_key",
+        "quantity": 1
+      }
+    ]
+  },
+  "storage_door": {
+    "id": "storage_door",
+    "name": "储物间的门",
+    "place": "waiting_room",
+    "door": {
+      "closed": true,
+      "locked": true,
+      "keyItemId": "brass_key",
+      "noiseLevel": 2
+    }
+  },
+  "crate": {
+    "id": "crate",
+    "name": "木箱",
+    "place": "storage"
+  }
+}

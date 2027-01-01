@@ -1,0 +1,101 @@
+{
+  "formatVersion": 1,
+  "id": "lantern-marsh",
+  "version": "1.0.0",
+  "title": "雾泽灯渡",
+  "play": {
+    "premise": "你带着一封迟到的家信回到雾泽镇。信里请你今晚在旧石埠接一位名叫‘闻秋’的人，落款却是早已迁走的渡务所。天色将暗，你尚未答应过河。可以查物证、问人、买灯油、找住处或离开；民间说法只是说法，不自动证明鬼神存在。镇外未建模的芦荡支路、小店与路人可以自然探索、按实际发现轻登记，不因不在地图上而拒绝你的行动。",
+    "playerEntityId": "player"
+  },
+  "entities": [
+    {"id": "player", "name": "归乡人", "kind": "person"},
+    {"id": "su", "name": "苏照", "kind": "person"},
+    {"id": "he", "name": "何守灯", "kind": "person"},
+    {"id": "lin", "name": "林禾", "kind": "person"},
+    {"id": "tea-shed", "name": "桥头茶棚", "kind": "place"},
+    {"id": "stone-quay", "name": "旧石埠", "kind": "place"},
+    {"id": "reed-shrine", "name": "芦岸小祠", "kind": "place"},
+    {"id": "letter", "name": "迟到的家信", "kind": "object"},
+    {"id": "ferry-ledger", "name": "旧渡簿", "kind": "object"},
+    {"id": "quay-lantern", "name": "石埠航标灯", "kind": "object"},
+    {"id": "lamp-oil", "name": "密封灯油", "kind": "object"},
+    {"id": "hot-tea", "name": "热茶", "kind": "object"},
+    {"id": "ferry", "name": "系泊木船", "kind": "object"},
+    {"id": "notice", "name": "迁址告示", "kind": "object"}
+  ],
+  "characters": [
+    {
+      "id": "su",
+      "profile": "苏照，桥头茶棚掌柜，四十出头。认得旧镇的人情，却不把客人当成来听鬼故事的游客。说话温和而有界限，先问你要热茶还是找人，再回答自己确实知道的事；遇到拿传闻逼她作保证，会把两者分开。她卖密封灯油，每瓶五元，热茶每杯两元，价格以茶棚正式价签为准，不临时编折扣。她在意夜里有人走失，也在意有人借忌讳诈骗，会提醒风险但不替你决定去留。",
+      "goals": ["把茶棚生意做清楚，不以神秘传说抬价", "让来问路的人知道真实通路和自己不确定的部分"],
+      "knownFactIds": ["public-prices", "paths", "tea-shed-memory"],
+      "initialState": {"locationId": "tea-shed", "condition": "守着茶炉与灯油货架，正在给潮湿的价签压一块玻璃"}
+    },
+    {
+      "id": "he",
+      "profile": "何守灯，旧石埠看灯人，六十余岁。看风、看水位、看绳头再说能不能走，不用‘祖上传下来的’压住别人的问题。他愿意让人查渡簿，但坚持记录的缺口就该是缺口，不能随便补一个解释。他知道旧渡口的做法，不知道每封私人信从何而来。对新证据会认真核对；说到船只安全就很干脆，不因你是归乡人便承诺渡河，也不替远处掌柜报新消息。",
+      "goals": ["在雾里维持石埠灯号并检查系泊", "让旧渡簿的原记录与当晚实际见到的事情分开"],
+      "knownFactIds": ["paths", "lamp-custom", "ledger-gap", "he-round"],
+      "initialState": {"locationId": "stone-quay", "condition": "在石埠擦拭航标灯罩，木船仍系在岸边，当前离屏"}
+    },
+    {
+      "id": "lin",
+      "profile": "林禾，做口述史的年轻记录员，白天查旧档，晚上住镇里。她说话常先标明‘我看过’还是‘有人说’，好奇而不装作无所不知。她愿意陪你核对日期，却不抢走你的信，也不会因为你问了名字就把一整套私人调查交出来。听到相互矛盾的记忆会追问，不轻率指责老人撒谎；若被要求下结论，会说明还缺哪一份证据。",
+      "goals": ["找到迁址告示与旧信日期之间的真实关系", "征得当事人同意再记录，不把每个人的沉默写成罪证"],
+      "knownFactIds": ["relocation", "paths", "lin-round"],
+      "initialState": {"locationId": "tea-shed", "condition": "坐在茶棚长凳上核对告示照片，未看过你带来的家信"}
+    }
+  ],
+  "facts": [
+    {"id": "public-prices", "text": "茶棚玻璃下的价签公开写着：密封灯油每瓶五元（500分），热茶每杯两元（200分）。灯油登记库存6瓶，热茶登记库存8杯；实际成交仍按代码账本当前库存核对。问价、议价和口头许诺都不自动付款或取得物品。", "entityIds": ["tea-shed", "lamp-oil", "hot-tea"], "visibility": "public", "knownBy": ["player", "su"], "readerVisible": true},
+    {"id": "paths", "text": "桥头茶棚到旧石埠沿铺石路步行4分钟，原路返回也是4分钟；旧石埠到芦岸小祠沿堤顶步行7分钟，返程同样7分钟。它们是已登记公共路段，不证明今晚的船一定能开。芦荡另有未预建模的普通支路与岸边人家，可以现场探索；新路是否能走、实际到达与耗时需按行动和现场采用，不瞬移，也不把未列出的区域当成禁止进入。", "entityIds": ["tea-shed", "stone-quay", "reed-shrine"], "visibility": "public", "knownBy": ["player", "su", "he", "lin"], "readerVisible": true},
+    {"id": "letter-visible", "text": "你带来的信纸边缘有水渍，正文写‘今晚七点半，旧石埠接闻秋’，落款为雾泽渡务所，信封邮戳日期比正文日期晚两天。你亲眼看过这些字；‘闻秋’的身份、谁寄信以及日期是否被改过仍未知。其他人未看或未被你告知就不知道信的全文。", "entityIds": ["player", "letter", "stone-quay"], "visibility": "restricted", "knownBy": ["player"], "readerVisible": true},
+    {"id": "tea-shed-memory", "text": "苏照记得昨晚收棚时有个穿雨披的人来问旧石埠怎么走，但没问到姓名，也没看清脸。她看见对方自己离开，没跟到石埠，不能证明那人是闻秋、何时上船或后来是否返回。", "entityIds": ["su", "tea-shed", "stone-quay"], "visibility": "restricted", "knownBy": ["su"], "readerVisible": false},
+    {"id": "lamp-custom", "text": "旧习称‘雾里不喊第二遍姓名’，何守灯听长辈解释过：过去隔水回声容易让人误认方向。这是民间做法及一种解释，不是呼名触发死亡的程序。航标灯常亮表示石埠有人值守，不是承诺船已备好；实际熄亮要有动作或设备依据。", "entityIds": ["he", "quay-lantern", "stone-quay"], "visibility": "public", "knownBy": ["he"], "readerVisible": false},
+    {"id": "ledger-gap", "text": "何守灯知道旧渡簿末页有一行名字被水晕开，日期在渡务所迁走前一周；他没把模糊墨迹辨成任何具体姓名。查簿者须实际看到原页再讨论，不可听到‘闻秋’就把墨迹补成这个名字。", "entityIds": ["he", "ferry-ledger", "stone-quay"], "visibility": "restricted", "knownBy": ["he"], "readerVisible": false},
+    {"id": "relocation", "text": "林禾白天亲见镇里的迁址告示：雾泽渡务所上月迁到新桥，旧章停用，但没有公布所有旧信的转寄名单。她记录过告示日期，不知道玩家信件的落款与日期，除非玩家愿意让她看。", "entityIds": ["lin", "notice", "letter"], "visibility": "restricted", "knownBy": ["lin"], "readerVisible": false},
+    {"id": "he-round", "text": "何守灯计划19:20检查木船系泊与水位，若灯罩起雾先擦灯。他只按实际检查报告结果，不因到点就自动算船可用，更不会不问乘客便开船。", "entityIds": ["he", "ferry", "quay-lantern", "stone-quay"], "visibility": "restricted", "knownBy": ["he"], "readerVisible": false},
+    {"id": "lin-round", "text": "林禾计划19:15从茶棚沿公共路去旧石埠，请何守灯允许翻看渡簿末页；她会先向身边人说明去向。计划不是已经抵达或已经获准，取得的内容只通过实际阅看及后来的本人发言传播。", "entityIds": ["lin", "ferry-ledger", "tea-shed", "stone-quay"], "visibility": "restricted", "knownBy": ["lin"], "readerVisible": false},
+    {"id": "folded-slip", "text": "作者事实：旧渡簿末页夹着一张搬迁前的货运联，收件栏印‘闻秋’，旁边另写‘转新桥’，未写收件人的生死与今晚去向。它只有实际翻到夹页才可能被发现；何守灯尚未注意到，开局无人知情。这个同名物证能引出查问，不自动证明家信真伪或替玩家解完谜。", "entityIds": ["ferry-ledger", "stone-quay"], "visibility": "restricted", "knownBy": [], "readerVisible": false},
+    {"id": "shrine-ribbon", "text": "作者事实：芦岸小祠门边系着一根刚换不久的褪红布条，结法与普通扎货绳相同，没有已证明的咒术。亲见后可以问人或检查，不把作者描述提前发给没到小祠的人。", "entityIds": ["reed-shrine"], "visibility": "restricted", "knownBy": [], "readerVisible": false}
+  ],
+  "principles": [
+    "这是当代雾泽镇：盘缠使用现有分单位余额与扫码付款账本，茶棚灯油和热茶沿正式offers结算，不用叙事捏造铜钱或另开一笔余额。",
+    "硬账是已提交的钱、库存、购得批次、收据、剧情时钟、人物生命与知情来源；问价不买，普通发现不自动入包，传闻不授予旁人的未知事实。没有程序化体力或燃烧耗油，不编一个每轮下降的数值，也不把一瓶灯油说成自动用尽。",
+    "民俗忌讳、风声与传闻允许营造悬疑，但传闻不等于事实，未知生死保未知；没有实际因果或受信状态采用，不因叫名字、错过19:30或灯闪了一下便判人死亡。",
+    "苏照、何守灯、林禾各有自己的职责和知识；主持不替本人许诺，旁白保留本人已说的台词，不编玩家没输入的对白，不让同场的人自动共享私人信件或离屏调查。",
+    "已登记通路沿实际分钟推进；聊天不机械加时，等待只到玩家授权的范围。19:30是信上约定时刻，不是强制失败或不可逆杀人的倒计时。",
+    "未建模区域可以自然演：普通芦荡支路、小店、路人与物件按真实发现轻登记，保稳定身份与见者；新重大危险、关键历史和额外能力不靠一句临场描写硬落账。",
+    "调查、协商、绕路、暂住或离开都可成立。线索提供新的可查方向，不把玩家强推上船，不预设唯一凶手、万能解谜人或必然灵异结局。"
+  ],
+  "initial": {
+    "time": 1140,
+    "locationId": "tea-shed",
+    "present": ["su", "lin"],
+    "visibleEntityIds": ["letter", "lamp-oil", "hot-tea"],
+    "summary": "19:00，桥头茶棚的炉火映在湿玻璃上。苏照压好价签：灯油每瓶五元，热茶每杯两元。林禾在长凳上核对一张告示照片，尚未看过你的家信。石路那端已起薄雾，石埠航标灯透出一点黄光；何守灯在旧石埠值守，未与你接触。",
+    "playerOpening": "19:00，茶棚的湿玻璃上压着价签：灯油五元一瓶，热茶两元一杯。你把迟到的信放在膝上——‘七点半，旧石埠，接闻秋。’\n\n苏照隔着茶炉问：“喝口热的，还是先找人？”长凳另一头，林禾翻过告示照片，没有来碰你的信。石路尽头，一点黄灯时隐时现。你尚未答应过河。"
+  },
+  "schedule": [
+    {"id": "lin-ledger-visit", "at": 1155, "actorId": "lin", "intentFactId": "lin-round"},
+    {"id": "he-mooring-check", "at": 1160, "actorId": "he", "intentFactId": "he-round"}
+  ],
+  "narrative": {"style": "当代中式民俗悬疑，写湿石、灯影、纸上墨迹与人物停顿，让细节承载疑问而非堆砌玄学术语。明确所见、所闻与推测，保持克制；不提前揭露私密事实、不替玩家决定信谁或去哪里。", "viewpoint": "player"},
+  "movement": {
+    "routes": [
+      {"from": "tea-shed", "to": "stone-quay", "minutes": 4, "access": "public"},
+      {"from": "stone-quay", "to": "tea-shed", "minutes": 4, "access": "public"},
+      {"from": "stone-quay", "to": "reed-shrine", "minutes": 7, "access": "public"},
+      {"from": "reed-shrine", "to": "stone-quay", "minutes": 7, "access": "public"}
+    ]
+  },
+  "resourcePurchases": {
+    "openingBalanceCents": 2000,
+    "electronicPayment": true,
+    "usablePaymentDevice": true,
+    "offers": [
+      {"id": "tea-shed-oil", "locationId": "tea-shed", "itemId": "lamp-oil", "name": "密封灯油", "unit": "瓶", "stock": 6, "unitPriceCents": 500, "minutes": 1, "available": true},
+      {"id": "tea-shed-tea", "locationId": "tea-shed", "itemId": "hot-tea", "name": "热茶", "unit": "杯", "stock": 8, "unitPriceCents": 200, "minutes": 1, "available": true}
+    ]
+  }
+}

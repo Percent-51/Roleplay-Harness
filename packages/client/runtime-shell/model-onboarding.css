@@ -1,0 +1,28 @@
+.od-primary-model-field { display: grid; gap: 8px; margin-block-end: 8px; }
+.od-primary-model-field input { min-height: 44px; }
+.od-model-slots { display: grid; gap: 16px; margin-block: 24px; }
+.od-model-slots ul { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.od-model-slots li { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; }
+.od-model-slots li > span:first-child { min-width: 7rem; font-weight: 600; }
+.od-model-slots code { overflow-wrap: anywhere; color: var(--text-secondary); }
+.od-model-slots summary, .od-model-usage summary { cursor: pointer; padding-block: 10px; }
+.od-model-slots fieldset { border: 0; padding: 12px 0; margin: 0; border-bottom: 1px solid var(--border-subtle); }
+.od-model-slots fieldset > label { display: flex; align-items: center; gap: 8px; }
+.od-slot-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 12px; margin-block-start: 12px; }
+.od-slot-fields label { display: grid; gap: 8px; }
+.od-model-slots :is(button, select, input, summary):focus-visible, .od-model-usage summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.od-model-usage { display: grid; gap: 8px; margin-block: 24px; padding-block: 16px; border-top: 1px solid var(--border-subtle); }
+.od-model-usage > details > summary { font-weight: 600; }
+.od-model-usage > details > summary + * { margin-block-start: 12px; }
+.od-model-usage table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.od-model-usage caption { text-align: start; font-weight: 600; padding-block: 16px 4px; }
+.od-model-usage th, .od-model-usage td { text-align: start; padding: 10px 12px 10px 0; vertical-align: top; overflow-wrap: anywhere; }
+.od-model-usage thead th { color: var(--text-secondary); font-weight: 500; }
+.od-model-usage p { margin: 6px 0; font-size: 14px; line-height: 1.6; }
+.od-usage-intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.od-usage-definition { color: var(--text-secondary); }
+.od-usage-groups { display: flex; gap: 8px; margin-block: 12px 4px; }
+.od-usage-groups button { min-height: 36px; padding: 6px 14px; }
+.od-usage-groups button[aria-pressed="true"] { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.od-usage-calls { overflow-x: auto; }
+.od-usage-calls table { min-width: 760px; }

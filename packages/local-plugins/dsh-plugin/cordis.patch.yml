@@ -1,0 +1,4 @@
+# DSH bundle 行：插件目录由部署配置提供（config.directory），否则读 RPH_PLUGIN_DIRECTORY。
+- insert:
+    - id: rph-local-plugins
+      name: '@rph/dsh-local-plugins'

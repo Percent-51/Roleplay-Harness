@@ -1,0 +1,44 @@
+[
+  {
+    "id": "harbor-night",
+    "title": "夜潮渡口",
+    "runtimeId": "cooperative-rp-runtime",
+    "file": "harbor-night.json",
+    "oneLineHook": "夜潮将至，船工、药铺与巡堤人各守一份责任；先查清旧渡口，再决定是否送药。"
+  },
+  {
+    "id": "orbital-garden",
+    "title": "轨道温室的最后一盏灯",
+    "runtimeId": "cooperative-rp-runtime",
+    "file": "orbital-garden.json",
+    "oneLineHook": "轨道小站灯光闪灭，育苗与冷藏共用备用电量；每项调配都要有人承担代价。"
+  },
+  {
+    "id": "lantern-marsh",
+    "title": "雾泽灯渡",
+    "runtimeId": "cooperative-rp-runtime",
+    "file": "lantern-marsh.json",
+    "oneLineHook": "一封迟到家信约你雾夜接人；茶棚、旧灯与三位各有所知的人等你查问。"
+  },
+  {
+    "id": "apocalypse-edge",
+    "title": "末日边缘",
+    "runtimeId": "cooperative-rp-runtime",
+    "file": "apocalypse-edge.json",
+    "oneLineHook": "迎新晚会的水还没有接过，你记得一周后的灾难；旁人只知道自己的日常。"
+  },
+  {
+    "id": "yunyang-nurse",
+    "title": "云养·四点以后",
+    "runtimeId": "cooperative-rp-runtime",
+    "file": "yunyang-nurse/work.json",
+    "oneLineHook": "凌晨四点，急诊护士刚下夜班，家里还有父亲要照顾；你能传去一句声音，她也能要求停下。"
+  },
+  {
+    "id": "waterworld",
+    "title": "疯狂水世界，启动！·近岛起航",
+    "runtimeId": "cooperative-rp-runtime",
+    "file": "waterworld/v0.2/work.json",
+    "oneLineHook": "第3天涌浪将至；自己报价买卖，补齐最后一份漂木，再用15/8/4/5四料将木排升为1级抗浪梭舟。"
+  }
+]

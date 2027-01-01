@@ -1,0 +1,7 @@
+{
+  "type": "inventory.transfer",
+  "from": "fridge",
+  "to": "player",
+  "itemId": "eggs",
+  "quantity": 1
+}

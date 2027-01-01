@@ -1,0 +1,10 @@
+{
+  "intentAliases": {},
+  "boundaries": {
+    "rating": "{{contentRating}}",
+    "note": "边界评级必须与 manifest.contentRating / Profile.contentPolicy.rating 一致；真正的边界判定在 Profile 与内核，这里只是内容声明。"
+  },
+  "demoChain": [
+    "search"
+  ]
+}

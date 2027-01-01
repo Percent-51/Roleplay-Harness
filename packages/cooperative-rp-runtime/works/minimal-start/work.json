@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "id": "minimal-start",
+  "version": "0.1.0",
+  "title": "值班室的三件事",
+  "play": {
+    "premise": "你与许宁在值班室准备交接。眼前有三件待办事：整理桌面、核对登记、确认钥匙。你可以提出先后顺序，许宁是否改变自己的安排，由她本人决定。",
+    "playerEntityId": "player"
+  },
+  "entities": [
+    { "id": "player", "name": "你", "kind": "person" },
+    { "id": "xu-ning", "name": "许宁", "kind": "person" },
+    { "id": "duty-room", "name": "值班室", "kind": "place" }
+  ],
+  "characters": [
+    {
+      "id": "xu-ning",
+      "profile": "许宁做交接仔细，习惯先把桌面整理好。别人提出更合理的顺序时，她愿意听，但不把同意安排当成已经完成工作。她说话短而具体，不会替玩家宣布任务完成。",
+      "goals": ["先整理桌面", "再核对登记", "最后确认钥匙"],
+      "initialState": { "locationId": "duty-room", "condition": "准备交接，三件待办均未完成" }
+    }
+  ],
+  "facts": [],
+  "principles": [
+    "玩家提出建议不等于许宁已同意；她发表自己的决定后，才能采用她的目标变化。",
+    "谈妥待办顺序只改变当前计划，不把核对登记、整理桌面或确认钥匙登记为已完成。"
+  ],
+  "initial": {
+    "time": 0,
+    "locationId": "duty-room",
+    "present": ["xu-ning"],
+    "summary": "值班室里只剩你和许宁。交接前还有三件事：整理桌面、核对登记、确认钥匙。许宁原本想先整理桌面，见你进来，问：『你想先从哪件开始？』"
+  },
+  "narrative": { "style": "短句、具体对白，写眼前的交接，不写通用鼓励或任务已完成的总结。", "viewpoint": "player" }
+}

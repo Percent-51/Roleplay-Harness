@@ -1,0 +1,22 @@
+{
+  "name": "@rph/dsh-local-plugins",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH layer host for RPH local plugins: one manifest/permission gate and QuickJS sandbox shared by every engine on the base.",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "station-large",
+  "pack": {
+    "id": "station-large",
+    "version": "0.2.0",
+    "defaultNpcLocation": "hall",
+    "intentAliases": {
+      "take": { "objectId": "pantry", "itemId": "eggs", "objectWords": ["储藏柜", "柜子"], "itemWords": ["鸡蛋", "蛋"] },
+      "put": { "objectId": "pantry", "itemId": "eggs", "objectWords": ["储藏柜", "柜子"], "itemWords": ["鸡蛋", "蛋"] },
+      "check": { "npcId": "cook", "objectId": "pantry", "itemId": "eggs" }
+    }
+  },
+  "places": {
+    "gate": { "id": "gate", "name": "门岗" },
+    "yard": { "id": "yard", "name": "院子" },
+    "hall": { "id": "hall", "name": "大厅" },
+    "kitchen": { "id": "kitchen", "name": "厨房" },
+    "storeroom": { "id": "storeroom", "name": "库房" }
+  },
+  "connections": [
+    { "from": "gate", "to": "yard", "doorId": "gateDoor", "bidirectional": true, "minutes": 1 },
+    { "from": "yard", "to": "hall", "doorId": "frontDoor", "bidirectional": true, "minutes": 1 },
+    { "from": "hall", "to": "kitchen", "bidirectional": true, "minutes": 1 },
+    { "from": "hall", "to": "storeroom", "doorId": "storeDoor", "bidirectional": true, "minutes": 1 }
+  ],
+  "npcs": {
+    "porter": {
+      "id": "porter",
+      "name": "门房",
+      "role": "porter",
+      "schedule": [
+        { "from": 480, "to": 600, "place": "gate", "activity": "watch" },
+        { "from": 600, "to": 1320, "place": "hall", "activity": "carry" }
+      ],
+      "autonomy": [
+        { "at": 720, "decision": "check", "objectId": "crate", "itemId": "bolt" }
+      ]
+    },
+    "cook": {
+      "id": "cook",
+      "name": "厨子",
+      "role": "cook",
+      "schedule": [
+        { "from": 480, "to": 1320, "place": "kitchen", "activity": "cook" }
+      ],
+      "autonomy": [
+        { "at": 700, "decision": "check", "objectId": "pantry", "itemId": "eggs" }
+      ]
+    },
+    "watchman": {
+      "id": "watchman",
+      "name": "更夫",
+      "role": "watchman",
+      "senses": { "hearing": "keen" },
+      "schedule": [
+        { "from": 480, "to": 1320, "place": "yard", "activity": "patrol" }
+      ]
+    }
+  },
+  "objects": {
+    "gateDoor": {
+      "id": "gateDoor", "name": "大门", "place": "gate",
+      "door": { "closed": false, "locked": false, "noiseLevel": 2 }
+    },
+    "frontDoor": {
+      "id": "frontDoor", "name": "前门", "place": "yard",
+      "door": { "closed": false, "locked": false, "noiseLevel": 2 }
+    },
+    "storeDoor": {
+      "id": "storeDoor", "name": "库房门", "place": "hall",
+      "door": { "closed": false, "locked": false, "noiseLevel": 1 }
+    },
+    "pantry": {
+      "id": "pantry", "name": "储藏柜", "place": "kitchen",
+      "initialContents": [{ "itemId": "eggs", "quantity": 4 }]
+    },
+    "crate": {
+      "id": "crate", "name": "木箱", "place": "storeroom",
+      "initialContents": [{ "itemId": "bolt", "quantity": 5 }]
+    },
+    "table": { "id": "table", "name": "桌子", "place": "hall" },
+    "bench": { "id": "bench", "name": "长凳", "place": "yard" },
+    "well": { "id": "well", "name": "水井", "place": "yard" },
+    "lantern": { "id": "lantern", "name": "提灯", "place": "hall", "light": { "level": 2 } },
+    "locker": {
+      "id": "locker", "name": "柜子", "place": "gate",
+      "initialContents": [{ "itemId": "key", "quantity": 1 }]
+    },
+    "bed": { "id": "bed", "name": "床", "place": "hall" },
+    "cart": {
+      "id": "cart", "name": "板车", "place": "yard", "portable": true,
+      "initialContents": [{ "itemId": "sack", "quantity": 1 }]
+    }
+  },
+  "items": {
+    "eggs": { "itemId": "eggs", "name": "鸡蛋", "weight": 0.1, "tags": ["consumable"] },
+    "bolt": { "itemId": "bolt", "name": "螺栓", "weight": 0.1 },
+    "key": { "itemId": "key", "name": "大门钥匙", "weight": 0.01, "tags": ["key"] },
+    "sack": { "itemId": "sack", "name": "麻袋", "weight": 0.2 },
+    "torch": {
+      "itemId": "torch", "name": "火把", "weight": 0.3, "tags": ["light"],
+      "light": { "level": 2 }, "use": { "light": 3, "minutes": 1 }
+    }
+  }
+}

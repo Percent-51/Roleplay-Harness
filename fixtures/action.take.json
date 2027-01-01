@@ -1,0 +1,8 @@
+{
+  "type": "take",
+  "actorId": "player",
+  "objectId": "fridge",
+  "itemId": "eggs",
+  "quantity": 1,
+  "minutes": 5
+}

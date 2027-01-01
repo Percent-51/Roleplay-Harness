@@ -1,0 +1,142 @@
+{
+  "apiVersion": 1,
+  "id": "agent-study",
+  "version": "0.1.0",
+  "template": {
+    "id": "agent-study",
+    "version": "0.1.0"
+  },
+  "entry": "./entry.mjs",
+  "code": {
+    "dependencies": [],
+    "nodeBuiltins": []
+  },
+  "agents": [
+    {
+      "id": "front",
+      "definition": "./agents/front.md",
+      "skills": [
+        "./skills/memory-search.md"
+      ],
+      "tools": [
+        "memory.search"
+      ],
+      "execution": "model",
+      "context": {
+        "scope": "auto-injection",
+        "autoInject": {
+          "history": "committed-conversation"
+        }
+      },
+      "capabilities": [
+        {
+          "name": "model.invoke",
+          "scope": "instance"
+        }
+      ]
+    },
+    {
+      "id": "curator",
+      "definition": "./agents/curator.md",
+      "skills": [
+        "./skills/memory-search.md"
+      ],
+      "tools": [
+        "memory.search"
+      ],
+      "execution": "model",
+      "context": {
+        "scope": "auto-injection",
+        "autoInject": {
+          "history": "committed-conversation"
+        }
+      },
+      "capabilities": [
+        {
+          "name": "model.invoke",
+          "scope": "instance"
+        }
+      ]
+    },
+    {
+      "id": "crew",
+      "definition": "./agents/crew.md",
+      "skills": [
+        "./skills/write-handoff.md"
+      ],
+      "tools": [
+        "memory.search"
+      ],
+      "execution": "model",
+      "context": {
+        "scope": "auto-injection",
+        "autoInject": {
+          "history": "committed-conversation"
+        }
+      },
+      "capabilities": [
+        {
+          "name": "model.invoke",
+          "scope": "instance"
+        }
+      ]
+    },
+    {
+      "id": "historian",
+      "definition": "./agents/historian.md",
+      "skills": [],
+      "tools": [],
+      "execution": "model",
+      "context": {
+        "scope": "auto-injection",
+        "autoInject": {
+          "history": "committed-conversation",
+          "worldRecords": "committed-records"
+        }
+      },
+      "capabilities": [
+        {
+          "name": "model.invoke",
+          "scope": "instance"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "memory.search",
+      "description": "Search package material index.",
+      "implementation": "./tools/memory-search.mjs",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "capabilities": [
+        {
+          "name": "fs.read",
+          "scope": "instance"
+        }
+      ]
+    }
+  ],
+  "state": {
+    "mode": "none"
+  },
+  "card": {
+    "character": "./content.json"
+  },
+  "claims": {
+    "conventions": [
+      "shared content, two experiment configs"
+    ],
+    "verified": []
+  }
+}

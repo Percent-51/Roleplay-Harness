@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; style-src 'unsafe-inline'; img-src 'none'; script-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>Roleplay Harness</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        #8ccdf3 0%,
+        #cde7f4 26%,
+        #eaf2f4 46%,
+        #a6dce9 72%,
+        #cfe6e5 90%,
+        #e5eae4 100%
+      );
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .opening-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(
+        180deg,
+        #8ccdf3 0%,
+        #cde7f4 26%,
+        #eaf2f4 46%,
+        #a6dce9 72%,
+        #cfe6e5 90%,
+        #e5eae4 100%
+      );
+      overflow: hidden;
+    }
+    #opening-film {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      flex: 0 0 auto;
+      object-fit: cover;
+      /* 16:9 960x540 composition safe-zone framing:
+         - Narrower than 16:9: centered while left crop <= 64px (11.8519vh, keeping retreated XiaoBao x~78 clear);
+           below ~1.54 shifts smoothly right (at 4:3: 64px left / 176px right, H right edge 758 stays inside).
+         - Wider than 16:9: centered while bottom crop <= 60px (6.25vw, keeping end-frame feet y~450 clear);
+           above ~2.29 shifts smoothly up to preserve y=450..480. */
+      object-position:
+        min(0px, max(50vw - 88.8889vh, -11.8519vh))
+        min(0px, min(50vh - 28.125vw, 100vh - 50vw));
+      background: transparent;
+      pointer-events: none;
+    }
+    @media (max-aspect-ratio: 130/100) {
+      /* Extreme narrow/portrait: cap crop at 1.30 (x=[64,766] keeps XiaoBao x~78 and H x~758) and extend sea-sky top/bottom. */
+      #opening-film {
+        width: 100vw;
+        height: calc(100vw / 1.3);
+        max-height: 100vh;
+        aspect-ratio: 130 / 100;
+        object-position: 24.8% 50%;
+      }
+    }
+    @media (min-aspect-ratio: 255/100) {
+      /* Extreme ultrawide: cap crop at 2.55 (y=[103.5,480] keeps feet y~450 and upper subjects) and extend sea-sky left/right. */
+      #opening-film {
+        width: calc(100vh * 2.55);
+        height: 100vh;
+        max-width: 100vw;
+        aspect-ratio: 255 / 100;
+        object-position: 50% 63.3%;
+      }
+    }
+    #opening-skip {
+      position: fixed;
+      top: max(18px, env(safe-area-inset-top, 18px));
+      right: max(20px, env(safe-area-inset-right, 20px));
+      z-index: 2;
+      min-width: 64px;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(11, 15, 23, 0.68);
+      color: #f4f6fb;
+      font: 500 13px/1 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+    }
+    #opening-skip:hover:not(:disabled) {
+      background: rgba(24, 32, 48, 0.86);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+    #opening-skip:focus-visible {
+      outline: 2px solid #93c5fd;
+      outline-offset: 2px;
+    }
+    #opening-skip:disabled {
+      cursor: default;
+      opacity: 0.45;
+    }
+    #opening-skip[hidden] {
+      display: none;
+    }
+    #opening-wait {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom, 22px));
+      transform: translateX(-50%);
+      z-index: 2;
+      margin: 0;
+      max-width: calc(100vw - 40px);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(11, 15, 23, 0.72);
+      color: rgba(244, 246, 251, 0.92);
+      font: 500 13px/1.4 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0.02em;
+      text-align: center;
+      white-space: nowrap;
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    #opening-wait[hidden] {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="opening-stage" aria-label="Roleplay Harness 启动开屏">
+    <video id="opening-film" playsinline preload="auto"></video>
+    <button type="button" id="opening-skip" aria-label="跳过开屏动画" hidden disabled>跳过</button>
+    <p id="opening-wait" role="status" aria-live="polite" hidden>正在准备作品库…</p>
+  </main>
+</body>
+</html>

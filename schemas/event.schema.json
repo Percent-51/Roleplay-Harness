@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world-runtime.local/schemas/event.schema.json",
+  "title": "Event",
+  "description": "世界里实际发生的事件。事件不等于所有角色都知道。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "clock", "actorId", "actionType", "placeId", "effects", "byproducts", "witnessIds", "source"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^evt-[A-Za-z0-9._-]+$" },
+    "clock": { "type": "integer", "minimum": 0 },
+    "actorId": { "type": "string", "minLength": 1 },
+    "actionType": { "type": "string", "minLength": 1 },
+    "placeId": { "type": "string", "minLength": 1 },
+    "objectId": { "type": "string" },
+    "targetId": { "type": "string" },
+    "effects": {
+      "type": "array",
+      "items": { "$ref": "effect.schema.json" }
+    },
+    "byproducts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["noise", "light", "timeMinutes"],
+      "properties": {
+        "noise": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "light": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "timeMinutes": { "type": "number", "minimum": 0 },
+        "traceTypes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "witnessIds": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "source": { "enum": ["action", "npc", "world", "system"] }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "style": {
+    "voice": "neutral-observable",
+    "tense": "present",
+    "person": "second",
+    "sentenceLength": "short",
+    "rules": [
+      "只写可感知的事实：看见、听见、闻到、触到；不写角色的内心独白。",
+      "不替玩家做决定，不替玩家说没说过的话。",
+      "没有发生在事件日志里的事，不要写进叙述。"
+    ]
+  },
+  "opening": {
+    "place": "platform",
+    "text": "站台上风很大。候车室的灯亮着，储物间的门关着。"
+  },
+  "boundaries": {
+    "rating": "{{contentRating}}",
+    "note": "内容边界声明：由 Profile 的 contentPolicy 与内核判定，这里只供叙述层读取。"
+  }
+}

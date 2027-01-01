@@ -1,0 +1,336 @@
+/* OpenDesign visual & interaction polish for Extensions (Runtime Systems) and Memory pages.
+   Strictly scoped to .od-player-slice.od-standalone-client; adapts across all 6 themes and narrow viewports. */
+.od-player-slice.od-standalone-client .od-extensions .workshop-section-header {
+  align-items: center;
+  gap: 12px 16px;
+  padding-block-end: 14px;
+}
+.od-player-slice.od-standalone-client .od-ext-summary-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.od-player-slice.od-standalone-client .od-ext-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.od-player-slice.od-standalone-client .od-ext-metric strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+.od-player-slice.od-standalone-client .od-extensions .list-card {
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.od-player-slice.od-standalone-client .od-extensions .od-system-row summary {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  transition: background-color 140ms ease;
+}
+.od-player-slice.od-standalone-client .od-extensions .od-system-row summary:hover {
+  background: var(--bg-hover);
+}
+.od-player-slice.od-standalone-client .od-system-row-main {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin-inline-end: auto;
+}
+.od-player-slice.od-standalone-client .od-system-works-count {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.od-player-slice.od-standalone-client .od-extensions .status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-color: var(--border-subtle);
+  background: var(--bg-surface);
+}
+.od-player-slice.od-standalone-client .od-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex: none;
+}
+.od-player-slice.od-standalone-client .od-extensions .status-pill[data-state='ready'] {
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-surface));
+  color: var(--accent);
+}
+.od-player-slice.od-standalone-client .od-extensions .status-pill[data-state='ready'] .od-status-dot {
+  background: var(--accent);
+}
+.od-player-slice.od-standalone-client .od-extensions .status-pill[data-state='error'] {
+  border-color: color-mix(in srgb, var(--danger, #d94862) 45%, transparent);
+  background: color-mix(in srgb, var(--danger, #d94862) 12%, var(--bg-surface));
+  color: var(--danger, #d94862);
+}
+.od-player-slice.od-standalone-client .od-extensions .status-pill[data-state='error'] .od-status-dot {
+  background: var(--danger, #d94862);
+}
+.od-player-slice.od-standalone-client .od-extensions .fold-content {
+  padding: 12px 16px 14px 32px;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.od-player-slice.od-standalone-client .od-extensions .fold-content p { margin: 0; }
+.od-player-slice.od-standalone-client .od-fold-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.od-player-slice.od-standalone-client .od-extensions .od-install-card {
+  padding: 16px 18px;
+  gap: 12px;
+}
+.od-player-slice.od-standalone-client .od-install-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.od-player-slice.od-standalone-client .od-install-head h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+.od-player-slice.od-standalone-client .od-install-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.od-player-slice.od-standalone-client .od-install-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+.od-player-slice.od-standalone-client .od-install-pill.is-ready {
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-surface));
+  color: var(--accent);
+}
+
+/* Memory page polish */
+.od-player-slice.od-standalone-client .od-memory .section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-block-end: 12px;
+}
+.od-player-slice.od-standalone-client .od-memory .section-header-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  min-width: 0;
+}
+.od-player-slice.od-standalone-client .od-memory .section-page-title {
+  margin: 0;
+}
+.od-player-slice.od-standalone-client .od-memory .subtab-bar {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+.od-player-slice.od-standalone-client .od-memory .subtab-btn {
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+.od-player-slice.od-standalone-client .od-memory .subtab-btn[aria-pressed='true'] {
+  background: var(--bg-panel);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.od-player-slice.od-standalone-client .od-memory-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+.od-player-slice.od-standalone-client .od-memory-status-badge.is-granted {
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-surface));
+  color: var(--accent);
+}
+.od-player-slice.od-standalone-client .od-memory .od-memory-scope {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 13px;
+}
+.od-player-slice.od-standalone-client .od-memory .memory-card {
+  box-shadow: var(--shadow-card);
+}
+.od-player-slice.od-standalone-client .od-mem-empty {
+  align-items: center;
+  text-align: center;
+  padding: 24px 18px;
+  gap: 8px;
+}
+.od-player-slice.od-standalone-client .od-mem-empty-art {
+  width: 156px;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+  margin-bottom: 4px;
+}
+.od-player-slice.od-standalone-client .od-mem-empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.od-player-slice.od-standalone-client .od-mem-empty-sub,
+.od-player-slice.od-standalone-client .od-mem-hint {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  max-width: 38rem;
+}
+.od-player-slice.od-standalone-client .od-mem-toolbar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.od-player-slice.od-standalone-client .od-mem-search-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1 1 240px;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.od-player-slice.od-standalone-client .od-mem-search-input {
+  flex: 1 1 180px;
+  max-width: 280px;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+}
+.od-player-slice.od-standalone-client .od-mem-search-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.od-player-slice.od-standalone-client .od-mem-clear-btn {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.od-player-slice.od-standalone-client .od-mem-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.od-player-slice.od-standalone-client .od-memory-card-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.od-player-slice.od-standalone-client .od-memory-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.od-player-slice.od-standalone-client .od-memory-index {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.od-player-slice.od-standalone-client .od-memory-speaker.is-muted {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.od-player-slice.od-standalone-client .od-memory-copy-btn {
+  min-height: 30px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+}
+.od-player-slice.od-standalone-client .od-memory-copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+.od-player-slice.od-standalone-client .od-memory-copy-btn.is-confirmed {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.od-player-slice.od-standalone-client .od-memory-copy-btn.is-failed {
+  border-color: var(--danger, #d94862);
+  color: var(--danger, #d94862);
+}
+@media (max-width: 767px) {
+  .od-player-slice.od-standalone-client .od-mem-search-wrap { justify-content: flex-start; }
+  .od-player-slice.od-standalone-client .od-mem-search-input { max-width: 100%; }
+}

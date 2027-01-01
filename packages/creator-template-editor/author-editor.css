@@ -1,0 +1,24 @@
+/* Embedded in the existing author panel; inherit host typography and theme. */
+.rpw-author-editor { max-width: 76rem; color: inherit; line-height: 1.55; }
+.rpw-author-editor :is(input, textarea, select, button) { font: inherit; color: inherit; }
+.rpw-author-editor :is(textarea, input:not([type="checkbox"]), select) { box-sizing: border-box; width: 100%; background: var(--input-background, transparent); padding: .5rem .65rem; border: 1px solid var(--border-color, currentColor); border-radius: .25rem; }
+.rpw-author-editor textarea { resize: vertical; min-height: 4.5rem; }
+.rpw-author-editor label { display: block; margin-block: .85rem; max-width: 72ch; }
+.rpw-author-editor h3 { margin-block: 2rem .75rem; }
+.rpw-author-editor h4 { margin-block: 1.25rem .5rem; }
+.rpw-author-editor p { max-width: 72ch; }
+.rpw-author-editor nav, .rpw-row-actions, .rpw-editor-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.rpw-author-editor button { min-height: 2.6rem; padding: .45rem .8rem; cursor: pointer; }
+.rpw-author-editor button:disabled { cursor: not-allowed; opacity: .55; }
+.rpw-author-editor button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }
+.rpw-author-editor :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.rpw-author-editor fieldset { min-width: 0; margin-block: 1rem; padding: .75rem 1rem; border: 1px solid var(--border-color, currentColor); }
+.rpw-author-editor .rpw-module { padding-block: .25rem 1.5rem; border-bottom: 1px solid var(--border-color, currentColor); }
+.rpw-person-list > div { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: .4rem; }
+.rpw-diff-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.rpw-difference { padding-block: 1rem; border-bottom: 1px solid var(--border-color, currentColor); }
+.rpw-read-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rpw-author-editor dd { margin-inline-start: 1rem; overflow-wrap: anywhere; }
+.rpw-editor-actions { margin-block: 1.5rem; padding-block: 1rem; }
+.rpw-support-note { font-size: .95em; }
+@media (max-width: 42rem) { .rpw-diff-columns { grid-template-columns: 1fr; gap: .5rem; } }

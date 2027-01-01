@@ -1,0 +1,41 @@
+{
+  "arch": "aarch64",
+  "mirror": "https://packages.termux.dev/apt/termux-main",
+  "packages": [
+    {
+      "package": "c-ares",
+      "version": "1.34.9",
+      "sha256": "623d84855e176f3f2a415d24c0e1d2f529356f4b5439bb3313e6d7ff0da4585c"
+    },
+    {
+      "package": "libc++",
+      "version": "30",
+      "sha256": "53d0b84a7ba7459024257cb94d5b136fe13ef858567f65a8064b35950799f2ca"
+    },
+    {
+      "package": "libicu",
+      "version": "79.1",
+      "sha256": "83c980a010e957738e3567127801d66a1b9bd7e404a4fda98788048ee57d606c"
+    },
+    {
+      "package": "libsqlite",
+      "version": "3.54.1-2",
+      "sha256": "3f6368dbaa1faf4d6edf2844f6312d5eea25ebf1aea5912bd5cf622f7cb0083c"
+    },
+    {
+      "package": "nodejs-lts",
+      "version": "24.22.3",
+      "sha256": "80edcc73db025db0baa09be27e3d65a16e6f2a72ab925f1873a1b808ab857c28"
+    },
+    {
+      "package": "openssl",
+      "version": "1:3.6.5",
+      "sha256": "a2fb7856875e63ef6b90442752e05974813372c3ca86d2513a78ea43c67a0f8b"
+    },
+    {
+      "package": "zlib",
+      "version": "1.4",
+      "sha256": "e3027565ae50bcd8ba5113c988b589754ae192c9cc3e6afbe3e4ed7c06b2598e"
+    }
+  ]
+}

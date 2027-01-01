@@ -1,0 +1,33 @@
+{
+  "format": "create-game-template",
+  "id": "station",
+  "version": "0.1.0",
+  "protocolVersion": "0.2.0",
+  "description": "车站切片：3 地点（站台/候车室/储物间）、1 NPC、1 把钥匙、1 个锁门，一条「拿钥匙 → 开门 → 找东西」的链。",
+  "supportedProfiles": ["exploration", "intimate", "hybrid"],
+  "defaultProfile": "exploration",
+  "contentRatings": {
+    "exploration": "general",
+    "intimate": "mature",
+    "hybrid": "mature"
+  },
+  "profiles": {
+    "exploration": "profile/exploration.json",
+    "intimate": "profile/intimate.json",
+    "hybrid": "profile/hybrid.json"
+  },
+  "conformance": "core",
+  "contract": {
+    "places": 3,
+    "connections": 2,
+    "objects": 4,
+    "items": 1,
+    "npcs": 1,
+    "lockedDoors": 1
+  },
+  "notes": [
+    "模板自身的 manifest 只描述模板能力（支持的 profile、内容分级、数量契约），不会复制进生成包。",
+    "生成包的 manifest 由 tools/create-game.mjs 按本文件与命令行参数组装。",
+    "profile/ 下每个文件是一份纯数据 Profile 骨架；生成时只复制所选的那个到 profile/profile.json。"
+  ]
+}

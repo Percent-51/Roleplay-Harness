@@ -1,0 +1,15 @@
+{
+  "format": "open-facts@1",
+  "note": "最低限度的初始素材：一个地点（高楼入口）、玩家自己、一扇门、几条规则。别的东西不该预置——它们要由判决现场生成。",
+  "entries": [
+    { "op": "set", "path": ["places", "entrance"], "value": { "name": "高楼入口", "floor": 0 } },
+    { "op": "set", "path": ["places", "entrance", "door"], "value": { "state": "closed", "locked": true } },
+    { "op": "set", "path": ["actors", "player"], "value": { "role": "玩家", "location": "entrance" } },
+    { "op": "set", "path": ["clock", "elapsedMinutes"], "value": 0 }
+  ],
+  "rules": [
+    "动作只在当前地点的可见范围内成立；看不见的地方不能假设其存在。",
+    "门锁着时，先开锁才能过去。",
+    "耗时按分钟记；不知道耗时就记「不知道」，不编一个数。"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "neutral-post-station",
+  "pack": {
+    "id": "neutral-post-station",
+    "version": "0.1.0",
+    "defaultNpcLocation": "common",
+    "intentAliases": {
+      "take": { "objectId": "fridge", "itemId": "eggs", "objectWords": ["冰箱"], "itemWords": ["鸡蛋", "蛋"] },
+      "put": { "objectId": "fridge", "itemId": "eggs", "objectWords": ["冰箱"], "itemWords": ["鸡蛋", "蛋"] },
+      "check": { "npcId": "keeper", "objectId": "fridge", "itemId": "eggs" }
+    }
+  },
+  "places": {
+    "kitchen": { "id": "kitchen", "name": "厨房" },
+    "common": { "id": "common", "name": "公共间" }
+  },
+  "connections": [
+    { "from": "kitchen", "to": "common", "doorId": "door", "bidirectional": true, "minutes": 1 }
+  ],
+  "npcs": {
+    "keeper": {
+      "id": "keeper",
+      "name": "掌柜",
+      "role": "station_keeper"
+    }
+  },
+  "objects": {
+    "fridge": {
+      "id": "fridge",
+      "name": "冰箱",
+      "place": "kitchen",
+      "ownerId": "keeper",
+      "initialContents": [
+        { "itemId": "eggs", "quantity": 3 }
+      ]
+    },
+    "chair": {
+      "id": "chair",
+      "name": "椅子",
+      "place": "common",
+      "ownerId": "keeper"
+    },
+    "door": {
+      "id": "door",
+      "name": "门",
+      "place": "common",
+      "ownerId": "keeper",
+      "door": {
+        "closed": true,
+        "locked": false,
+        "noiseLevel": 2
+      }
+    },
+    "window": {
+      "id": "window",
+      "name": "窗",
+      "place": "kitchen",
+      "ownerId": "keeper"
+    }
+  },
+  "items": {
+    "eggs": {
+      "itemId": "eggs",
+      "name": "鸡蛋",
+      "weight": 0.1
+    }
+  }
+}

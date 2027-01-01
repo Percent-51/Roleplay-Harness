@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world-runtime.local/schemas/resolution.schema.json",
+  "title": "Resolution",
+  "description": "接入状态、目标结果、提交状态、正文状态分开记录。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["access", "goal", "commit", "narration", "reason", "source"],
+  "properties": {
+    "access": {
+      "enum": ["understood", "needs_clarification", "unsupported", "unavailable"]
+    },
+    "goal": {
+      "enum": ["not_started", "completed", "partial", "blocked", "failed"]
+    },
+    "commit": {
+      "enum": ["none", "candidate", "committed", "unknown", "rolled_back"]
+    },
+    "narration": {
+      "enum": ["pending", "ready", "failed"]
+    },
+    "reason": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "source": {
+      "enum": ["ai", "local", "rule", "user", "system"]
+    },
+    "needsUser": { "type": "boolean" },
+    "userQuestion": { "type": "string", "maxLength": 1200 }
+  }
+}

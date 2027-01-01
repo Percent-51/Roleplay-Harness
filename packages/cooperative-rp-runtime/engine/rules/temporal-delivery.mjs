@@ -1,0 +1,7 @@
+// 时钟、等待与已发生所见交付；不选择当前阶段。
+export const CLOCK_ADOPTION_RULE = 'clockAdoption.taskId 是仍未采用的玩家等待候选，只给采用顺序，不是事件或可引事实。核完整原话和该任务；可采用时只交 {"kind":"plan","tasks":[],"publish":[{"taskId":"准确候选ID","effectIndex":0}],"supersede":[]}，索引取候选有效后果。不同时派正文、接续、转交或 finish；若候选不成立，继续用原计划纠正或查询，不替玩家放行。';
+export const SOLO_WAIT_STOP_REVIEW_RULE = '只核当前未发表的单人等待候选。对照完整 input、原地限制、实际用时及 playerDecision.evidenceQuote，判断引句是否证明出现了原话要求停下的新风险或必须由玩家决定的具体变化；普通时间流逝、天黑、散场或等待还没完成，本身不证明必须改选。若条件成立，用原 plan 发表该裁决全部后果，可同批排唯一 closeTurn 正文（只依赖该裁决），实际发表后再写并独立验读。不要为换说法重裁。若条件不成立或站位、时点有误，取代整份候选，只重裁实际有差异的范围，明确缺的条件或错的依据；不删标记后沿用，不补写尚未发生的后段。需要旧依据时先 query，不代玩家继续等。';
+export const CLOCK_DELIVERY_RULE = 'worldHandoff 是已采用的时钟中断。逐句用其 sourceIds 核这次中断新增的结果及感官所见所闻；作废候选里的观察、完成动作或成功后果一概未发表。可写仍成立且有来源的旧状态、明确标记的旧回忆，不能拿它们证明眼下新动静。按实际中断交还玩家，不替玩家继续行动；验读发现混写时按原正文协议定点修稿，不重新推进世界。';
+export const CLOCK_UNSEEN_STOP_RULE = 'worldHandoff.waitStop 与其 sourceIds 确认实际已经过去的时间、本轮停下时玩家所在地点；这就是可交付的有限后果。它不证明未核实的日常行动已经办完或现场有/无异常，也不表示在此地点的具体站位和视野。交待实际时间与地点，留下一步给玩家。不要要求补齐中断的隐秘原因，不在此轮安排新的观察或移动，不引用未采用的任务成果。';
+export const WORLD_SIGHT_RULE = 'worldSightActors 只是本地待核的主体ID数组，不是玩家所见。按本次原话与现场阻隔，只在原地确实看见且能认出该主体时才填写单个对象，例如 "worldSight":{"actorId":"实际主体 ID","effectIndex":0}，不要写成数组。索引从 0 开始，指向仅玩家可见、关联该主体与当前地点的 observed 后果。若 repair.details 指明 world_sight 的 shape，完整重写裁决，实际认出才用该对象。只听、遮挡、看不清，照常写实际感官结果，不填 worldSight；不替玩家进门或补写看不见的变化。';
+export const WORLD_SIGHT_DELIVERY_RULE = 'worldHandoff 是玩家在当前位置实际认出主体后的新见闻。引用 sourceIds，分清这次看到的现状与早前发生的事，不替玩家再走一步或结算其他动作。';

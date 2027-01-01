@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPH 单卡 Mock</title>
+<style>
+  body { font: 18px/1.5 system-ui; margin: 20px; }
+  button, input, textarea { font: inherit; margin: 8px 0; max-width: 100%; }
+  button { padding: 8px 14px; }
+  textarea { display: block; box-sizing: border-box; width: 100%; }
+  #messages { white-space: pre-wrap; overflow-wrap: anywhere; }
+  #identity { font-size: 14px; overflow-wrap: anywhere; }
+  #status { display: block; }
+</style>
+<h1>一张卡 · Mock</h1>
+<input id="card" type="file" accept=".json,.png,application/json,image/png">
+<button id="import">导入</button>
+<button id="open" disabled>开局</button>
+<output id="status" role="status">正在读取会话…</output>
+<p id="identity"></p>
+<main id="messages"></main>
+<textarea id="text" rows="2" placeholder="说一句话" disabled></textarea>
+<button id="send" disabled>发送（Mock）</button>
+<button id="save" disabled>保存</button>
+<script>
+  const q = id => document.getElementById(id);
+  let current;
+  function render(state) {
+    current = state; window.singleCardState = state;
+    const view = state.view;
+    q('card').disabled = q('import').disabled = state.imported;
+    q('open').disabled = !state.imported || !!view;
+    q('text').disabled = q('send').disabled = q('save').disabled = !view;
+    q('identity').textContent = view ? state.name + ' · 会话 ' + view.sessionId + ' · 修订 ' + view.revision : state.name || '';
+    q('messages').textContent = view ? view.messages.map(row => (row.role === 'user' ? '玩家' : state.name) + '：' + row.text).join('\n\n') : '';
+    q('status').textContent = view ? '已回到当前会话' : state.imported ? '已导入，可开局' : '选择一张 ST 卡';
+    console.log('PAGE_STATE ' + JSON.stringify({ sessionId: view && view.sessionId, revision: view && view.revision,
+      messages: view ? view.messages.length : 0, nodePid: state.nodePid }));
+  }
+  async function request(path, body) {
+    const response = await fetch(path, body === undefined ? {} : { method: 'POST', body: body });
+    const result = await response.json();
+    if (!response.ok) throw new Error((result.code || '') + ' ' + result.message);
+    return result;
+  }
+  async function action(path, body, success) {
+    try { render(await request(path, body)); q('status').textContent = success; }
+    catch (error) { q('status').textContent = error.message; console.error(error.message); }
+  }
+  q('import').onclick = async () => {
+    const file = q('card').files[0];
+    if (!file) { q('status').textContent = '请先选择文件'; return; }
+    await action('/import', await file.arrayBuffer(), '已导入，可开局');
+  };
+  q('open').onclick = () => action('/open', '', '已开局');
+  q('send').onclick = async () => {
+    await action('/send', JSON.stringify({ text: q('text').value }), 'Mock 已回复');
+  };
+  q('save').onclick = () => action('/save', '', '保存已确认');
+  request('/state').then(render).catch(error => { q('status').textContent = error.message; });
+</script>
+</html>

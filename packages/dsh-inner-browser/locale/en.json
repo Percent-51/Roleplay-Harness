@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "title": "Background browser",
+    "description": "A browser the agent drives behind the chat, mirrored into the right column."
+  },
+  "side.label": "Background browser",
+  "side.empty": "No page open",
+  "side.connecting": "Connecting…",
+  "side.failed": "The picture did not connect",
+  "side.back": "Back",
+  "side.forward": "Forward",
+  "side.reload": "Reload",
+  "side.address": "Enter an address",
+  "side.type": "Type here"
+}

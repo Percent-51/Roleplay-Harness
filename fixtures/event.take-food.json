@@ -1,0 +1,39 @@
+{
+  "id": "evt-take-eggs-001",
+  "clock": 1146,
+  "actorId": "player",
+  "actionType": "take",
+  "placeId": "room_fridge",
+  "objectId": "fridge",
+  "effects": [
+    {
+      "type": "inventory.transfer",
+      "from": "fridge",
+      "to": "player",
+      "itemId": "eggs",
+      "quantity": 1
+    },
+    {
+      "type": "trace.add",
+      "trace": {
+        "type": "missing_item",
+        "placeId": "room_fridge",
+        "objectId": "fridge",
+        "itemId": "eggs",
+        "quantity": 1,
+        "text": "冰箱里少了一个鸡蛋。",
+        "clock": 1146,
+        "visibility": "hidden",
+        "concealable": true
+      }
+    }
+  ],
+  "byproducts": {
+    "noise": 2,
+    "light": 0,
+    "timeMinutes": 5,
+    "traceTypes": ["missing_item"]
+  },
+  "witnessIds": ["npc_house_d01"],
+  "source": "action"
+}

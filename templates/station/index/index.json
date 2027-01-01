@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "context-index-0.1",
+  "about": "上下文索引（ContextCandidate 源）。只放作者愿意被检索的条目；披露由观察者证据决定，不在这里授权。tokens 是预算估算值，不是 tokenizer 结果。",
+  "entries": [
+    {
+      "id": "place-platform",
+      "kind": "place",
+      "title": "站台",
+      "text": "露天的站台，风从轨道那头灌过来。长椅上落着一层薄灰。",
+      "knowledgeClass": "public",
+      "rating": "general",
+      "keywords": ["站台", "platform", "长椅", "风"],
+      "tokens": 48
+    },
+    {
+      "id": "place-waiting-room",
+      "kind": "place",
+      "title": "候车室",
+      "text": "候车室里亮着一盏灯，靠墙一排储物柜，尽头是通往储物间的门。",
+      "knowledgeClass": "public",
+      "rating": "general",
+      "keywords": ["候车室", "waiting_room", "储物柜", "门"],
+      "tokens": 52
+    },
+    {
+      "id": "place-storage",
+      "kind": "place",
+      "title": "储物间",
+      "text": "储物间里堆着几个木箱，空气里有股旧纸板的味道。",
+      "knowledgeClass": "public",
+      "rating": "general",
+      "keywords": ["储物间", "storage", "木箱"],
+      "tokens": 40
+    },
+    {
+      "id": "npc-attendant",
+      "kind": "npc",
+      "title": "站务员",
+      "text": "站务员靠在候车室的柜台后面，制服外套披在椅背上。",
+      "knowledgeClass": "public",
+      "rating": "general",
+      "keywords": ["站务员", "attendant", "柜台"],
+      "tokens": 45
+    },
+    {
+      "id": "rule-door-key",
+      "kind": "rule",
+      "title": "锁门与钥匙",
+      "text": "储物间的门是锁着的；开锁需要对应的钥匙，钥匙不在门上。",
+      "knowledgeClass": "public",
+      "rating": "general",
+      "keywords": ["锁", "钥匙", "开门", "unlock"],
+      "tokens": 38
+    },
+    {
+      "id": "lore-storage-secret",
+      "kind": "lore",
+      "title": "储物间里的东西",
+      "text": "储物间最里面的木箱编号与车站记录对不上，有人把一批货留在了这里。",
+      "knowledgeClass": "npc_private",
+      "subject": "attendant",
+      "predicate": "storage_cargo",
+      "rating": "general",
+      "keywords": ["储物间", "货", "记录"],
+      "tokens": 56
+    }
+  ]
+}

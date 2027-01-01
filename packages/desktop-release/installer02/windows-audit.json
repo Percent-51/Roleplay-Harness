@@ -1,0 +1,147 @@
+{
+  "format": "rph-win-x64-audit/v1",
+  "auditedDynamicImports": [
+    {
+      "path": "harness-v1/code-snapshot.mjs",
+      "expression": "import(pathToFileURL(path.join(root, file)).href)",
+      "sha256": "a2534c5849f7df9a6217fb0f1d9a1a466250bb09a8c1c1b6282c6430c98bffeb",
+      "reason": "仅加载已核快照声明；复制路径与resolve/load hooks校验执行范围、模块与核准字节。"
+    },
+    {
+      "path": "packages/desktop-product/installed-native-profile.mjs",
+      "expression": "import(url)",
+      "sha256": "7bb6b69573c32cfb7414dc05053ee9f6f60eb92513ace60f0b7a7dd14d3e5058",
+      "reason": "固定 installed-native layout 的 DSH 0.2.1-rc.2 / Tavern 3.3.0 资源加载：仅解析已核安装资源根内模块，不接受卡片或模型输出传入 URL。"
+    },
+    {
+      "path": "packages/runtime-adapters/dsh-tavern/creator-owner-plugin.candidate.mjs",
+      "expression": "import(pathToFileURL(join(config.sourceRoot, 'tavern-plugin/lib/domain/card-openings.js')).href)",
+      "sha256": "89b96e2155477024b2dce0d5bb791bcae7f534ad679d3599f2ca2657379c27ab",
+      "reason": "便携版未启用外部 DSH owner。仅外部创作预约会从指定 sourceRoot 加载固定 card-openings，或从 runtimeRoot 解析固定 dsh-llm 和 opening tool 的 dsh-tools。随包工坊使用本地宿主。"
+    },
+    {
+      "path": "packages/runtime-adapters/dsh-tavern/creator-owner-registry.candidate.mjs",
+      "expression": "import(pathToFileURL(load.resolve('@deepseek-ai/dsh-llm')).href)",
+      "sha256": "f74636e98dd18a75373ecfc71f756bd7c810d55ffbc0a02a815c59ed0d9fd543",
+      "reason": "便携版未启用外部 DSH owner。仅外部创作预约会从指定 sourceRoot 加载固定 card-openings，或从 runtimeRoot 解析固定 dsh-llm 和 opening tool 的 dsh-tools。随包工坊使用本地宿主。"
+    },
+    {
+      "path": "packages/runtime-adapters/dsh-tavern/creator-owner-registry.candidate.mjs",
+      "expression": "import(pathToFileURL(load.resolve('@deepseek-ai/dsh-tools')).href)",
+      "sha256": "f74636e98dd18a75373ecfc71f756bd7c810d55ffbc0a02a815c59ed0d9fd543",
+      "reason": "便携版未启用外部 DSH owner。仅外部创作预约会从指定 sourceRoot 加载固定 card-openings，或从 runtimeRoot 解析固定 dsh-llm 和 opening tool 的 dsh-tools。随包工坊使用本地宿主。"
+    }
+  ],
+  "assets": [
+    {
+      "path": "dxil.dll",
+      "sha256": "77e039c905030a641e53658a008b74e90635a5ea9b6b79eabd0f2003bdfca59a",
+      "vendor": "official-electron",
+      "version": "44.7.0",
+      "approvals": [
+        {
+          "category": "microsoft-ci",
+          "reason": "已批准官方资产内具名CI/上游示例/浏览器占位文字，逐字原文件绑定，不含本机用户路径。",
+          "ranges": [
+            [1169272, 39],
+            [1169512, 55],
+            [1170056, 36],
+            [1171536, 37],
+            [1171736, 43],
+            [1173192, 36],
+            [1173280, 31],
+            [1178584, 34],
+            [1178808, 55],
+            [1179016, 33],
+            [1179144, 41],
+            [1179272, 34],
+            [1180048, 40],
+            [1180120, 35],
+            [1181416, 36],
+            [1183176, 38],
+            [1183776, 54],
+            [1184048, 36],
+            [1185608, 35],
+            [1188960, 37],
+            [1189024, 38],
+            [1230624, 66],
+            [1231944, 52],
+            [1234576, 38],
+            [1243256, 44],
+            [1249440, 51],
+            [1249776, 45],
+            [1252352, 46],
+            [1252456, 53],
+            [1254664, 43],
+            [1256168, 34],
+            [1275656, 37],
+            [1304944, 42],
+            [1348396, 57]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "electron.exe",
+      "sha256": "2529b494f4123f152bce346051f7bd855ef95006424a561953cf17c49a3d1ba8",
+      "vendor": "official-electron",
+      "version": "44.7.0",
+      "approvals": [
+        {
+          "category": "upstream-example",
+          "reason": "已批准官方资产内具名CI/上游示例/浏览器占位文字，逐字原文件绑定，不含本机用户路径。",
+          "ranges": [
+            [210038490, 22],
+            [210038525, 22],
+            [210042011, 12],
+            [210042030, 17],
+            [210057183, 11]
+          ]
+        },
+        {
+          "category": "browser-privacy-placeholder",
+          "reason": "已批准官方资产内具名CI/上游示例/浏览器占位文字，逐字原文件绑定，不含本机用户路径。",
+          "ranges": [
+            [213514336, 11],
+            [224653867, 12]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "node.exe",
+      "sha256": "5c976096e04e5c2c1f091938926234cc9fbebfe9787ddd149351b3b0ecc707b5",
+      "vendor": "standard-node",
+      "version": "24.20.0",
+      "approvals": [
+        {
+          "category": "upstream-example",
+          "reason": "已批准官方资产内具名CI/上游示例/浏览器占位文字，逐字原文件绑定，不含本机用户路径。",
+          "ranges": [
+            [88752388, 22],
+            [88752424, 22],
+            [88756023, 12],
+            [88756042, 17],
+            [88771683, 11]
+          ]
+        },
+        {
+          "category": "node-upstream-build",
+          "reason": "已批准官方资产内具名CI/上游示例/浏览器占位文字，逐字原文件绑定，不含本机用户路径。",
+          "ranges": [
+            [89667583, 70],
+            [89918547, 54],
+            [91177992, 26]
+          ]
+        },
+        {
+          "category": "openssl-public-default",
+          "reason": "已批准官方资产内具名CI/上游示例/浏览器占位文字，逐字原文件绑定，不含本机用户路径。",
+          "ranges": [
+            [90375379, 33]
+          ]
+        }
+      ]
+    }
+  ]
+}

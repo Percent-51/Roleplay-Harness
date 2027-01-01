@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world-runtime.local/schemas/effect.schema.json",
+  "title": "Effect",
+  "description": "受控效果原语。结构校验不等于权限校验；字段、对象、主体和载荷仍须世界内核核实。",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "entityId", "path", "value"],
+      "properties": {
+        "type": { "const": "state.set" },
+        "entityId": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "value": true
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "entityId", "path", "delta"],
+      "properties": {
+        "type": { "const": "state.delta" },
+        "entityId": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "delta": { "type": "number" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "from", "to", "itemId", "quantity"],
+      "properties": {
+        "type": { "const": "inventory.transfer" },
+        "from": { "type": "string", "minLength": 1 },
+        "to": { "type": "string", "minLength": 1 },
+        "itemId": { "type": "string", "minLength": 1 },
+        "quantity": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "holderId", "itemId", "quantity"],
+      "properties": {
+        "type": { "const": "inventory.consume" },
+        "holderId": { "type": "string", "minLength": 1 },
+        "itemId": { "type": "string", "minLength": 1 },
+        "quantity": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "objectId"],
+      "properties": {
+        "type": { "const": "object.contents" },
+        "objectId": { "type": "string", "minLength": 1 },
+        "add": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/quantityItem" }
+        },
+        "remove": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/quantityItem" }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "placeId", "set"],
+      "properties": {
+        "type": { "const": "place.state" },
+        "placeId": { "type": "string", "minLength": 1 },
+        "set": { "type": "object" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "objectId", "set"],
+      "properties": {
+        "type": { "const": "door.state" },
+        "objectId": { "type": "string", "minLength": 1 },
+        "set": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "closed": { "type": "boolean" },
+            "locked": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "trace"],
+      "properties": {
+        "type": { "const": "trace.add" },
+        "trace": { "$ref": "#/$defs/trace" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "level", "placeId"],
+      "properties": {
+        "type": { "const": "noise.emit" },
+        "level": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "placeId": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "maxLength": 300 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "level", "placeId"],
+      "properties": {
+        "type": { "const": "light.emit" },
+        "level": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "placeId": { "type": "string", "minLength": 1 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "npcId", "fact"],
+      "properties": {
+        "type": { "const": "perception.observe" },
+        "npcId": { "type": "string", "minLength": 1 },
+        "fact": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "npcId", "belief"],
+      "properties": {
+        "type": { "const": "belief.update" },
+        "npcId": { "type": "string", "minLength": 1 },
+        "belief": { "$ref": "#/$defs/belief" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "npcId", "targetId", "delta"],
+      "properties": {
+        "type": { "const": "relationship.change" },
+        "npcId": { "type": "string", "minLength": 1 },
+        "targetId": { "type": "string", "minLength": 1 },
+        "delta": { "type": "number" }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "observerId", "subjectId", "kind", "dimension", "delta", "reason", "eventId"],
+      "properties": {
+        "type": { "const": "social.change" },
+        "observerId": { "type": "string", "minLength": 1 },
+        "subjectId": { "type": "string", "minLength": 1 },
+        "kind": { "const": "relationship" },
+        "dimension": { "enum": ["trust", "attraction", "tension", "familiarity"] },
+        "delta": { "type": "integer", "minimum": -20, "maximum": 20 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "eventId": { "type": "string", "minLength": 1 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "observerId", "subjectId", "kind", "dimension", "delta", "reason", "eventId"],
+      "properties": {
+        "type": { "const": "social.change" },
+        "observerId": { "type": "string", "minLength": 1 },
+        "subjectId": { "type": "string", "minLength": 1 },
+        "kind": { "const": "reputation" },
+        "dimension": { "const": "level" },
+        "delta": { "type": "integer", "minimum": -20, "maximum": 20 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "eventId": { "type": "string", "minLength": 1 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "actorId", "amount", "reason"],
+      "properties": {
+        "type": { "const": "body.strain" },
+        "actorId": { "type": "string", "minLength": 1 },
+        "amount": { "type": "number", "minimum": 0 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 120 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "entityId", "factId"],
+      "properties": {
+        "type": { "const": "knowledge.reveal" },
+        "entityId": { "type": "string", "minLength": 1 },
+        "factId": { "type": "string", "minLength": 1 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "npcId", "event"],
+      "properties": {
+        "type": { "const": "intimate.change" },
+        "npcId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "event": { "type": "object" }
+      }
+    }
+  ],
+  "$defs": {
+    "quantityItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["itemId", "quantity"],
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1 },
+        "quantity": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "placeId", "text", "clock"],
+      "properties": {
+        "type": {
+          "enum": ["missing_item", "moved_object", "open_door", "closed_door", "noise", "light", "wet", "smell", "other"]
+        },
+        "placeId": { "type": "string", "minLength": 1 },
+        "objectId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "quantity": { "type": "number" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "clock": { "type": "integer", "minimum": 0 },
+        "visibility": { "enum": ["visible", "hidden", "covered"] },
+        "concealable": { "type": "boolean" }
+      }
+    },
+    "belief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject", "predicate", "value", "source", "confidence"],
+      "properties": {
+        "subject": { "type": "string", "minLength": 1 },
+        "predicate": { "type": "string", "minLength": 1 },
+        "value": true,
+        "source": {
+          "enum": ["observation", "told", "rumor", "inference", "assumption"]
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "basedOn": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

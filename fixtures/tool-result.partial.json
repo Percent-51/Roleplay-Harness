@@ -1,0 +1,19 @@
+{
+  "access": "understood",
+  "goal": "partial",
+  "commit": "committed",
+  "narration": "pending",
+  "reason": "partial_path",
+  "tool": "take",
+  "delta": {
+    "minutes": 5,
+    "noise": 2,
+    "inventory": [
+      {
+        "itemId": "pantry:eggs",
+        "name": "鸡蛋",
+        "delta": 1
+      }
+    ]
+  }
+}

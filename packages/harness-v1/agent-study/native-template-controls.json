@@ -1,0 +1,34 @@
+{
+  "contract": "native-template-controls@1",
+  "kind": "template-neutral-controls",
+  "notAuthorFacts": true,
+  "request": {
+    "contract": "ag-compat-materials@1",
+    "systemMessages": [
+      {
+        "role": "system",
+        "content": "仅依据本轮明确提供的作品材料和已接受历史处理请求；缺失事实保持未知，不自行补造人物、地点、数值或已发生事件。"
+      }
+    ],
+    "entries": [],
+    "regexScripts": [],
+    "settings": {}
+  },
+  "result": {
+    "contract": "ag-compat-result-materials@2",
+    "projection": "none",
+    "schema": {},
+    "regexScripts": []
+  },
+  "public": {
+    "contract": "ag-public-materials@1",
+    "public": true,
+    "entries": []
+  },
+  "boundaries": {
+    "worldbook": "enters the curator through native-source.json; never duplicated into request.entries",
+    "people": "empty until a confirmed source pointer maps a role",
+    "unknowns": ["content.scene", "content.location", "content.rules", "content.people[].motive", "content.people[].oldPromise", "initial.weather", "initial.day", "initial.place"],
+    "state": "none; original card mechanics are not supported by this slice"
+  }
+}

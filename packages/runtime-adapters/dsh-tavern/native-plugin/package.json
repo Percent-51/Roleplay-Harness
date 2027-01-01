@@ -1,0 +1,13 @@
+{
+  "name": "@world-runtime/dsh-tavern-native-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./index.mjs", "./client": "./client.js", "./package.json": "./package.json" },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": ["@deepseek-ai/dsh-api-remotes", "@deepseek-ai/dsh-client-ui-session", "@deepseek-ai/dsh-client-ui-workspace", "@deepseek-ai/dsh-client-connection", "dsh-better-sidebar", "dsh-tavern-plugin"]
+    }
+  }
+}

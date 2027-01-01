@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world-runtime.local/schemas/belief.schema.json",
+  "title": "Belief",
+  "description": "观察者根据观察、告知、传闻或推断形成的信念；不是世界真相。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "holderId", "subject", "predicate", "value", "source", "confidence", "clock"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^belief-[A-Za-z0-9._-]+$" },
+    "holderId": { "type": "string", "minLength": 1 },
+    "subject": { "type": "string", "minLength": 1 },
+    "predicate": { "type": "string", "minLength": 1 },
+    "value": true,
+    "source": {
+      "enum": ["observation", "told", "rumor", "inference", "assumption"]
+    },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "clock": { "type": "integer", "minimum": 0 },
+    "basedOn": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "sourceChain": {
+      "description": "传闻链：依次记录把该信念传过来的说话者（不含持有者本人）。",
+      "type": "array",
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

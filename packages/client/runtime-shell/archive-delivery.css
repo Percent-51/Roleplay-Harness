@@ -1,0 +1,8 @@
+.rph-archive-delivery{position:fixed;right:20px;bottom:20px;z-index:2100;max-width:min(460px,calc(100vw - 40px));max-height:70vh;overflow:auto;padding:20px;border:1px solid var(--border-subtle);border-radius:var(--radius-md,14px);background:var(--bg-elevated,#fff);color:var(--text-primary,#222);box-shadow:var(--shadow-float);font-size:14px;line-height:1.55}
+.rph-archive-delivery[hidden]{display:none}
+.rph-archive-delivery .rph-banner-actions{display:flex;flex-wrap:wrap;gap:8px}
+.rph-archive-delivery button{min-height:44px}
+.work-availability{font-size:13px;line-height:1.4}
+[data-work-availability="needs-runtime"],[data-work-availability="preview"]{color:var(--text-primary);background:var(--bg-surface)}
+[data-work-availability="damaged"]{color:var(--danger)}
+@media(max-width:600px){.rph-archive-delivery{bottom:12px;right:12px;max-width:calc(100vw - 24px);padding:16px}}

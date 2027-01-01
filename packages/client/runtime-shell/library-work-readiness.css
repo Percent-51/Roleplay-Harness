@@ -1,0 +1,35 @@
+/* Library card copy stays outside the artwork: no hover-only explanation or tiny cover text. */
+.work-card-readiness {
+  display: block;
+  padding: 10px;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.work-card-runtime-explanation {
+  padding: 0 10px 10px;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.work-card-runtime-explanation > summary {
+  min-height: 44px;
+  padding-block: 12px;
+  cursor: pointer;
+  color: var(--accent);
+}
+.work-card-runtime-explanation p { margin: 0; }
+#works-inspect-panel .work-runtime-explanation {
+  padding: 12px;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  font-size: 14px;
+  line-height: 1.5;
+}
+#works-inspect-panel .work-runtime-explanation > summary { min-height: 44px; cursor: pointer; }
+#works-inspect-panel .work-runtime-explanation p { margin-block: 8px 0; }

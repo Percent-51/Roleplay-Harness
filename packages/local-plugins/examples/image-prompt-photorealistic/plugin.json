@@ -1,0 +1,8 @@
+{
+  "id": "image-prompt-photorealistic",
+  "name": "写实风生图提示词",
+  "version": "1.0.0",
+  "capabilities": ["image.prompt"],
+  "permissions": ["messages.read"],
+  "entry": "index.js"
+}

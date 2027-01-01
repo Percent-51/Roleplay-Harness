@@ -1,0 +1,47 @@
+{
+  "name": "@world-runtime/creator-panel",
+  "version": "0.1.0-source",
+  "private": true,
+  "description": "DSH native creator (作品) panel and opt-in managed multi-runtime library, built for the official ModuleLoader.",
+  "type": "module",
+  "files": [
+    "src",
+    "lib",
+    "multi-runtime-host.mjs",
+    "unified-runtime-host.mjs",
+    "cordis.patch.yml",
+    "application-entry.patch.yml"
+  ],
+  "exports": {
+    ".": "./src/host/index.js",
+    "./client": "./lib/client.js",
+    "./host/multi-runtime": "./multi-runtime-host.mjs",
+    "./host/unified-runtime": "./unified-runtime-host.mjs",
+    "./host/application-provider": "./src/host/application-provider.mjs",
+    "./host/application-entry": "./src/host/application-entry.mjs",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*"
+  },
+  "dshSourceOnly": {
+    "state": "built",
+    "blockedBy": null,
+    "expectedBundle": "lib/client.js",
+    "builtAt": "2026-11-17T16:49:21.982122+00:00",
+    "bundler": "esbuild 0.28.2 (devDependency, exact)",
+    "note": "正式ModuleLoader产物960142字节：main在上海11/18 00:42:48及构建前核当前无正式multi-runtime-client宿主/原六口，61150为闭包内存静态演示、ST4671/4672和第三4608独立native图未动。按2255/2326/0006已准绑定，原client owner0046实际采用13执行源与接口14目标，main原build-client入口退出0，单registration/单factory及exports/inject有效。960218B投影只差虚拟未安装service的来源路径注释76B，全部可执行文本相等；13源准确candidate核等。全41仅这14已采用，其余27及两个main merged launcher仍未写；新configured接缝0042已准，当前cooperative自然玩法不由此签收。完整旧925988B/manifest/49浏览器依赖及absent恢复语义见analysis/multi-runtime-20261115/main-unified-client-050/client-only-cold-0044/RESTORE-MAP.json。尚未启动正式认证host/真实模型/整host玩家旅程，原61150不热替换。"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

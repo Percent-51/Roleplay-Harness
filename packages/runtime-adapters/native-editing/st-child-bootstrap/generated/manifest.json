@@ -1,0 +1,81 @@
+{
+  "contract": "st-native-editing-child-bootstrap@1",
+  "version": "1.19.0",
+  "license": "AGPL-3.0",
+  "environment": "RPH_ST_NATIVE_EDITING_BINDING_V1",
+  "requires": {
+    "authorityRoot": "../../st-authority/generated-r3",
+    "authorityContract": "st-native-editing-supply@1",
+    "authorityFiles": [
+      "src/endpoints/characters.js",
+      "src/endpoints/settings.js",
+      "src/endpoints/users-private.js",
+      "src/endpoints/content-manager.js",
+      "src/server-startup.js",
+      "src/native-editing/authority.mjs",
+      "src/native-editing/editing-router.mjs",
+      "src/native-editing/service.mjs",
+      "src/native-editing/fields.mjs",
+      "public/scripts/native-editing.mjs"
+    ]
+  },
+  "inventory": [
+    {
+      "file": "server.js",
+      "bytes": 1113
+    },
+    {
+      "file": "src/native-editing/child-bootstrap.mjs",
+      "bytes": 3305
+    },
+    {
+      "file": "LICENSE",
+      "bytes": 34523
+    }
+  ],
+  "closure": [
+    {
+      "from": "server.js",
+      "specifier": "./src/command-line.js",
+      "resolved": "src/command-line.js",
+      "provider": "original-st"
+    },
+    {
+      "from": "server.js",
+      "specifier": "./src/server-directory.js",
+      "resolved": "src/server-directory.js",
+      "provider": "original-st"
+    },
+    {
+      "from": "server.js",
+      "specifier": "./src/native-editing/child-bootstrap.mjs",
+      "resolved": "src/native-editing/child-bootstrap.mjs",
+      "provider": "bootstrap"
+    },
+    {
+      "from": "server.js",
+      "specifier": "./src/native-editing/authority.mjs",
+      "resolved": "src/native-editing/authority.mjs",
+      "provider": "authority-r3"
+    },
+    {
+      "from": "server.js",
+      "specifier": "./src/server-main.js",
+      "resolved": "src/server-main.js",
+      "provider": "original-st"
+    },
+    {
+      "from": "src/native-editing/child-bootstrap.mjs",
+      "specifier": "node:path",
+      "resolved": null,
+      "provider": "node"
+    }
+  ],
+  "activation": "explicit-trusted-parent-binding",
+  "capabilities": {
+    "dtoReadSave": true,
+    "stockUiCas": false,
+    "presetSelection": false,
+    "scopedRegexGrant": false
+  }
+}

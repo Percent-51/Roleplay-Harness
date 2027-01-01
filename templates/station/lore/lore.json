@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "lore-0.1",
+  "about": "结构化条目录入位。每条都是数据，不是提示词；上下文索引（index/index.json）从这里取材。",
+  "entries": [
+    {
+      "id": "lore-station",
+      "kind": "lore",
+      "title": "这座车站",
+      "text": "一座只有两个人在用的旧车站：站台、候车室、储物间。末班车已经开走，下一班要等到天亮。",
+      "knowledgeClass": "public",
+      "tags": ["setting"]
+    },
+    {
+      "id": "lore-storage-door",
+      "kind": "lore",
+      "title": "储物间的门",
+      "text": "储物间的门锁着。站务员说钥匙在储物柜里，但没人说过储物间里有什么。",
+      "knowledgeClass": "public",
+      "tags": ["goal"]
+    }
+  ]
+}

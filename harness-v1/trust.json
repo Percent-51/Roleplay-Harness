@@ -1,0 +1,13 @@
+{
+  "generatedBy": "Codex A V3-02 - host-side trust registry for reviewed demo code and declared dependencies.",
+  "code": {
+    "card-demo:entry.mjs": "sha256:708e8ec74144ec7b34f27b02010732699b1b472717abc30f4aab35f3b0a8e3c2",
+    "card-demo:mock.mjs": "sha256:9cefa807503246b7b4b4d952fa1a050d547855bffeffb683048a7c5e2365dce9",
+    "card-demo:tools/settings-search.mjs": "sha256:db19230783a1038c2976975ce95d36831f6c2215cb57f2f132e842c95467d878",
+    "five-demo:entry.mjs": "sha256:c278f9b6281638c547815c576f9d39af0e9ac6c7a698cf143278f746d5675351",
+    "five-demo:mock.mjs": "sha256:db3a322cead26150c0f831dd21d89adcd62889c5171552d3b309824a3b0751b2",
+    "five-demo:programs/curator.mjs": "sha256:e22af0da3f857be2dd09b2e4729ff5444b83d08248a0dd070929c533293034ac",
+    "five-demo:programs/historian.mjs": "sha256:f42202bc486f9e4a3acd217fd8912865e07c393a07d09d29d2aab3f828645c69",
+    "five-demo:fold.mjs": "sha256:e2e1ef2471addfc11df47974b4fb448ceaf682cfd8a672ca7d6fc6107a447a97"
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "format": "lw-work/v1",
+  "manifest": {
+    "id": "lw-universal-starter",
+    "title": "雾港值班站（LW 通用作品箱子标准样板）",
+    "version": "1.0.0",
+    "summary": "一份不绑题材的 Living-World 通用作品箱子样板：展示开箱说明书、世界档案柜、托管硬账动作与 ST/AT 兼容屏幕投影如何协同工作。",
+    "tags": ["样板", "通用结构"]
+  },
+  "openings": [
+    {
+      "id": "shift-evening",
+      "label": "傍晚接班（标准开局）",
+      "time": 0,
+      "phase": "evening",
+      "locationId": "loc_station",
+      "present": ["npc_aning"],
+      "summary": "暮色漫过防波堤，你推开值班站玻璃门。阿宁把维修日志往桌角推了推，连廊尽头的应急灯还没亮起。",
+      "ledgerOverrides": {
+        "parts": 4
+      }
+    },
+    {
+      "id": "shift-storm",
+      "label": "暴雨急修（紧缺开局）",
+      "time": 60,
+      "phase": "storm",
+      "locationId": "loc_station",
+      "present": ["npc_aning"],
+      "summary": "暴雨拍打着值班站窗玻璃，备用电源指示灯急促闪烁。阿宁正拧紧防水手电筒，清点剩下的零件。",
+      "ledgerOverrides": {
+        "parts": 2
+      }
+    }
+  ],
+  "world": {
+    "id": "lw-universal-starter",
+    "title": "雾港值班站",
+    "version": "1.0.0",
+    "premise": "海港值班站日常维修与值守。程序算准物料，人物按各自掌握的事实独立判断。",
+    "narrativeStyle": "二人称沉浸视角，先写眼前声响与触感，再推进对话与行动；贯彻零翻译律（用动作与语气呈现情绪，不替读者总结关系）与开放收束（结尾把决定权交回玩家，绝不代写玩家台词或动作）。",
+    "opening": {
+      "time": 0,
+      "phase": "evening",
+      "locationId": "loc_station",
+      "present": ["npc_aning"],
+      "summary": "暮色漫过防波堤，你推开值班站玻璃门。"
+    }
+  },
+  "rules": [
+    {
+      "id": "rule_repair_parts",
+      "title": "维修硬耗材规则",
+      "text": "组装应急维修包必须实际消耗 2 份零件，缺料时不得凭空拼出设备；设备修好与否必须以实际动手或亲眼查验为准。",
+      "mode": "constant",
+      "targetRoles": ["arbiter"],
+      "initialVisibility": { "scope": "public" }
+    },
+    {
+      "id": "rule_cognitive_firewall_and_pacing",
+      "title": "认知防火墙与向前失败",
+      "text": "角色仅凭亲眼所见、亲耳所闻和可信记录做判断，信息不足时允许基于性格合理猜错，严禁读心或跨场全知；玩家行动受挫或缺料时推动新代价或新线索（向前失败），不原地卡死。",
+      "mode": "constant",
+      "targetRoles": ["arbiter", "narrator"],
+      "initialVisibility": { "scope": "public" }
+    }
+  ],
+  "lore": {
+    "locations": [
+      {
+        "id": "loc_station",
+        "name": "值班站",
+        "description": "摆放着维修台、日志本与备件箱的值班室。",
+        "routes": [
+          { "to": "loc_corridor", "minutes": 3, "label": "通往连廊" }
+        ]
+      },
+      {
+        "id": "loc_corridor",
+        "name": "海堤连廊",
+        "description": "连接值班站与灯塔基座的半封闭通道，海风直灌。",
+        "routes": [
+          { "to": "loc_station", "minutes": 3, "label": "返回值班站" }
+        ]
+      }
+    ],
+    "entries": [
+      {
+        "id": "fact_corridor_lamp",
+        "title": "连廊应急灯接触不良",
+        "text": "连廊尽头的应急灯接线盒受潮，需要一份应急维修包才能稳妥修复。",
+        "mode": "smart",
+        "triggers": { "locations": ["loc_corridor"], "keywords": ["灯", "连廊", "维修"] },
+        "initialVisibility": { "scope": "public" }
+      },
+      {
+        "id": "fact_cable_fault_secret",
+        "title": "主缆隐性绝缘击穿",
+        "text": "三号防波堤下方的旧主缆其实在上个月就出现局部绝缘击穿，港口调度处压下了检修单。",
+        "mode": "smart",
+        "triggers": { "locations": ["loc_corridor"], "keywords": ["主缆", "绝缘", "调度处"] },
+        "initialVisibility": { "scope": "world_only" },
+        "observableClue": "连廊配电箱旁隐约飘出一股潮湿橡胶焦糊味，电流表指针偶尔轻轻发颤。",
+        "rumorFallback": "港区老电工私下嚼舌根说三号堤那边线路早就不太稳，但没人见过正式检修单。"
+      }
+    ],
+    "clocks": [
+      {
+        "id": "clk_tide",
+        "title": "涨潮预警",
+        "segments": 4,
+        "initial": 0,
+        "visibility": "public",
+        "softWarning": "防波堤外拍岸浪声越来越密，海水已经漫上最底层的青苔台阶。",
+        "hardConsequence": "潮水倒灌进海堤连廊低洼处，未及时断电的线路立刻跳闸。"
+      },
+      {
+        "id": "clk_cable_hidden",
+        "title": "地下主缆隐性老化",
+        "segments": 6,
+        "initial": 1,
+        "visibility": "world_only"
+      }
+    ]
+  },
+  "characters": {
+    "fixed": [
+      {
+        "id": "npc_aning",
+        "name": "阿宁",
+        "aliases": ["值班员"],
+        "core": {
+          "identity": "雾港值班站夜班技术员，负责线路巡检与备件台账。",
+          "anchorA": "沉稳务实，分得清亲眼所见和道听途说。",
+          "desireFearB": "想平安守完夜班，最忌讳违章带电操作。",
+          "boundaryF": "绝不伪造安全巡检记录，也不替旁人省掉安全步骤。",
+          "voiceV": "说话简短克制，习惯先核事实再表态。",
+          "voiceTic": "开口前常先用指节轻敲一下日志本封皮。",
+          "dailyLoop": "整点抄录电流表读数、清点备件箱、巡查防波堤连廊湿度。",
+          "secretAgenda": "暗中留存了一份未上交的旧主缆异常读数，想攒够实据再向港务局实名报修。",
+          "initialLocationId": "loc_station",
+          "initialCondition": "正在核对当班维修清单"
+        },
+        "tensions": {
+          "player": "一面欣赏对方肯按流程干活，一面仍防着新人把未核实的线路异常提前捅出去。"
+        },
+        "stages": [
+          {
+            "id": "stage_rookie_watch",
+            "kind": "milestone",
+            "order": 1,
+            "initial": true,
+            "label": "初接夜班",
+            "archivedSummary": "初接夜班时公事公办，对搭档只按安全手册打交道。",
+            "overrides": {
+              "initialCondition": "一边核对清单一边观察新搭档的手脚是否稳妥"
+            }
+          },
+          {
+            "id": "stage_trusted_partner",
+            "kind": "milestone",
+            "order": 2,
+            "label": "同守风夜",
+            "aliasesAdd": ["宁姐"],
+            "overrides": {
+              "voiceV": "语气仍干脆利落，但愿意把未公开的线路疑点摊在桌上一起商量。"
+            }
+          },
+          {
+            "id": "overlay_drenched",
+            "kind": "state",
+            "priority": 60,
+            "label": "淋雨受寒",
+            "overrides": {
+              "voiceTic": "边擦袖口海水边压低声音，语速比平时快半拍。"
+            }
+          }
+        ],
+        "dossier": [
+          {
+            "dimension": "ID",
+            "slotId": "role",
+            "scope": "日常职业身份",
+            "text": "雾港值班站夜班技术员，负责线路巡检与备件台账。",
+            "tag": "[基线]"
+          },
+          {
+            "dimension": "D",
+            "slotId": "habit",
+            "scope": "安全操作习惯",
+            "text": "凡是安全隐患必须先断电再查盒，绝不因旁人催促省步骤。",
+            "tag": "[基线]"
+          }
+        ],
+        "schedule": [
+          {
+            "id": "sch_check_corridor",
+            "atMinute": 30,
+            "locationId": "loc_corridor",
+            "intent": "去海堤连廊检查接线盒湿度"
+          }
+        ],
+        "growth": {
+          "attitudeTracks": [
+            {
+              "targetId": "player",
+              "initialStage": "同事",
+              "stages": ["疏离", "同事", "默契搭档"]
+            }
+          ],
+          "potentialArcs": [
+            {
+              "id": "arc_night_watch_trust",
+              "trigger": "玩家连续按安全流程协作排除连廊故障且不抢功",
+              "direction": "阿宁从公事公办逐步敞开夜班值守的私下顾虑，但仍守住安全底线"
+            }
+          ],
+          "hardLimits": ["绝不伪造安全巡检记录"]
+        }
+      }
+    ]
+  },
+  "ledger": {
+    "fields": {
+      "parts": {
+        "label": "备件零件",
+        "type": "number",
+        "initial": 4,
+        "min": 0,
+        "max": 99,
+        "unit": "份",
+        "visibility": "player",
+        "rebirth": "reset"
+      },
+      "kits": {
+        "label": "应急维修包",
+        "type": "number",
+        "initial": 0,
+        "min": 0,
+        "max": 20,
+        "unit": "套",
+        "visibility": "player",
+        "rebirth": "reset"
+      },
+      "manual_mastered": {
+        "label": "已记熟接线图",
+        "type": "boolean",
+        "initial": false,
+        "visibility": "player",
+        "rebirth": "keep"
+      },
+      "hidden_grid_load": {
+        "label": "幕后电网负荷",
+        "type": "number",
+        "initial": 2,
+        "min": 0,
+        "max": 10,
+        "visibility": "world_only",
+        "rebirth": "reset"
+      },
+      "weather": {
+        "label": "港区天气",
+        "mode": "ai",
+        "analyzer": "arbiter",
+        "type": "string",
+        "initial": "微雾",
+        "allowedValues": ["微雾", "细雨", "暴雨", "放晴"],
+        "promptHint": "按当前时段与剧情变化填写港区天气，只从允许枚举中选择。",
+        "visibility": "public",
+        "rebirth": "reset"
+      },
+      "aning_mood": {
+        "label": "阿宁外在神情",
+        "mode": "ai",
+        "analyzer": "chronicler",
+        "type": "string",
+        "initial": "平静专注",
+        "maxLen": 60,
+        "promptHint": "仅根据阿宁本轮公开表现与语气，用 4–16 字概括她的外在神情与状态（严禁泄漏内心私密想法）。",
+        "visibility": "player",
+        "rebirth": "reset"
+      }
+    }
+  },
+  "actions": [
+    {
+      "id": "assemble_kit",
+      "title": "组装一份应急维修包",
+      "description": "在值班站工作台消耗 2 份零件组装 1 套应急维修包。",
+      "keywords": ["组装维修包", "做应急包", "拼维修包"],
+      "visibility": "public",
+      "requires": {
+        "locationIds": ["loc_station"],
+        "ledger": { "parts": { "gte": 2 } }
+      },
+      "effects": {
+        "ledgerDelta": { "parts": -2, "kits": 1 },
+        "emitEvents": ["evt_kit_assembled"],
+        "advanceMinutes": 10
+      },
+      "receiptTemplate": "你消耗 2 份零件组装了 1 套应急维修包（剩余零件 {{ledger.parts}}，维修包 {{ledger.kits}}）。"
+    }
+  ],
+  "ui": {
+    "initialState": {
+      "draftNotes": [],
+      "panelTheme": "dark"
+    },
+    "rebirth": {
+      "draftNotes": "reset",
+      "panelTheme": "keep"
+    },
+    "templates": [
+      {
+        "id": "station-status-bar",
+        "title": "值班站状态栏",
+        "placement": "top",
+        "order": 10,
+        "html": "<div class=\"lw-bar\"><span>地点：{{location}}</span><span>零件：{{备件零件}}</span><span>维修包：{{应急维修包}}</span></div>",
+        "css": ".lw-bar { display: flex; gap: 12px; font-size: 13px; }",
+        "script": ""
+      }
+    ],
+    "projection": {
+      "备件零件": "ledger.parts",
+      "应急维修包": "ledger.kits",
+      "当前地点": "location.name",
+      "涨潮进度": "clocks.clk_tide.current",
+      "港区天气": "ai.weather",
+      "阿宁神情": "ai.aning_mood",
+      "阿宁关系": "characters.npc_aning.attitudeStage"
+    }
+  }
+}

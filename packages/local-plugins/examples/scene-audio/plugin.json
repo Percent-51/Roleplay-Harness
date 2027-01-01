@@ -1,0 +1,8 @@
+{
+  "id": "scene-audio",
+  "name": "场景配乐与音效",
+  "version": "1.0.0",
+  "capabilities": ["audio.select"],
+  "permissions": ["messages.read", "audio.library.read", "audio.play"],
+  "entry": "index.js"
+}

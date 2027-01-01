@@ -1,0 +1,13 @@
+{
+  "name": "@world-runtime/desktop-release",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Roleplay Harness Windows desktop candidate using the existing DSH Desktop shell",
+  "main": "bootstrap.mjs",
+  "exports": { ".": "./product-plugin.mjs", "./product-plugin": "./product-plugin.mjs", "./package.json": "./package.json" },
+  "dsh": { "bundle": { "patch": "cordis.patch.yml" } },
+  "scripts": {
+    "test": "node --test ../../tests/desktop-release/*.test.mjs"
+  }
+}

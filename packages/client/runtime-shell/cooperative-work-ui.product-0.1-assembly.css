@@ -1,0 +1,98 @@
+/* Static inventory panel. Original Xiaobao/night tokens, no world state or balance logic. */
+.assembly-panel {  --bg-base: #f1f6fc;
+  --bg-panel: rgba(255, 255, 255, 0.86);
+  --bg-surface: #e8f1fb;
+  --bg-elevated: #ffffff;
+  --bg-hover: #dceafa;
+  --bg-active: #cde2f8;
+  --border-subtle: rgba(56, 114, 184, 0.13);
+  --border-strong: rgba(56, 114, 184, 0.25);
+  --text-primary: #182438;
+  --text-secondary: #435674;
+  --text-muted: #5d7291;
+  --accent: #2b7de9;
+  --accent-hover: #1f6bd1;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(43, 125, 233, 0.11);
+  --moss: #1f9d7e;
+  --moss-soft: rgba(31, 157, 126, 0.12);
+  --danger: #d94862;
+  --danger-soft: rgba(217, 72, 98, 0.11);
+  --scrim: rgba(20, 34, 58, 0.36);
+  --shadow-float: 0 16px 40px rgba(43, 102, 186, 0.13);
+  --shadow-card: 0 4px 18px rgba(43, 102, 186, 0.07);
+
+  --font-ui: "PingFang SC", "Microsoft YaHei UI", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-story: "PingFang SC", "Microsoft YaHei UI", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+
+  --story-size: 17px;
+  --ambient-opacity: 0.12;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --sb-track: transparent;
+  --sb-thumb: rgba(43, 125, 233, 0.24);
+  --sb-thumb-hover: rgba(43, 125, 233, 0.46);
+  --sb-thumb-active: rgba(31, 107, 209, 0.72);
+  --sb-radius: 999px;
+  box-sizing:border-box; padding:20px; background:var(--bg-panel); color:var(--text-primary); font:15px/1.6 var(--font-ui); width:100%; min-width:0; }
+[data-scheme="dark"] .assembly-panel {  --bg-base: #0e1015;
+  --bg-panel: #14171f;
+  --bg-surface: #1b1f2a;
+  --bg-elevated: #222735;
+  --bg-hover: #292f40;
+  --bg-active: #32394d;
+  --border-subtle: rgba(226, 232, 240, 0.08);
+  --border-strong: rgba(226, 232, 240, 0.17);
+  --text-primary: #f1f3f8;
+  --text-secondary: #b5bdcb;
+  --text-muted: #8b95a8;
+  --accent: #e2a453;
+  --accent-hover: #efb569;
+  --accent-fg: #161108;
+  --accent-soft: rgba(226, 164, 83, 0.15);
+  --moss: #67b398;
+  --moss-soft: rgba(103, 179, 152, 0.15);
+  --danger: #e47e7e;
+  --danger-soft: rgba(228, 126, 126, 0.14);
+  --scrim: rgba(7, 9, 13, 0.72);
+  --shadow-float: 0 18px 44px rgba(0, 0, 0, 0.56);
+  --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.34);
+  --ambient-opacity: 0.2;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --sb-track: transparent;
+  --sb-thumb: rgba(226, 164, 83, 0.24);
+  --sb-thumb-hover: rgba(226, 164, 83, 0.48);
+  --sb-thumb-active: rgba(239, 181, 105, 0.76);
+  --sb-radius: 999px;
+}
+.assembly-panel * { box-sizing:border-box; }
+.assembly-panel h1 { font-size:18px; line-height:1.4; margin:0; font-weight:650; }
+.assembly-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 16px; }
+.assembly-stock { margin:0; color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+.assembly-stock output { color:var(--text-primary); font-weight:650; }
+.assembly-panel h2 { margin:24px 0 8px; font-size:16px; line-height:1.4; font-weight:650; }
+.assembly-panel ul { list-style:none; padding:0; margin:0; }
+.assembly-panel li { padding:12px 0; border-bottom:1px solid var(--border-subtle); overflow-wrap:anywhere; }
+.assembly-panel li:last-child { border-bottom:0; }
+.assembly-recipe { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+.assembly-row-copy { display:flex; flex-direction:column; gap:2px; }
+.assembly-panel small,.assembly-empty { color:var(--text-secondary); font-size:14px; }
+.assembly-panel p { margin:8px 0; }
+.assembly-panel button { appearance:none; background:var(--bg-elevated); color:var(--text-primary); border:1px solid var(--border-strong); border-radius:var(--radius-sm); font:inherit; padding:8px 12px; min-height:40px; cursor:pointer; transition:background 160ms ease-out,border-color 160ms ease-out; }
+.assembly-panel button:hover:not(:disabled) { background:var(--bg-hover); border-color:var(--accent); }
+.assembly-panel button:active:not(:disabled) { background:var(--bg-active); }
+.assembly-panel button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.assembly-panel button:disabled { cursor:not-allowed; color:var(--text-secondary); background:var(--bg-surface); }
+.assembly-panel ::selection { color:var(--text-primary); background:var(--accent-soft); }
+.assembly-operations { margin-top:20px; padding-top:12px; border-top:1px solid var(--border-subtle); }
+.assembly-error { color:var(--text-primary); }
+.assembly-error code { display:block; font:13px/1.6 var(--font-mono); overflow-wrap:anywhere; }
+.assembly-feedback { color:var(--text-secondary); }
+.assembly-panel [hidden] { display:none !important; }
+@media (prefers-reduced-motion:reduce) { .assembly-panel button { transition:none; } }

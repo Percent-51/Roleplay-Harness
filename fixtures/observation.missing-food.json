@@ -1,0 +1,10 @@
+{
+  "id": "obs-missing-eggs-001",
+  "observerId": "npc_house_d01",
+  "channel": "missing",
+  "fact": "冰箱里少了一个鸡蛋。",
+  "clock": 1146,
+  "sourceEventId": "evt-take-eggs-001",
+  "confidence": 0.9,
+  "placeId": "room_fridge"
+}

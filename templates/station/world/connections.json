@@ -1,0 +1,15 @@
+[
+  {
+    "from": "platform",
+    "to": "waiting_room",
+    "bidirectional": true,
+    "minutes": 1
+  },
+  {
+    "from": "waiting_room",
+    "to": "storage",
+    "doorId": "storage_door",
+    "bidirectional": true,
+    "minutes": 1
+  }
+]

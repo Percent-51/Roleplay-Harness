@@ -1,0 +1,18 @@
+.nso-operations { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border-subtle); display: grid; gap: 16px; min-width: 0; }
+.nso-operations > header { display: flex; gap: 20px; justify-content: space-between; align-items: start; }
+.nso-operations h4 { margin: 0 0 12px; font-size: 1rem; font-weight: 600; }
+.nso-regex-scope { margin-top: 20px; }
+.nso-regex-scope h5 { margin: 0 0 8px; font-size: .875rem; font-weight: 600; }
+.nso-operations header p, .nso-native-note, .nso-target span { color: var(--text-secondary); font-size: .875rem; }
+.nso-group { padding-block: 16px; border-top: 1px solid var(--border-subtle); }
+.nso-group ul { list-style: none; }
+.nso-group :is(ul,ol) { margin: 12px 0; padding: 0; }
+.nso-group ol { list-style-position: inside; }
+.nso-group li { display: flex; align-items: center; gap: 12px 24px; justify-content: space-between; padding-block: 8px; flex-wrap: wrap; }
+.nso-target { display: grid; gap: 4px; flex: 1; min-width: 12rem; overflow-wrap: anywhere; }
+.nso-row-actions, .nso-read-confirm { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.nso-switch { display: flex; min-height: 44px; align-items: center; gap: 10px; }
+.nso-outcome { display: grid; gap: 8px; padding-block: 12px; }
+.nso-outcome code { overflow-wrap: anywhere; }
+.nso-error { color: var(--danger,var(--text-primary)); }
+@media (max-width: 640px) { .nso-operations > header { flex-direction: column; gap: 12px; } .nso-target { min-width: 0; flex-basis: 100%; } .nso-row-actions { width: 100%; } }

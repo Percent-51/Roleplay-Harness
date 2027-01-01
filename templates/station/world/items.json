@@ -1,0 +1,8 @@
+{
+  "brass_key": {
+    "itemId": "brass_key",
+    "name": "黄铜钥匙",
+    "weight": 0.05,
+    "tags": ["key"]
+  }
+}

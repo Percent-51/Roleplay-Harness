@@ -1,0 +1,21 @@
+{
+  "contract": "agent-study-config@1",
+  "id": "baseline",
+  "shared": "./content.json",
+  "initial": "./initial-state.json",
+  "people": [
+    "a",
+    "b",
+    "c"
+  ],
+  "tools": [
+    "memory.search"
+  ],
+  "materials": [
+    "药箱",
+    "布条",
+    "货单",
+    "地图"
+  ],
+  "cooperative": false
+}

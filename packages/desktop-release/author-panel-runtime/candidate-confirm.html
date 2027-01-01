@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>确认运行未批准候选试玩</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-muted: #f0f2f5;
+      --text: #18202c;
+      --text-muted: #526071;
+      --border: #d0d7e2;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-text: #ffffff;
+      --warn-bg: #fff8e6;
+      --warn-border: #d9a036;
+      --warn-text: #5c3d00;
+      --error-bg: #fef2f2;
+      --error-border: #dc2626;
+      --error-text: #7f1d1d;
+      --code-bg: #f3f5f8;
+      --badge-bg: #e6ecf5;
+      --badge-text: #1e3a5f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #11151c;
+        --surface: #1a202b;
+        --surface-muted: #222937;
+        --text: #e6ecf3;
+        --text-muted: #a3b1c2;
+        --border: #3a4659;
+        --accent: #3b82f6;
+        --accent-hover: #2563eb;
+        --accent-text: #ffffff;
+        --warn-bg: #2b2210;
+        --warn-border: #b78628;
+        --warn-text: #f3d285;
+        --error-bg: #2e1518;
+        --error-border: #ef4444;
+        --error-text: #fecaca;
+        --code-bg: #141922;
+        --badge-bg: #263348;
+        --badge-text: #cfe0f5;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 20px 96px;
+    }
+    header {
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .notice strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .notice ul {
+      margin: 4px 0 0;
+      padding-left: 20px;
+    }
+    .status-box {
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .status-box.error {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .section h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .section h3 {
+      margin: 12px 0 6px;
+      font-size: 13.5px;
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 6px 14px;
+      margin: 0;
+    }
+    .kv-grid dt {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .kv-grid dd {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .card-item {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .card-item:last-child {
+      margin-bottom: 0;
+    }
+    .item-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .item-title {
+      font-weight: 600;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .plain-block {
+      margin: 6px 0 0;
+      padding: 8px 10px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+    .prompt-text {
+      margin: 4px 0 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    ol.list, ul.list {
+      margin: 6px 0 0;
+      padding-left: 22px;
+    }
+    ol.list li, ul.list li {
+      margin-bottom: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    ol.list li:last-child, ul.list li:last-child {
+      margin-bottom: 0;
+    }
+    .muted {
+      color: var(--text-muted);
+    }
+    .actions {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      z-index: 10;
+    }
+    button {
+      appearance: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+    button:hover:not(:disabled) {
+      filter: brightness(0.96);
+    }
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    #candidate-confirm-run {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    #candidate-confirm-run:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    #candidate-confirm-run:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>确认运行未批准候选试玩</h1>
+      <p class="subtitle">请核对本次完整选稿、执行次序、模型路线、人设与写作预设。确认按钮仅在全部信息读取完成后可用。</p>
+    </header>
+
+    <section class="notice" aria-label="重要提示">
+      <strong>运行前请注意</strong>
+      <ul>
+        <li>一次确认覆盖本页列出的全部输入；单次运行可能产生多次模型调用（包括工具续步、修复、结算与传输重试），不等于一次模型请求。</li>
+        <li>本次试玩仅针对未批准的候选草稿，不会自动批准、采用或保存到正式作品。</li>
+      </ul>
+    </section>
+
+    <div id="candidate-status" class="status-box" role="status">正在读取本次候选试玩清单……</div>
+
+    <div id="candidate-content" hidden></div>
+  </main>
+
+  <footer class="actions">
+    <button id="candidate-confirm-cancel" type="button">取消</button>
+    <button id="candidate-confirm-run" type="button" disabled>确认运行本次试玩</button>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const statusEl = document.getElementById('candidate-status');
+      const contentEl = document.getElementById('candidate-content');
+      const runBtn = document.getElementById('candidate-confirm-run');
+
+      runBtn.disabled = true;
+
+      const ROLE_LABELS = Object.freeze({
+        writer: '主笔 (writer)',
+        actor: '本人问答 (actor)',
+        settlement: '结算 (settlement)',
+        options: '建议行动 (options)',
+        'history-summary': '历史摘要 (history-summary)',
+        persona: '本人 / 角色 (persona)',
+        suggestions: '行动建议 (suggestions)',
+        suggestion: '行动建议 (suggestion)',
+        summary: '摘要 (summary)',
+        director: '主持 (director)',
+        judge: '判官 (judge)',
+        scribe: '场记 (scribe)',
+      });
+
+      const WRITING_SOURCE_LABELS = Object.freeze({
+        player: '玩家默认 (player)',
+        work: '作品引用 (work)',
+        embedded: '作品冻结预设 (embedded)',
+        off: '未选择库中预设 (off)',
+      });
+
+      function isRecord(value) {
+        return value !== null && typeof value === 'object' && !Array.isArray(value);
+      }
+
+      function hasNonEmptyString(value) {
+        return typeof value === 'string' && value.length > 0;
+      }
+
+      function formatValue(value) {
+        if (value === undefined) return '（未提供）';
+        if (value === null) return '（无 / null）';
+        if (typeof value === 'string') return value;
+        if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+        try {
+          return JSON.stringify(value, null, 2);
+        } catch {
+          return String(value);
+        }
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function appendKv(dl, label, value) {
+        dl.appendChild(el('dt', '', label));
+        dl.appendChild(el('dd', '', value));
+      }
+
+      function createSection(title, id) {
+        const sec = el('section', 'section');
+        if (id) sec.id = id;
+        sec.appendChild(el('h2', '', title));
+        return sec;
+      }
+
+      function fail(message) {
+        runBtn.disabled = true;
+        contentEl.hidden = true;
+        contentEl.replaceChildren();
+        statusEl.hidden = false;
+        statusEl.className = 'status-box error';
+        statusEl.setAttribute('role', 'alert');
+        statusEl.textContent = '无法启用确认：' + message;
+      }
+
+      function validateOffer(offer) {
+        if (!isRecord(offer)) return '未收到有效的确认清单对象。';
+        if (offer.available !== true) return '当前候选试玩不可用（available 不为 true）。';
+        if (offer.status !== undefined && offer.status !== 'unapproved') {
+          return '清单状态不是未批准选稿（status 异常）。';
+        }
+        if (!hasNonEmptyString(offer.executionId)) return '缺少一次性执行号（executionId）。';
+        if (!hasNonEmptyString(offer.sessionId)) return '缺少会话标识（sessionId）。';
+
+        const { target, plan, models } = offer;
+        if (!isRecord(target)) return '缺少目标选稿信息（target）。';
+        if (!Array.isArray(target.groups) || target.groups.length === 0) {
+          return '缺少选中的修改组（target.groups）。';
+        }
+        for (let i = 0; i < target.groups.length; i += 1) {
+          const group = target.groups[i];
+          if (!isRecord(group) || !hasNonEmptyString(group.copyId)) {
+            return '修改组第 ' + (i + 1) + ' 项缺少 copyId。';
+          }
+        }
+        if (!Array.isArray(target.steps)) {
+          return '缺少执行次序列表（target.steps）。';
+        }
+
+        if (!isRecord(plan)) return '缺少试玩计划（plan）。';
+        if (!Array.isArray(plan.prompts) || plan.prompts.length === 0) {
+          return '缺少拟发送的玩家输入（plan.prompts）。';
+        }
+        for (let i = 0; i < plan.prompts.length; i += 1) {
+          if (typeof plan.prompts[i] !== 'string') {
+            return '玩家输入第 ' + (i + 1) + ' 项不是文本。';
+          }
+        }
+        if (!Number.isSafeInteger(plan.openingIndex) || plan.openingIndex < 0) {
+          return '开场序号（plan.openingIndex）缺失或无效。';
+        }
+        if (plan.watchHud !== undefined && !Array.isArray(plan.watchHud)) {
+          return '观察变量列表（plan.watchHud）格式无效。';
+        }
+        if (plan.watchEntries !== undefined && !Array.isArray(plan.watchEntries)) {
+          return '观察条目列表（plan.watchEntries）格式无效。';
+        }
+
+        if (!isRecord(models)) return '缺少模型路线与偏好信息（models）。';
+        if (!isRecord(models.main) || !hasNonEmptyString(models.main.provider) || !hasNonEmptyString(models.main.model)) {
+          return '缺少主模型路线（models.main）。';
+        }
+        if (!isRecord(models.roles)) return '缺少分岗位模型路线（models.roles）。';
+        const roleNames = Object.keys(models.roles);
+        if (roleNames.length === 0) return '分岗位模型路线（models.roles）为空。';
+        for (const roleName of roleNames) {
+          const entry = models.roles[roleName];
+          if (!isRecord(entry) || !Array.isArray(entry.choices) || entry.choices.length === 0) {
+            return '岗位 ' + roleName + ' 缺少可用模型路线（choices）。';
+          }
+          for (let i = 0; i < entry.choices.length; i += 1) {
+            const choice = entry.choices[i];
+            if (!isRecord(choice) || !isRecord(choice.route) ||
+                !hasNonEmptyString(choice.route.provider) || !hasNonEmptyString(choice.route.model)) {
+              return '岗位 ' + roleName + ' 第 ' + (i + 1) + ' 条模型路线无效。';
+            }
+          }
+        }
+
+        if (!isRecord(models.writing)) return '缺少写作预设信息（models.writing）。';
+        const w = models.writing;
+        if (!hasNonEmptyString(w.source) || !Object.prototype.hasOwnProperty.call(WRITING_SOURCE_LABELS, w.source)) {
+          return '写作预设来源（models.writing.source）无效。';
+        }
+        if (!(w.presetId === null || hasNonEmptyString(w.presetId))) {
+          return '写作预设编号（models.writing.presetId）无效。';
+        }
+        if (!(w.name === null || typeof w.name === 'string')) {
+          return '写作预设名称（models.writing.name）无效。';
+        }
+        if (!Number.isSafeInteger(w.styleCount) || w.styleCount < 0) {
+          return '启用风格条数（models.writing.styleCount）无效。';
+        }
+        if (!Number.isSafeInteger(w.memoryCount) || w.memoryCount < 0) {
+          return '个人记忆条数（models.writing.memoryCount）无效。';
+        }
+
+        return null;
+      }
+
+      function renderRouteText(route) {
+        let text = route.provider + ' / ' + route.model;
+        if (hasNonEmptyString(route.reasoningEffort)) {
+          text += ' (思考强度: ' + route.reasoningEffort + ')';
+        }
+        return text;
+      }
+
+      function renderSummarySection(offer) {
+        const sec = createSection('选稿标识与版本', 'section-summary');
+        const dl = el('dl', 'kv-grid');
+        const target = offer.target;
+        appendKv(dl, '状态', offer.status ?? 'unapproved');
+        appendKv(dl, '执行号', offer.executionId);
+        appendKv(dl, '会话号', offer.sessionId);
+        if (isRecord(target.source)) {
+          appendKv(dl, '来源作品', formatValue(target.source.runtimeId) + ' / ' + formatValue(target.source.workId));
+        }
+        if (hasNonEmptyString(target.chatId)) appendKv(dl, '改卡对话', target.chatId);
+        if (target.chatRevision !== undefined) appendKv(dl, '对话修订', formatValue(target.chatRevision));
+        if (target.sourceRevision !== undefined) appendKv(dl, '底本修订', formatValue(target.sourceRevision));
+        if (target.revision !== undefined) appendKv(dl, '工作稿修订', formatValue(target.revision));
+        if (target.selectionId !== undefined) appendKv(dl, '选组快照号', formatValue(target.selectionId));
+        sec.appendChild(dl);
+        return sec;
+      }
+
+      function renderGroupsSection(target) {
+        const sec = createSection('选中修改组（共 ' + target.groups.length + ' 组）', 'section-groups');
+        for (let i = 0; i < target.groups.length; i += 1) {
+          const group = target.groups[i];
+          const card = el('div', 'card-item');
+          const header = el('div', 'item-header');
+          header.appendChild(el('span', 'badge', '第 ' + (i + 1) + ' 组'));
+          header.appendChild(el('span', 'badge', 'copyId: ' + group.copyId));
+          if (group.batchId !== undefined) {
+            header.appendChild(el('span', 'badge', 'batchId: ' + formatValue(group.batchId)));
+          }
+          if (hasNonEmptyString(group.title)) {
+            header.appendChild(el('span', 'item-title', group.title));
+          }
+          card.appendChild(header);
+
+          const dl = el('dl', 'kv-grid');
+          if (group.summary !== undefined) appendKv(dl, '摘要', formatValue(group.summary));
+          if (group.targetScope !== undefined) appendKv(dl, '作用范围', formatValue(group.targetScope));
+          card.appendChild(dl);
+
+          card.appendChild(el('h3', '', '完整差额（delta）'));
+          card.appendChild(el('pre', 'plain-block', formatValue(group.delta)));
+          sec.appendChild(card);
+        }
+        return sec;
+      }
+
+      function renderStepsSection(target) {
+        const sec = createSection('执行次序（target.steps，共 ' + target.steps.length + ' 步）', 'section-steps');
+        if (target.steps.length === 0) {
+          sec.appendChild(el('p', 'muted', '（无额外步骤）'));
+          return sec;
+        }
+        const list = el('ol', 'list');
+        for (let i = 0; i < target.steps.length; i += 1) {
+          const step = target.steps[i];
+          const li = el('li');
+          if (typeof step === 'string') {
+            li.textContent = step;
+          } else {
+            li.appendChild(el('pre', 'plain-block', formatValue(step)));
+          }
+          list.appendChild(li);
+        }
+        sec.appendChild(list);
+        return sec;
+      }
+
+      function renderPlanSection(plan) {
+        const sec = createSection('试玩计划、开场与观察项', 'section-plan');
+        const dl = el('dl', 'kv-grid');
+        appendKv(dl, '开场序号 (openingIndex)', String(plan.openingIndex) + '（从 0 开始计）');
+        if (plan.opening !== undefined) {
+          appendKv(dl, '开场信息', formatValue(plan.opening));
+        }
+        if (hasNonEmptyString(plan.openingTitle)) {
+          appendKv(dl, '开场标题', plan.openingTitle);
+        }
+        sec.appendChild(dl);
+
+        sec.appendChild(el('h3', '', '拟发送的玩家输入（共 ' + plan.prompts.length + ' 句，完整展示）'));
+        const promptsList = el('ol', 'list');
+        for (let i = 0; i < plan.prompts.length; i += 1) {
+          const li = el('li');
+          li.appendChild(el('span', 'badge', '第 ' + (i + 1) + ' 句'));
+          li.appendChild(el('p', 'prompt-text', plan.prompts[i]));
+          promptsList.appendChild(li);
+        }
+        sec.appendChild(promptsList);
+
+        sec.appendChild(el('h3', '', '观察变量（watchHud）'));
+        if (Array.isArray(plan.watchHud) && plan.watchHud.length > 0) {
+          const hudList = el('ul', 'list');
+          for (const item of plan.watchHud) {
+            hudList.appendChild(el('li', '', formatValue(item)));
+          }
+          sec.appendChild(hudList);
+        } else {
+          sec.appendChild(el('p', 'muted', '（未指定观察变量）'));
+        }
+
+        sec.appendChild(el('h3', '', '观察设定条目（watchEntries）'));
+        if (Array.isArray(plan.watchEntries) && plan.watchEntries.length > 0) {
+          const entryList = el('ul', 'list');
+          for (const item of plan.watchEntries) {
+            entryList.appendChild(el('li', '', formatValue(item)));
+          }
+          sec.appendChild(entryList);
+        } else {
+          sec.appendChild(el('p', 'muted', '（未指定观察条目）'));
+        }
+
+        return sec;
+      }
+
+      function renderModelsSection(models) {
+        const sec = createSection('模型路线（含按序备选）', 'section-models');
+        const mainDl = el('dl', 'kv-grid');
+        appendKv(mainDl, '主模型', renderRouteText(models.main));
+        if (models.calls !== undefined) {
+          appendKv(mainDl, '调用策略', models.calls === 'engine-policy' ? '按引擎策略（可能含工具续步、修复、结算与重试）' : formatValue(models.calls));
+        }
+        sec.appendChild(mainDl);
+
+        for (const [roleName, roleInfo] of Object.entries(models.roles)) {
+          const card = el('div', 'card-item');
+          const header = el('div', 'item-header');
+          const roleLabel = Object.prototype.hasOwnProperty.call(ROLE_LABELS, roleName)
+            ? ROLE_LABELS[roleName]
+            : roleName;
+          header.appendChild(el('span', 'item-title', roleLabel));
+          if (hasNonEmptyString(roleInfo.source)) {
+            header.appendChild(el('span', 'badge', '来源: ' + roleInfo.source));
+          }
+          card.appendChild(header);
+
+          const routesList = el('ol', 'list');
+          for (let i = 0; i < roleInfo.choices.length; i += 1) {
+            const choice = roleInfo.choices[i];
+            let line = (i === 0 ? '首选：' : '备选 ' + i + '：') + renderRouteText(choice.route);
+            if (choice.automatic === true) line += ' [自动切换]';
+            if (choice.providerRevision !== undefined) line += ' [供应商修订: ' + formatValue(choice.providerRevision) + ']';
+            routesList.appendChild(el('li', '', line));
+          }
+          card.appendChild(routesList);
+          sec.appendChild(card);
+        }
+        return sec;
+      }
+
+      function renderPreferencesSection(models) {
+        const sec = createSection('本局人设、写作预设与个人偏好范围', 'section-preferences');
+
+        sec.appendChild(el('h3', '', '玩家人设与游玩开关（models.playPreferences）'));
+        const playDl = el('dl', 'kv-grid');
+        if (isRecord(models.playPreferences)) {
+          const prefs = models.playPreferences;
+          if (prefs.personaId !== undefined) {
+            appendKv(playDl, '人设编号 (personaId)', prefs.personaId === null ? '（无）' : formatValue(prefs.personaId));
+          }
+          if (prefs.userPersona === null) {
+            appendKv(playDl, '当前人设 (userPersona)', '（无人设 / null）');
+          } else if (isRecord(prefs.userPersona)) {
+            const up = prefs.userPersona;
+            if (up.name !== undefined) appendKv(playDl, '人设姓名', formatValue(up.name));
+            if (up.background !== undefined) appendKv(playDl, '人设背景', formatValue(up.background));
+            if (up.description !== undefined) appendKv(playDl, '人设描述', formatValue(up.description));
+            for (const [k, v] of Object.entries(up)) {
+              if (k === 'name' || k === 'background' || k === 'description') continue;
+              appendKv(playDl, '人设字段 (' + k + ')', formatValue(v));
+            }
+          } else {
+            appendKv(playDl, '当前人设 (userPersona)', formatValue(prefs.userPersona));
+          }
+          if (prefs.showActionChoices !== undefined) {
+            appendKv(playDl, '推荐行动 (showActionChoices)', prefs.showActionChoices ? '开启' : '关闭');
+          }
+        } else if (models.playPreferences === null) {
+          appendKv(playDl, '游玩偏好', '（未提供 / null）');
+        } else {
+          appendKv(playDl, '游玩偏好', '（未提供）');
+        }
+        sec.appendChild(playDl);
+
+        sec.appendChild(el('h3', '', '写作预设（models.writing）'));
+        const w = models.writing;
+        const writingDl = el('dl', 'kv-grid');
+        appendKv(writingDl, '预设来源 (source)', WRITING_SOURCE_LABELS[w.source] ?? w.source);
+        appendKv(writingDl, '预设编号 (presetId)', w.presetId === null ? '（未选中）' : w.presetId);
+        appendKv(writingDl, '预设名称 (name)', w.name === null ? '（未选中）' : w.name);
+        appendKv(writingDl, '生效风格条数 (styleCount)', String(w.styleCount));
+        appendKv(writingDl, '个人记忆条数 (memoryCount)', String(w.memoryCount));
+        sec.appendChild(writingDl);
+
+        sec.appendChild(el('h3', '', '个人偏好范围（models.playerPreferences）'));
+        const prefDl = el('dl', 'kv-grid');
+        if (typeof models.playerPreferences === 'boolean') {
+          appendKv(
+            prefDl,
+            '个人记忆开关',
+            models.playerPreferences
+              ? '已启用（仅本次写作投影选中的 ' + w.memoryCount + ' 条生效，不附加到其他岗位）'
+              : '未启用（不附加个人写作记忆）'
+          );
+        } else {
+          appendKv(prefDl, '个人记忆开关', formatValue(models.playerPreferences));
+        }
+        sec.appendChild(prefDl);
+
+        return sec;
+      }
+
+      function renderOffer(offer) {
+        const fragment = document.createDocumentFragment();
+        fragment.appendChild(renderSummarySection(offer));
+        fragment.appendChild(renderGroupsSection(offer.target));
+        fragment.appendChild(renderStepsSection(offer.target));
+        fragment.appendChild(renderPlanSection(offer.plan));
+        fragment.appendChild(renderModelsSection(offer.models));
+        fragment.appendChild(renderPreferencesSection(offer.models));
+
+        contentEl.replaceChildren(fragment);
+        contentEl.hidden = false;
+        statusEl.hidden = true;
+        runBtn.disabled = false;
+      }
+
+      async function boot() {
+        const bridge = window.roleplayCandidateConfirmation;
+        if (!bridge || typeof bridge.readOffer !== 'function') {
+          fail('未检测到受信确认通道（window.roleplayCandidateConfirmation.readOffer）。');
+          return;
+        }
+        let offer;
+        try {
+          offer = await bridge.readOffer();
+        } catch (error) {
+          const detail = error && typeof error.message === 'string' && error.message ? error.message : String(error);
+          fail('读取候选试玩清单失败：' + detail);
+          return;
+        }
+        const validationError = validateOffer(offer);
+        if (validationError) {
+          fail(validationError);
+          return;
+        }
+        try {
+          renderOffer(offer);
+        } catch (error) {
+          const detail = error && typeof error.message === 'string' && error.message ? error.message : String(error);
+          fail('渲染候选试玩清单失败：' + detail);
+        }
+      }
+
+      void boot();
+    })();
+  </script>
+</body>
+</html>

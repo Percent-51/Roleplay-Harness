@@ -1,0 +1,36 @@
+{
+  "format": "world-runtime-save",
+  "saveVersion": 1,
+  "protocolVersion": "0.1.2",
+  "createdAt": "2026-10-26T00:00:00.000Z",
+  "world": {
+    "id": "world-neutral-post-station",
+    "places": {
+      "room_kitchen": {
+        "name": "厨房"
+      }
+    }
+  },
+  "run": {
+    "clock": 1146,
+    "turn": 3,
+    "player": {
+      "location": "room_kitchen"
+    }
+  },
+  "meta": {
+    "loop": 1,
+    "worldSeed": "neutral-post-station"
+  },
+  "contentRefs": [
+    {
+      "kind": "catalog",
+      "id": "neutral-post-station",
+      "version": "0.1.0"
+    }
+  ],
+  "pendingTasks": [],
+  "randomState": {
+    "seed": "neutral-post-station"
+  }
+}

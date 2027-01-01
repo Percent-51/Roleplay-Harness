@@ -1,0 +1,56 @@
+{
+  "formatVersion": 1,
+  "id": "authoring-watch-station",
+  "version": "1.0.0",
+  "title": "值班站｜自研原生作品模板示例",
+  "play": {
+    "premise": "你来值班站等换班。可以与值班员交谈，也可以去连廊看看；工作人员会按自己掌握的条件决定是否检查设备。",
+    "playerEntityId": "player"
+  },
+  "entities": [
+    { "id": "player", "name": "玩家", "kind": "person" },
+    { "id": "keeper", "name": "值班员阿宁", "kind": "person" },
+    { "id": "station", "name": "值班站", "kind": "place" },
+    { "id": "corridor", "name": "连廊", "kind": "place" },
+    { "id": "panel", "name": "连廊灯面板", "kind": "object" }
+  ],
+  "characters": [
+    {
+      "id": "keeper",
+      "profile": "阿宁说话简短。她遇到故障先区分亲眼确认的情况和别人转述的情况；有人催她时，这个习惯也不会变。",
+      "goals": ["先处理当班安全问题，再交接确认过的情况"],
+      "knownFactIds": ["panel-check-plan"],
+      "initialState": { "locationId": "station", "condition": "正在值班，尚未检查连廊灯面板" }
+    }
+  ],
+  "facts": [
+    {
+      "id": "panel-check-plan",
+      "text": "阿宁打算在开局后五分钟去连廊看灯面板的指示灯；如果需要拆开面板，她先核是否有人能合法断电。",
+      "entityIds": ["keeper", "corridor", "panel"],
+      "visibility": "restricted",
+      "knownBy": ["keeper"],
+      "readerVisible": false
+    }
+  ],
+  "principles": [
+    "照明是否正常以当时所见为准；知道检查计划不等于检查已做，离场检查的结果只经实际亲见或报告得知。",
+    "通行不等于拥有设备操作权。遇到需要作决定的新风险时，把选择留给玩家。"
+  ],
+  "initial": {
+    "time": 0,
+    "locationId": "station",
+    "present": ["keeper"],
+    "summary": "你走进值班站。阿宁把记录本往里推了推，给桌角让出一点空位。门外连着一段廊道，你还看不出尽头的灯亮没亮。"
+  },
+  "schedule": [
+    { "id": "panel-check", "at": 5, "actorId": "keeper", "intentFactId": "panel-check-plan" }
+  ],
+  "movement": {
+    "routes": [
+      { "from": "station", "to": "corridor", "minutes": 2, "access": "public" },
+      { "from": "corridor", "to": "station", "minutes": 2, "access": "public" }
+    ]
+  },
+  "narrative": { "style": "二人称，先写眼前具体所见；不把后台日程写进玩家的见闻，不替玩家选择下一步。", "viewpoint": "player" }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world-runtime.local/schemas/action.schema.json",
+  "title": "Action",
+  "description": "世界内核实际执行的动作。actorId 可以是 player 或 NPC。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "actorId"],
+  "properties": {
+    "type": {
+      "enum": [
+        "move", "journey", "search", "use", "take", "put", "drop",
+        "give", "consume", "open", "close", "unlock", "read", "hide",
+        "observe", "listen", "talk", "ask", "wait", "escape", "eat", "attempt",
+        "combine", "move_object", "intimate"
+      ]
+    },
+    "actorId": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "objectId": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "targetId": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "itemId": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "from": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "to": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "quantity": { "type": "number", "exclusiveMinimum": 0 },
+    "minutes": { "type": "number", "minimum": 0 },
+    "text": { "type": "string", "maxLength": 1200 },
+    "approach": { "type": "string", "maxLength": 400 },
+    "params": {
+      "type": "object",
+      "maxProperties": 8,
+      "additionalProperties": {
+        "type": ["string", "number", "boolean", "null"]
+      }
+    }
+  }
+}

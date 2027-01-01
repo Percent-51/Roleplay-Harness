@@ -1,0 +1,29 @@
+.original-ws-panel { gap: 20px; color: var(--od-text, var(--text-primary)); min-width: 0; }
+.original-ws-panel h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.original-ws-panel p { margin: 0; max-width: 72ch; line-height: 1.6; overflow-wrap: anywhere; }
+.original-ws-panel label { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.original-ws-source { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.original-ws-controls { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+.original-ws-controls label { flex: 1 1 200px; }
+.original-ws-controls button { min-height: 40px; }
+.original-ws-code { width: 100%; box-sizing: border-box; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: .9rem; line-height: 1.55; tab-size: 2; }
+.original-ws-panel :is(input, textarea, select) { caret-color: var(--od-accent); }
+.original-ws-panel :is(input, textarea, select, button):focus-visible { outline: 2px solid var(--od-accent); outline-offset: 3px; }
+.original-ws-panel ::selection { background: var(--od-accent); color: var(--od-surface); }
+.original-ws-panel [role="alert"] { color: var(--text-primary); }
+.original-ws-panel h4 { margin: 0; font-size: 1rem; }
+.original-template-variable-list { display: flex; flex-direction: column; gap: 20px; }
+.original-template-variable { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr) minmax(0, 2fr); gap: 12px; align-items: start; }
+.original-template-variable > strong { overflow-wrap: anywhere; padding-top: 8px; }
+.original-wb-entry { border-bottom: 1px solid var(--border-subtle); }
+.original-wb-entry:last-child { border-bottom: 0; }
+.original-wb-entry summary { display: list-item; cursor: pointer; padding: 16px; overflow-wrap: anywhere; }
+.original-wb-entry summary :is(strong, span) { display: block; margin-bottom: 6px; }
+.original-wb-entry summary span { color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+.original-wb-entry .fold-content { padding: 16px; }
+.original-wb-keywords { border: 0; padding: 0; margin: 0; display: grid; gap: 12px; min-width: 0; }
+.original-wb-keywords legend { margin-bottom: 8px; }
+.original-wb-keywords > button { justify-self: start; min-height: 40px; }
+.original-ws-panel .original-wb-toggle { flex-direction: row; align-items: center; flex: 0 1 auto; min-height: 40px; }
+.original-wb-list textarea { width: 100%; box-sizing: border-box; resize: vertical; font-size: 14px; line-height: 1.6; }
+@media (max-width: 540px) { .original-ws-controls > button { flex: 1 1 160px; } .original-ws-controls label { flex-basis: 100%; } .original-template-variable { grid-template-columns: minmax(0, 1fr); } }

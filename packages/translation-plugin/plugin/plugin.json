@@ -1,0 +1,8 @@
+{
+  "id": "translation",
+  "name": "翻译",
+  "version": "1.0.0",
+  "capabilities": ["translation.project"],
+  "permissions": ["messages.read", "translations.write"],
+  "entry": "index.js"
+}

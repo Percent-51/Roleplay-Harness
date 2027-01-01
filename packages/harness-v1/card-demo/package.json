@@ -1,0 +1,45 @@
+{
+  "apiVersion": 1,
+  "id": "card-demo",
+  "version": "0.1.0",
+  "template": { "id": "single-card", "version": "0.1.0" },
+  "entry": "./entry.mjs",
+  "mock": "./mock.mjs",
+  "code": { "dependencies": [], "nodeBuiltins": ["node:fs"] },
+  "agents": [
+    {
+      "id": "narrator",
+      "definition": "agents/narrator.md",
+      "skills": ["skills/pick-lookup.md", "skills/write-narration.md"],
+      "tools": ["settings.search"],
+      "execution": "model",
+      "context": {
+        "scope": "auto-injection",
+        "autoInject": { "history": "committed-conversation", "cardKeys": ["character"] }
+      },
+      "capabilities": [{ "name": "model.invoke", "scope": "instance" }]
+    }
+  ],
+  "tools": [
+    {
+      "id": "settings.search",
+      "description": "在当前包的世界书里按查询词检索候选设定条目",
+      "implementation": "./tools/settings-search.mjs",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "query": { "type": "string" } },
+        "required": ["query"],
+        "additionalProperties": false
+      },
+      "capabilities": [{ "name": "fs.read", "scope": "instance" }]
+    }
+  ],
+  "card": {
+    "character": "content/character.json"
+  },
+  "state": { "mode": "none" },
+  "claims": {
+    "conventions": ["角色叙述由单次 agent 调用完成", "检索时机由 agent 决定"],
+    "verified": []
+  }
+}

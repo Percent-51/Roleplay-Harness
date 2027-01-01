@@ -1,0 +1,4 @@
+- insert:
+    - id: roleplay-harness-desktop-product
+      name: ./product-plugin.mjs
+      config: {}

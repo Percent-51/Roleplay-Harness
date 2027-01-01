@@ -1,0 +1,15 @@
+.writing-preset-manager { max-width: 72ch; margin-block: 24px; color: var(--text-primary); }
+.writing-preset-manager h3 { margin-block: 24px 8px; font-size: 20px; }
+.writing-preset-manager p { color: var(--text-secondary); line-height: 1.6; }
+.writing-preset-manager label { display: block; margin-block: 16px 6px; font-weight: 600; }
+.writing-preset-manager input, .writing-preset-manager select, .writing-preset-manager textarea,
+.writing-preset-selection select { color: var(--text-primary); background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px 10px; font: inherit; }
+.writing-preset-manager input, .writing-preset-manager select, .writing-preset-manager textarea { width: 100%; box-sizing: border-box; }
+.writing-preset-manager textarea { resize: vertical; caret-color: var(--accent); }
+.writing-preset-manager button[type=submit] { margin-block: 14px 0; }
+.writing-preset-selection { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+.writing-preset-selection select { max-width: 190px; min-height: 36px; }
+.writing-preset-selection [role=alert] { max-width: 26ch; color: var(--danger); }
+.writing-preset-manager :focus-visible, .writing-preset-selection :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.writing-preset-manager :disabled, .writing-preset-selection :disabled { opacity: .65; cursor: not-allowed; }
+.writing-preset-manager ::selection { background: var(--accent-soft); }

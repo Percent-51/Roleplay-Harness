@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "title": "后台浏览器",
+    "description": "助手在后台操作的浏览器，画面镜像到右栏。"
+  },
+  "side.label": "后台浏览器",
+  "side.empty": "还没有打开的页面",
+  "side.connecting": "正在连接…",
+  "side.failed": "画面没有连上",
+  "side.back": "后退",
+  "side.forward": "前进",
+  "side.reload": "刷新",
+  "side.address": "输入地址",
+  "side.type": "输入文字"
+}

@@ -1,0 +1,16 @@
+{
+  "programVersion": "yu-tactile-0.3.0",
+  "initialParts": 8,
+  "recipes": [
+    {
+      "id": "corner-marker",
+      "title": "转角标记",
+      "parts": 3
+    },
+    {
+      "id": "crossing-marker",
+      "title": "路口标记",
+      "parts": 2
+    }
+  ]
+}

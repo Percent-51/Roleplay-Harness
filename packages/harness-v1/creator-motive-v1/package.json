@@ -1,0 +1,30 @@
+{
+  "apiVersion": 1,
+  "id": "creator-motive-v1",
+  "version": "0.1.0",
+  "template": { "id": "creator-motive-proposal", "version": "0.1.0" },
+  "entry": "./entry.mjs",
+  "code": { "dependencies": [], "nodeBuiltins": [] },
+  "agents": [
+    {
+      "id": "creator-motive",
+      "definition": "agent.md",
+      "skills": [],
+      "tools": [],
+      "execution": "model",
+      "resources": [],
+      "context": {
+        "scope": "auto-injection",
+        "autoInject": { "history": "none", "worldRecords": "none", "cardKeys": [] }
+      },
+      "capabilities": [{ "name": "model.invoke", "scope": "instance" }]
+    }
+  ],
+  "tools": [],
+  "steps": [],
+  "state": { "mode": "none" },
+  "claims": {
+    "conventions": ["仅产生待作者决定的动机建议", "保存只由原session在作者明确确认后执行"],
+    "verified": []
+  }
+}

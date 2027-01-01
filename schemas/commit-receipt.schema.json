@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world-runtime.local/schemas/commit-receipt.schema.json",
+  "title": "CommitReceipt",
+  "description": "一个有意义的执行片段的提交凭据。用于幂等、恢复、审计和随机结果复现。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "worldId", "branchId", "requestId", "segmentId",
+    "stateVersionBefore", "stateVersionAfter", "gameMinutes",
+    "action", "result", "costs", "effects", "events",
+    "observations", "policyVersion", "createdAt"
+  ],
+  "properties": {
+    "worldId": { "type": "string", "minLength": 1 },
+    "branchId": { "type": "string", "minLength": 1 },
+    "requestId": { "type": "string", "minLength": 1 },
+    "segmentId": { "type": "string", "minLength": 1 },
+    "stateVersionBefore": { "type": "string", "minLength": 1 },
+    "stateVersionAfter": { "type": "string", "minLength": 1 },
+    "gameMinutes": { "type": "number", "minimum": 0 },
+    "action": { "$ref": "action.schema.json" },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["goal", "reason"],
+      "properties": {
+        "goal": {
+          "enum": ["completed", "partial", "blocked", "failed"]
+        },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 120 }
+      }
+    },
+    "costs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minutes": { "type": "number", "minimum": 0 },
+        "noise": { "type": "number", "minimum": 0 },
+        "vitals": {
+          "type": "object",
+          "additionalProperties": { "type": "number" }
+        }
+      }
+    },
+    "effects": {
+      "type": "array",
+      "items": { "$ref": "effect.schema.json" }
+    },
+    "events": {
+      "type": "array",
+      "items": { "$ref": "event.schema.json" }
+    },
+    "observations": {
+      "type": "array",
+      "items": { "$ref": "observation.schema.json" }
+    },
+    "rng": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seed", "value", "policyVersion"],
+      "properties": {
+        "seed": { "type": "string", "minLength": 1 },
+        "value": { "type": "number" },
+        "policyVersion": { "type": "string", "minLength": 1 }
+      }
+    },
+    "policyVersion": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string", "format": "date-time" }
+  }
+}

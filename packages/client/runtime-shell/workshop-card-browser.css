@@ -1,0 +1,22 @@
+.ws-card-browser-layout { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; align-items: start; }
+.ws-card-browser-nav { display: grid; gap: 4px; position: sticky; top: 12px; }
+.ws-card-browser-nav button { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 0; border-radius: 6px; color: var(--text-secondary); background: transparent; font: inherit; text-align: start; }
+.ws-card-browser-nav button[aria-current] { background: var(--bg-secondary); color: var(--text-primary); box-shadow: inset 3px 0 var(--accent-primary); }
+.ws-card-browser-main { min-width: 0; display: grid; gap: 16px; }
+.ws-card-browser-tools { display: flex; gap: 16px; flex-wrap: wrap; }
+.ws-card-browser-tools label { flex: 1; min-width: 160px; }
+.ws-card-browser input, .ws-card-browser select { box-sizing: border-box; display: block; width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px; color: inherit; background: var(--bg-secondary); font: inherit; }
+.ws-card-browser-columns { display: grid; grid-template-columns: minmax(190px, 30%) minmax(0, 1fr); gap: 20px; align-items: start; }
+.ws-card-browser-list { min-width: 0; }
+.ws-card-browser-list ul { list-style: none; margin: 12px 0; padding: 0; max-height: 560px; overflow-y: auto; }
+.ws-card-browser-list li + li { border-top: 1px solid var(--border-color); }
+.ws-card-browser-list li button { display: grid; gap: 4px; width: 100%; text-align: start; border: 0; color: inherit; background: transparent; font: inherit; padding: 12px; }
+.ws-card-browser-list li button[aria-pressed="true"] { background: var(--bg-secondary); box-shadow: inset 3px 0 var(--accent-primary); }
+.ws-card-browser-list code { font-size: 12px; color: var(--text-muted); }
+.ws-card-browser-detail { min-width: 0; border-inline-start: 1px solid var(--border-color); padding-inline-start: 20px; }
+.ws-card-browser-field { display: grid; gap: 6px; margin-block-end: 14px; }
+.ws-card-browser-field code, .ws-card-browser-field small { color: var(--text-muted); }
+.ws-card-browser-field pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; padding: 12px; background: var(--bg-secondary); font: inherit; }
+.ws-card-browser-pagination { display: flex; justify-content: space-between; gap: 12px; }
+@media (max-width: 1000px) { .ws-card-browser-layout { grid-template-columns: 140px minmax(0, 1fr); gap: 12px; } .ws-card-browser-columns { grid-template-columns: minmax(0, 1fr); } .ws-card-browser-detail { padding-inline-start: 0; border-inline-start: 0; border-top: 1px solid var(--border-color); padding-top: 16px; } .ws-card-browser-list ul { max-height: 230px; } }
+@media (max-width: 560px) { .ws-card-browser-layout { display: block; } .ws-card-browser-nav { position: static; display: flex; overflow-x: auto; margin-bottom: 16px; } .ws-card-browser-nav button { flex-shrink: 0; } }

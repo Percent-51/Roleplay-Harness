@@ -1,0 +1,22 @@
+{
+  "hostComposer": "docked",
+  "offlineMap": true,
+  "collections": [
+    "notes",
+    "links",
+    "pins",
+    "loopArchive"
+  ],
+  "inherit": [
+    "pins",
+    "loopArchive"
+  ],
+  "privateNotes": "notes",
+  "reportSource": "apocalypse_player_notes",
+  "actions": [
+    "saveUiState",
+    "rebirth",
+    "llmAssist",
+    "llmCancel"
+  ]
+}

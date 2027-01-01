@@ -1,0 +1,8 @@
+{
+  "id": "scene-variables",
+  "name": "场景变量",
+  "version": "1.0.0",
+  "capabilities": ["variables.provide"],
+  "permissions": ["variables.provide", "variables.read"],
+  "entry": "index.js"
+}

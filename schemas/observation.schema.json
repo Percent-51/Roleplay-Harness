@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://world-runtime.local/schemas/observation.schema.json",
+  "title": "Observation",
+  "description": "某个观察者在某个时刻感知到的事实；必须能追溯到事件或告知来源。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "observerId", "channel", "fact", "clock", "sourceEventId", "confidence"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^obs-[A-Za-z0-9._-]+$" },
+    "observerId": { "type": "string", "minLength": 1 },
+    "channel": {
+      "enum": ["sight", "sound", "smell", "touch", "missing", "telling"]
+    },
+    "fact": { "type": "string", "minLength": 1, "maxLength": 400 },
+    "clock": { "type": "integer", "minimum": 0 },
+    "sourceEventId": { "type": "string", "minLength": 1 },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "subjectId": { "type": "string" },
+    "placeId": { "type": "string" }
+  }
+}

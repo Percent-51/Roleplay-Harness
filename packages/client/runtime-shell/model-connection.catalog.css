@@ -1,0 +1,26 @@
+.od-player-slice .od-model-settings { flex: 1 0 auto; min-height: 0; padding: 16px clamp(12px, 3vw, 36px); }
+.od-model-settings .section-header { padding-block-end: 12px; border-bottom: 1px solid var(--border-subtle); }
+.od-model-settings .subtab-bar { display: flex; flex-wrap: wrap; gap: 16px; margin-block-start: 8px; }
+.od-model-settings .subtab-btn { border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 2px; min-height: 40px; background: transparent; color: var(--text-secondary); font: inherit; cursor: pointer; }
+.od-model-settings .subtab-btn:is([aria-pressed='true'], [aria-current='page']) { border-bottom-color: var(--accent); color: var(--text-primary); font-weight: 600; }
+.od-model-settings .clean-panel { display: grid; gap: 14px; margin-block-start: 14px; width: min(100%, 50rem); padding: 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--bg-panel); overflow-wrap: anywhere; }
+.od-model-settings form, .od-model-settings form > label { display: grid; gap: 8px; min-width: 0; }
+.od-model-settings form { gap: 14px; }
+.od-model-settings :is(input, select) { width: 100%; min-width: 0; min-height: 44px; border-radius: var(--radius-md); border: 1px solid var(--border-strong); padding: 8px 10px; background: var(--bg-base); color: var(--text-primary); font: inherit; }
+.od-model-settings :is(button, input, select, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.od-model-settings .od-model-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.od-model-settings button { min-height: 44px; justify-self: start; }
+.od-model-settings .od-catalog-default { padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-surface); display: grid; gap: 4px; }
+.od-model-settings .od-catalog-note { margin: 0; font-size: 12px; color: var(--text-secondary); }
+.od-model-settings .od-catalog-groups { display: grid; gap: 12px; }
+.od-model-settings .od-catalog-group { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 10px 12px; background: var(--bg-surface); display: grid; gap: 8px; }
+.od-model-settings .od-catalog-group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.od-model-settings .od-catalog-group-head span { font-size: 12px; color: var(--text-secondary); }
+.od-model-settings .od-catalog-models { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.od-model-settings .od-catalog-models li { display: grid; gap: 2px; padding: 6px 8px; border-radius: var(--radius-sm); background: var(--bg-panel); border: 1px solid var(--border-subtle); }
+.od-model-settings .od-catalog-models code { font-size: 12px; color: var(--text-secondary); }
+.od-model-settings .od-catalog-failures { border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 10px 12px; display: grid; gap: 6px; }
+.od-model-settings .od-catalog-failures ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 4px; }
+.od-model-settings .od-connection-diagnostic { display: grid; gap: 8px; padding-block: 16px; border-block: 1px solid var(--border-subtle); }
+.od-model-settings .od-connection-diagnostic-action { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.od-model-settings .od-connection-diagnostic p { margin: 0; line-height: 1.6; }

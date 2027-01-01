@@ -1,0 +1,32 @@
+{
+  "contract": "agent-study-initial@1",
+  "weather": "暴雨",
+  "day": 1,
+  "place": "粮仓",
+  "people": {
+    "a": {
+      "present": true,
+      "trust": 0
+    },
+    "b": {
+      "present": true,
+      "trust": 0
+    },
+    "c": {
+      "present": true,
+      "trust": 0
+    }
+  },
+  "knowledge": {
+    "a": [
+      "后山塌方"
+    ],
+    "b": [
+      "弟弟布条"
+    ],
+    "c": [
+      "货单在车上"
+    ]
+  },
+  "agreements": []
+}

@@ -1,0 +1,27 @@
+.ws-card-agent { display: grid; gap: 18px; color: var(--text-primary, #e7e8f0); font: 15px/1.7 var(--font-family, "Microsoft YaHei", sans-serif); }
+.ws-card-agent-head { display: flex; gap: 16px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+.ws-card-agent h3, .ws-card-agent h4, .ws-card-agent p { margin: 0; }
+.ws-card-agent-head span, .ws-card-agent-record { color: var(--text-muted, #afb3c5); font-size: 14px; }
+.ws-card-agent > button { justify-self: start; }
+.ws-card-agent-read { padding: 16px 20px; border-inline-start: 3px solid var(--accent-primary, #a6b4ed); background: var(--bg-secondary, #292d3e); }
+.ws-card-agent-read p { margin-block-start: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ws-card-agent code { font: 13px/1.6 Consolas, monospace; overflow-wrap: anywhere; }
+.ws-card-agent form { display: grid; gap: 10px; }
+.ws-card-agent textarea { box-sizing: border-box; width: 100%; resize: vertical; min-height: 80px; padding: 12px; color: inherit; background: var(--bg-secondary, #292d3e); border: 1px solid var(--border-color, #666b80); border-radius: 6px; font: inherit; }
+.ws-card-agent select, .ws-diff-actions select { min-height: 40px; padding: 8px 12px; color: inherit; background: var(--bg-secondary, #292d3e); border: 1px solid var(--border-color, #666b80); border-radius: 6px; font: inherit; }
+.ws-card-agent form button { justify-self: end; }
+.ws-card-agent-proposal { display: grid; gap: 12px; }
+.ws-card-agent .ws-tool-diff-box { border: 1px solid var(--border-color, #666b80); border-radius: 6px; overflow: hidden; }
+.ws-card-agent .ws-tool-diff-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; color: inherit; background: var(--bg-secondary, #292d3e); border: 0; font: inherit; text-align: start; }
+.ws-card-agent .ws-tool-diff-head svg { width: 18px; height: 18px; }
+.ws-card-agent .ws-tool-diff-body { display: grid; gap: 16px; padding: 16px; }
+.ws-card-agent .ws-tool-diff-body strong { font-size: 14px !important; }
+.ws-card-agent .ws-diff-line { padding: 12px; white-space: pre-wrap; }
+.ws-card-agent .ws-diff-line.is-del { color: var(--text-primary, #e7e8f0); border-inline-start: 3px solid #ce9f99; background: var(--bg-secondary, #292d3e); }
+.ws-card-agent .ws-diff-line.is-add { color: var(--text-primary, #e7e8f0); border-inline-start: 3px solid #90c7b5; background: var(--bg-secondary, #292d3e); }
+.ws-card-agent .ws-diff-actions { display: flex; justify-content: end; flex-wrap: wrap; gap: 12px; }
+.ws-card-agent button { min-height: 40px; cursor: pointer; }
+.ws-card-agent button:disabled { cursor: default; opacity: .55; }
+.ws-card-agent :focus-visible { outline: 2px solid var(--accent-primary, #a6b4ed); outline-offset: 3px; }
+.ws-card-agent [role="alert"] { color: #f1b9b3; }
+@media (max-width: 540px) { .ws-card-agent-read, .ws-card-agent .ws-tool-diff-body { padding: 12px; } }

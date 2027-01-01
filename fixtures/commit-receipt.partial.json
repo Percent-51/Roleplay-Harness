@@ -1,0 +1,75 @@
+{
+  "worldId": "world-neutral-post-station",
+  "branchId": "main",
+  "requestId": "req-000001",
+  "segmentId": "seg-000001",
+  "stateVersionBefore": "v1",
+  "stateVersionAfter": "v2",
+  "gameMinutes": 5,
+  "action": {
+    "type": "take",
+    "actorId": "player",
+    "objectId": "fridge",
+    "itemId": "eggs",
+    "quantity": 1,
+    "minutes": 5
+  },
+  "result": {
+    "goal": "completed",
+    "reason": "ok"
+  },
+  "costs": {
+    "minutes": 5,
+    "noise": 2
+  },
+  "effects": [
+    {
+      "type": "inventory.transfer",
+      "from": "fridge",
+      "to": "player",
+      "itemId": "eggs",
+      "quantity": 1
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-take-eggs-001",
+      "clock": 1146,
+      "actorId": "player",
+      "actionType": "take",
+      "placeId": "room_fridge",
+      "objectId": "fridge",
+      "effects": [
+        {
+          "type": "inventory.transfer",
+          "from": "fridge",
+          "to": "player",
+          "itemId": "eggs",
+          "quantity": 1
+        }
+      ],
+      "byproducts": {
+        "noise": 2,
+        "light": 0,
+        "timeMinutes": 5,
+        "traceTypes": ["missing_item"]
+      },
+      "witnessIds": ["npc_house_d01"],
+      "source": "action"
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-missing-eggs-001",
+      "observerId": "npc_house_d01",
+      "channel": "missing",
+      "fact": "冰箱里少了一个鸡蛋。",
+      "clock": 1146,
+      "sourceEventId": "evt-take-eggs-001",
+      "confidence": 0.9,
+      "placeId": "room_fridge"
+    }
+  ],
+  "policyVersion": "world-policy-0.1",
+  "createdAt": "2026-10-26T00:00:00.000Z"
+}

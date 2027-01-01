@@ -1,0 +1,135 @@
+[data-region=custom-ui-play-slots]{margin:0 0 20px;color:var(--text-primary,#182438);font:16px/1.5 var(--font-ui,system-ui)}[data-region=custom-ui-play-slots][hidden]{display:none}
+.cu-play-controls{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.cu-play-controls button,.cu-play-default-panel button{min-height:44px;padding:8px 12px;border:1px solid var(--border-subtle,#d9e5f2);border-radius:10px;background:var(--bg-elevated,#fff);color:inherit;font:inherit;cursor:pointer}.cu-play-controls button[aria-pressed=true]{background:var(--accent-soft,#e9f2ff);color:var(--text-primary,#182438)}.cu-play-controls button:focus-visible,.cu-play-default-panel button:focus-visible,.cu-play-fallback summary:focus-visible{outline:2px solid var(--accent,#2b7de9);outline-offset:3px}
+.cu-play-unbound{margin:12px 0;color:var(--text-secondary,#435674)}.cu-play-fallback{padding:16px;background:var(--bg-elevated,#fff);color:var(--text-primary,#182438);border-radius:var(--radius-md,14px)}.cu-play-fallback .cu-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}.cu-play-fallback h3{font-size:18px;margin:0}.cu-play-fallback .cu-icon{width:24px;height:24px;fill:none;stroke:var(--accent,#2b7de9);stroke-width:1.8}.cu-play-fallback p{margin:8px 0;color:var(--text-secondary,#435674)}.cu-play-fallback .cu-facts{display:flex;justify-content:space-between;gap:16px}.cu-play-fallback .cu-unread{margin-left:auto;font-size:14px}.cu-play-default-panel{position:fixed;inset:auto 24px 24px auto;z-index:var(--custom-ui-layer,90);width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;background:var(--bg-elevated,#fff);border:1px solid var(--border-subtle,#d9e5f2);border-radius:var(--radius-md,14px);box-shadow:0 8px 28px rgba(24,36,56,.14)}.cu-play-default-panel[hidden]{display:none}.cu-play-default-panel>header{display:flex;gap:12px;align-items:center;padding:12px 16px}.cu-play-default-panel h3{font-size:18px;margin:0;flex:1}
+@media(max-width:540px){.cu-play-default-panel{right:16px;bottom:16px}.cu-play-controls{justify-content:flex-start}.cu-play-controls button{flex:1}}
+
+.cu-play-hud{position:sticky;top:8px;z-index:calc(var(--custom-ui-layer,90) - 1);display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto;width:max-content;max-width:min(360px,100%);float:right}
+.cu-play-hud-toggle{min-height:32px;padding:4px 14px;border:1px solid var(--border-subtle,#d9e5f2);border-radius:999px;background:var(--bg-elevated,#fff);color:var(--text-secondary,#435674);font:inherit;font-size:13px;cursor:pointer}
+.cu-play-hud>div{width:min(360px,calc(100vw - 48px));max-height:60vh;overflow:auto;background:var(--bg-elevated,#fff);border:1px solid var(--border-subtle,#d9e5f2);border-radius:var(--radius-md,14px);box-shadow:0 8px 28px rgba(24,36,56,.12)}
+.cu-play-hud>div[hidden]{display:none}
+.cu-play-stage{position:fixed;inset:0;z-index:var(--custom-ui-layer,90);display:flex;flex-direction:column;background:var(--bg-base,#f6f9fc);overflow:auto}
+.cu-play-stage[hidden]{display:none}
+.cu-play-stage-bar{position:sticky;top:0;display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;background:var(--bg-base,#f6f9fc)}
+.cu-play-stage-bar button{min-height:40px;padding:6px 14px;border:1px solid var(--border-subtle,#d9e5f2);border-radius:10px;background:var(--bg-elevated,#fff);color:var(--text-primary,#182438);font:inherit;cursor:pointer}
+.cu-play-stage-bar button:focus-visible,.cu-play-hud-toggle:focus-visible{outline:2px solid var(--accent,#2b7de9);outline-offset:3px}
+
+/* Phone layout: the card HUD is a one-line status bar that opens into a half-screen drawer. */
+@media (max-width: 767px) {
+  .cu-play-hud {
+    position: sticky;
+    top: 0;
+    z-index: 65;
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--bg-elevated, #fff);
+    border: 1px solid var(--border-subtle, #d9e5f2);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(24, 36, 56, 0.08);
+  }
+
+  .cu-play-hud-toggle {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    text-align: left;
+    font-size: 14px;
+    color: var(--text-primary, #182438);
+  }
+
+  /* Open: a bottom sheet capped at min(60dvh, 480px), above the keyboard. */
+  .cu-play-hud[data-open="true"] {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: var(--rph-keyboard-inset, 0px);
+    z-index: 600;
+    margin: 0;
+    max-height: min(60dvh, 480px);
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+    border: 1px solid var(--border-strong, #c5d5e8);
+    box-shadow: 0 -10px 40px rgba(24, 36, 56, 0.28);
+  }
+
+  .cu-play-hud[data-open="true"]::before {
+    content: "";
+    flex: none;
+    width: 40px;
+    height: 4px;
+    margin: 6px auto 2px;
+    border-radius: 999px;
+    background: var(--border-strong, #c5d5e8);
+  }
+
+  /* The scrolling body fills the rest of the sheet; single column, never sideways. */
+  .cu-play-hud[data-open="true"] > div {
+    width: auto;
+    max-width: none;
+    max-height: none;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 6px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cu-play-hud > div {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  #rph-custom-hud-body [data-custom-ui-slot="hud"] {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-x: hidden;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #rph-custom-hud-body [data-custom-ui-slot="hud"] > * {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex: none;
+  }
+
+  #rph-custom-hud-body img,
+  #rph-custom-hud-body iframe,
+  #rph-custom-hud-body canvas,
+  #rph-custom-hud-body svg {
+    max-width: 100%;
+  }
+
+  #rph-custom-hud-body iframe {
+    width: 100%;
+  }
+}
+
+/* The play body isolates itself; while the drawer is open lift that stacking context
+   (and the stage, over the bottom navigation) so the half-sheet is not painted under
+   the input island / bottom bar. */
+@media (max-width: 767px) {
+  #view-play .play-stage:has(.cu-play-hud[data-open="true"]) {
+    z-index: 70;
+  }
+  #view-play .play-stage:has(.cu-play-hud[data-open="true"]) .play-stage-body {
+    z-index: 40;
+  }
+}

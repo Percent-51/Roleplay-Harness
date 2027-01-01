@@ -1,0 +1,251 @@
+{
+  "workId": "lwn-apocalypse-auditorium",
+  "title": "末日边缘 · 第一声琴响之前",
+  "source": {
+    "id": "apocalypse-edge-v3::auditorium-novel-prolog",
+    "present": [
+      "npc_黄志强"
+    ],
+    "actors": [
+      {
+        "id": "npc_黄志强",
+        "name": "黄志强"
+      },
+      {
+        "id": "npc_柳叶叶",
+        "name": "柳叶叶"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "start",
+        "kind": "opening",
+        "audience": "public",
+        "text": "火热，嘈杂。\n\n咚咚——咚咚——\n\n强烈的节奏声如同划过黑夜的闪电，直接将你眼前的混沌劈开！\n\n呼！呼！\n\n你猛地坐直了身子，大口喘着粗气，下意识摸向自己的脖子。\n\n光滑平整。\n\n舞台上挂着迎新晚会的横幅。燕海大学的大会堂挤满了学生，汗味、香水味和鞋袜的气味混在一起。主持人刚报完柳叶叶的名字，她穿着淡黄色古风长裙，坐在古筝后；周围的说笑声还没有完全停下。\n\n太真实了……\n\n那种脖子肌肉纤维被一口口撕下、鲜血狂喷的感觉，仍在记忆里。此刻完整的皮肤下，却像还留着一点幻痛。\n\n关于那一周，你记得一清二楚，像看过一场长达一周的电影。\n\n在学校过完平静的一周后，丧尸爆发，你被尸变的舍友扑倒，咬断了喉咙。\n\n可眼前，晚会才刚开始。\n\n黄志强坐在旁边，一瓶泉阳泉伸在两张座位之间。透明的瓶身凝着水珠；他另一只手搭在膝上，目光还追着台上的人。瓶子没有落进你手里。\n\n舞台边，负责设备的学生弯腰检查连接。古筝前的指尖悬着，第一声尚未响起。礼堂里有人笑了一声，和那段记忆中的喧闹重叠，又分开。\n\n你的脖颈没有伤口。黄志强没有看见你记忆里的最后一幕，眼前的人也没有。他们仍等着这一支曲子；水瓶仍停在两张座位之间。"
+      },
+      {
+        "id": "npc_黄志强::identity::0",
+        "kind": "material",
+        "audience": [
+          "npc_黄志强"
+        ],
+        "text": "燕大大四室友·热心东北活宝"
+      },
+      {
+        "id": "npc_黄志强::anchorA::0",
+        "kind": "material",
+        "audience": [
+          "npc_黄志强"
+        ],
+        "text": "东北老铁式的活宝——憨直贪嘴、自来熟，情绪全写在脸上"
+      },
+      {
+        "id": "npc_黄志强::desireFearB::0",
+        "kind": "material",
+        "audience": [
+          "npc_黄志强"
+        ],
+        "text": "表面动机：吃好喝好、活得热闹"
+      },
+      {
+        "id": "npc_黄志强::boundaryF::0",
+        "kind": "material",
+        "audience": [
+          "npc_黄志强"
+        ],
+        "text": "在明知会损害已有朋友的基本安全时，不把朋友当交易筹码"
+      },
+      {
+        "id": "npc_黄志强::voiceV::0",
+        "kind": "material",
+        "audience": [
+          "npc_黄志强"
+        ],
+        "text": "东北口音带着热乎劲，熟人面前爱插科打诨起哄，真撞见血腥大事时嗓门会先卡壳再咬牙硬顶。"
+      },
+      {
+        "id": "npc_黄志强::voiceTic::0",
+        "kind": "material",
+        "audience": [
+          "npc_黄志强"
+        ],
+        "text": "讲到兴奋处习惯一拍大腿，紧张时反复拧矿泉水瓶盖。"
+      },
+      {
+        "id": "npc_黄志强::dailyLoop::0",
+        "kind": "material",
+        "audience": [
+          "npc_黄志强"
+        ],
+        "text": "跟着室友混食堂和迎新晚会、刷手机看热闹、盘算晚上去鲜满园撸串。"
+      },
+      {
+        "id": "npc_黄志强::secretAgenda::0",
+        "kind": "material",
+        "audience": [
+          "npc_黄志强"
+        ],
+        "text": "嘴上没正形，心里最怕宿舍几个好兄弟散伙或出事，真到绝境宁可自己殿后也不会卖兄弟。"
+      },
+      {
+        "id": "npc_柳叶叶::identity::0",
+        "kind": "material",
+        "audience": [
+          "npc_柳叶叶"
+        ],
+        "text": "燕大古筝才女·精密电路理工生"
+      },
+      {
+        "id": "npc_柳叶叶::anchorA::0",
+        "kind": "material",
+        "audience": [
+          "npc_柳叶叶"
+        ],
+        "text": "古典清雅的\"第一才女\"皮囊下住着一个科技鬼才——表面安静被动，内里倔强懂事，动手能力极强。"
+      },
+      {
+        "id": "npc_柳叶叶::desireFearB::0",
+        "kind": "material",
+        "audience": [
+          "npc_柳叶叶"
+        ],
+        "text": "表面动机：爱弹琴、做技术活，珍惜安静的日常与自己安排事情的空间。"
+      },
+      {
+        "id": "npc_柳叶叶::boundaryF::0",
+        "kind": "material",
+        "audience": [
+          "npc_柳叶叶"
+        ],
+        "text": "在别人以照顾之名包办她的个人选择时，不把顺从当作感谢的必要条件"
+      },
+      {
+        "id": "npc_柳叶叶::voiceV::0",
+        "kind": "material",
+        "audience": [
+          "npc_柳叶叶"
+        ],
+        "text": "语调轻缓干净，没有多余客套词；谈起古筝曲谱与精密机械电路时句子变得格外准确笃定。"
+      },
+      {
+        "id": "npc_柳叶叶::voiceTic::0",
+        "kind": "material",
+        "audience": [
+          "npc_柳叶叶"
+        ],
+        "text": "思考时指腹会无意识轻按左手食指上的古筝义甲压痕；遇到越界搭讪只微微侧身避开半步。"
+      },
+      {
+        "id": "npc_柳叶叶::dailyLoop::0",
+        "kind": "material",
+        "audience": [
+          "npc_柳叶叶"
+        ],
+        "text": "在大会堂排练《轮回》、回共享研究空间焊改微型电路板、傍晚给父亲柳江淮发平安短信。"
+      },
+      {
+        "id": "npc_柳叶叶::secretAgenda::0",
+        "kind": "material",
+        "audience": [
+          "npc_柳叶叶"
+        ],
+        "text": "连续三年反复做着几个出现同一陌生青年模糊背影的梦，且一直隐隐担忧母亲三年前病逝与父亲当年主持的保密实验有关。"
+      },
+      {
+        "id": "opening_stage",
+        "kind": "opening",
+        "audience": [
+          "npc_柳叶叶"
+        ],
+        "text": "迎新晚会起点，主持人刚报幕，柳叶叶穿淡黄色古风长裙坐在古筝后，即将演奏《轮回》。"
+      }
+    ],
+    "relations": [
+      {
+        "owner": "npc_黄志强",
+        "target": "player",
+        "names": [
+          "玩家"
+        ],
+        "text": "把对方当穿一条裤子的铁哥们，若察觉对方神神叨叨瞒着大事，会先拿玩笑试探再当真追问。"
+      },
+      {
+        "owner": "npc_柳叶叶",
+        "target": "player",
+        "names": [
+          "玩家"
+        ],
+        "text": "初次照面保持礼貌疏离的校友边界，却在某个抬头瞬间对他的声音与轮廓掠过一丝说不清的熟稔悸动。"
+      }
+    ],
+    "places": {
+      "start": "campus_auditorium",
+      "sites": [
+        {
+          "id": "campus_auditorium",
+          "name": "燕海大学大会堂·观众席",
+          "description": "成排折叠椅朝着舞台",
+          "near": [
+            "campus_auditorium:front-row"
+          ]
+        },
+        {
+          "id": "campus_auditorium:front-row",
+          "name": "燕海大学大会堂·台下前排",
+          "description": "台下是观众席，前排挨着台口。",
+          "present": [
+            "npc_柳叶叶"
+          ],
+          "near": [
+            "campus_auditorium"
+          ]
+        }
+      ]
+    }
+  },
+  "openingGrant": {
+    "sourceRevision": "lwn-ed663cdb9fef5a29ea8e9e277b13efb3048a861e175821a0ba4d29c8e0da05aa",
+    "slices": [
+      {
+        "start": 0,
+        "end": 16,
+        "to": "scene"
+      },
+      {
+        "start": 54,
+        "end": 69,
+        "to": [
+          "npc_黄志强"
+        ]
+      },
+      {
+        "start": 90,
+        "end": 178,
+        "to": "scene"
+      },
+      {
+        "start": 315,
+        "end": 377,
+        "to": [
+          "npc_黄志强"
+        ]
+      },
+      {
+        "start": 379,
+        "end": 414,
+        "to": "scene"
+      }
+    ]
+  },
+  "publicRoutes": [
+    {
+      "from": "campus_auditorium",
+      "to": "campus_auditorium:front-row"
+    },
+    {
+      "from": "campus_auditorium:front-row",
+      "to": "campus_auditorium"
+    }
+  ],
+  "writingGuide": "外貌、环境与情绪一律转化为可观察的功能性动作与物理细节。只写已经显现的迹象，不以预知的终局渲染眼前的危险。"
+}

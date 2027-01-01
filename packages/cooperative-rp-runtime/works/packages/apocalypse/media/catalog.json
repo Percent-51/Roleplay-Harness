@@ -1,0 +1,24 @@
+{
+  "assets": [
+    {
+      "assetId": "cover",
+      "path": "media/cover.webp",
+      "visibility": "public"
+    },
+    {
+      "assetId": "campus_auditorium",
+      "path": "media/auditorium.webp",
+      "visibility": "public"
+    },
+    {
+      "assetId": "player_campus_dormitory",
+      "path": "media/dorm.webp",
+      "visibility": "public"
+    },
+    {
+      "assetId": "yanhai_travel_lodging",
+      "path": "media/street.webp",
+      "visibility": "public"
+    }
+  ]
+}

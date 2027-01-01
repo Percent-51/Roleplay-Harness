@@ -1,0 +1,789 @@
+<div id="app-shell" class="app-shell">
+    <div id="client-custom-bg" class="client-custom-bg" aria-hidden="true" hidden></div>
+    <!-- Left Primary Navigation Sidebar (3-Zone Flex: Brand / Scrollable Nav / Fixed Footer) -->
+    <aside class="app-sidebar" aria-label="主导航">
+      <div class="brand-bar-row">
+        <button type="button" id="btn-toggle-sidebar" class="brand-bar" data-action="toggle-sidebar" aria-label="收起或展开侧边栏" aria-expanded="true" title="收起或展开侧边栏 (快捷键 [)">
+          <span id="brand-mascot-badge" class="brand-mascot-badge brand-rph-trio" role="img" aria-label="Roleplay Harness">
+            <span class="brand-rph-glyph brand-rph-glyph--r" aria-hidden="true"><img class="brand-rph-img" data-brand-glyph="R" src="" width="1608" height="606" decoding="async" alt=""></span>
+            <span class="brand-rph-glyph brand-rph-glyph--p" aria-hidden="true"><img class="brand-rph-img" data-brand-glyph="P" src="" width="1608" height="606" decoding="async" alt=""></span>
+            <span class="brand-rph-glyph brand-rph-glyph--h" aria-hidden="true"><img class="brand-rph-img" data-brand-glyph="H" src="" width="1608" height="606" decoding="async" alt=""></span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="nav-list" aria-label="主导航">
+        <div class="nav-group" data-nav-group="play">
+          <button type="button" class="nav-btn nav-btn--accordion" data-nav="play" aria-label="游玩" title="游玩" aria-current="page" aria-expanded="false">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 8.8 3.4l10.4 6.5a2.5 2.5 0 0 1 0 4.2L8.8 20.6A2.5 2.5 0 0 1 5 18.5v-13Z"/></svg>
+            <span>游玩</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <div class="nav-drawer" data-drawer="play" hidden>
+            <div id="sidebar-recent-works" class="drawer-recent-list" aria-label="最近游玩的作品"></div>
+          </div>
+        </div>
+
+        <!-- 2. 记忆 (Accordion: 作品剧情 / 玩家游玩 / 工坊创作) -->
+        <div class="nav-group" data-nav-group="memory">
+          <button type="button" class="nav-btn nav-btn--accordion" data-nav="memory" aria-label="记忆" title="记忆" aria-expanded="false">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+            <span>记忆</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <div class="nav-drawer" data-drawer="memory" hidden>
+            <button type="button" class="drawer-item" data-action="select-memory-layer" data-layer="story">作品剧情</button>
+            <button type="button" class="drawer-item" data-action="select-memory-layer" data-layer="player">玩家游玩</button>
+            <button type="button" class="drawer-item" data-action="select-memory-layer" data-layer="workshop">工坊创作</button>
+          </div>
+        </div>
+
+        <!-- 3. 作品 -->
+        <div class="nav-group" data-nav-group="works">
+          <button type="button" class="nav-btn" data-nav="works" aria-label="作品" title="作品">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.5"/><rect x="13" y="4" width="7" height="5" rx="1.5"/><rect x="13" y="11" width="7" height="9" rx="1.5"/><rect x="4" y="15" width="7" height="5" rx="1.5"/></svg>
+            <span>作品</span>
+          </button>
+        </div>
+
+        <!-- 4. 扩展 (角色卡广场 / 引擎中心 / 插件市场) -->
+        <div class="nav-group" data-nav-group="extensions">
+          <button type="button" class="nav-btn nav-btn--accordion" data-nav="extensions" aria-label="扩展" title="扩展" aria-expanded="false">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>
+            <span>扩展</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <div class="nav-drawer" data-drawer="extensions" hidden>
+            <button type="button" class="drawer-item" data-action="select-ext-page" data-page="shares">角色卡广场</button>
+            <button type="button" class="drawer-item" data-action="select-ext-page" data-page="systems">引擎中心</button>
+            <button type="button" class="drawer-item" data-action="select-ext-page" data-page="plugins">插件市场</button>
+          </div>
+        </div>
+
+        <!-- 5. 工坊 (按引擎分: 通用 Agent / Silly-Tavern / Agent-Tavern ...) -->
+        <div class="nav-group" data-nav-group="workshop">
+          <button type="button" class="nav-btn nav-btn--accordion" data-nav="workshop" aria-label="工坊" title="工坊" aria-expanded="false">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>工坊</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <div class="nav-drawer" data-drawer="workshop" hidden>
+            <div id="sidebar-workshop-drawer" class="drawer-stack"></div>
+          </div>
+        </div>
+
+        <!-- 6. 引擎 (已安装引擎调优) -->
+        <div class="nav-group" data-nav-group="engines">
+          <button type="button" class="nav-btn nav-btn--accordion" data-nav="engines" aria-label="引擎" title="引擎" aria-expanded="false">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg>
+            <span>引擎</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <div class="nav-drawer" data-drawer="engines" hidden>
+            <div id="sidebar-engines-drawer" class="drawer-stack"></div>
+          </div>
+        </div>
+
+        <!-- 7. 插件 (直接展开一个个已装插件) -->
+        <div class="nav-group" data-nav-group="plugins">
+          <button type="button" class="nav-btn nav-btn--accordion" data-nav="plugins" aria-label="插件" title="插件" aria-expanded="false">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>插件</span>
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <div class="nav-drawer" data-drawer="plugins" hidden>
+            <div id="sidebar-plugins-drawer" class="drawer-stack"></div>
+          </div>
+        </div>
+
+        <div class="nav-group nav-group--mobile-more" data-nav-group="more">
+          <button type="button" id="mobile-more-btn" class="nav-btn" data-action="toggle-mobile-more" aria-label="更多" title="更多" aria-expanded="false" aria-controls="mobile-more-sheet">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/></svg>
+            <span>更多</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Fixed Bottom Utility Footer: Row 1 Fullscreen, Row 2 Settings | Help 50/50 split -->
+      <div class="sidebar-foot sidebar-foot--utilities">
+        <button type="button" id="btn-global-fullscreen" class="nav-btn sidebar-util-btn sidebar-util-btn--full" data-action="toggle-global-fullscreen" aria-pressed="false" title="全屏 / 退出全屏 (F11)" aria-label="全屏">
+          <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          <span class="nav-label" id="global-fs-label">全屏</span>
+        </button>
+        <div class="sidebar-util-split">
+          <button type="button" class="nav-btn sidebar-util-btn sidebar-util-btn--half" data-nav="settings" data-action="open-settings-modal" title="打开设置" aria-label="设置">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            <span class="nav-label">设置</span>
+          </button>
+          <button type="button" class="nav-btn sidebar-util-btn sidebar-util-btn--half" data-action="open-help-modal" title="帮助与更新" aria-label="帮助">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9.2a3 3 0 0 1 5.8 1c0 1.9-2.9 2.7-2.9 4.1"/><path d="M12 17.4h.01"/></svg>
+            <span class="nav-label">帮助</span>
+          </button>
+        </div>
+      </div>
+      <div class="rph-resizer" data-resize-target="sidebar" role="separator" aria-orientation="vertical" tabindex="0" title="拖拽或按左右方向键调节导航栏宽度，双击恢复默认"></div>
+    </aside>
+
+    <!-- Right Main Viewport -->
+    <main class="app-main">
+      <div id="rph-safe-mode-banner" class="rph-safe-mode-banner" role="alert" hidden></div>
+      <!-- 0. 通用 Agent (Workshop General Agent View) -->
+      <section id="view-agent" class="view-panel" aria-label="通用 Agent" hidden>
+        <header class="section-header">
+          <div class="section-header-main">
+            <h2 class="section-page-title">通用 Agent</h2>
+            <span id="agent-header-meta" class="pill-badge">聊着天做卡改卡</span>
+          </div>
+        </header>
+        <div class="section-body agent-section-body">
+          <div id="agent-workspace" class="agent-workspace"></div>
+        </div>
+      </section>
+
+      <!-- 1. 游玩 (Play View) -->
+      <section id="view-play" class="view-panel" aria-label="游玩现场">
+        <div class="play-stage">
+          <!-- Cover Ambient Backdrop -->
+          <div id="play-ambient" class="ambient-backdrop" aria-hidden="true">
+            <img id="play-ambient-img" src="" alt="">
+            <div class="ambient-scrim"></div>
+          </div>
+
+          <!-- Ultra-Restrained Topbar -->
+          <header class="play-topbar">
+            <div class="topbar-left">
+              <button type="button" id="btn-story-capsule" class="story-capsule" data-action="toggle-popover" data-pop="story" aria-expanded="false" aria-controls="popover-story-switcher">
+                <span class="story-capsule-title">未选择作品</span>
+              </button>
+
+              <div id="lw-opening-switcher" class="lw-opening-switcher" hidden>
+                <label class="lw-opening-label" for="lw-opening-select">开局</label>
+                <select id="lw-opening-select" class="lw-opening-select" aria-label="切换作品开局"></select>
+              </div>
+              <span id="lw-anchor-badge" class="lw-anchor-badge" hidden></span>
+              <span id="lwn-scene-badge" class="lw-anchor-badge" data-lwn-scene-badge hidden></span>
+
+              <div id="popover-story-switcher" class="floating-popover popover-story-switcher" hidden></div>
+            </div>
+
+            <div class="topbar-right">
+              <button type="button" id="btn-lw-stage-return" class="btn-secondary lw-panel-toggle-btn" data-action="lw-stage-return-stage" title="返回 Living-World 作品舞台" hidden>
+                <span>返回舞台</span>
+              </button>
+              <div id="lw-difficulty-switcher" class="lw-opening-switcher" hidden title="切换当前存档分支的难度">
+                <label class="lw-opening-label" for="lw-difficulty-select">难度</label>
+                <select id="lw-difficulty-select" class="lw-opening-select" aria-label="切换活世界动态难度">
+                  <option value="hardcore">铁面硬核</option>
+                  <option value="relaxed">平衡故事</option>
+                  <option value="protagonist">主角光环</option>
+                </select>
+              </div>
+              <div id="lw-narration-switcher" class="lw-opening-switcher" hidden title="切换当前 Living-World 存档的叙事视角（仅影响后续新楼）">
+                <label class="lw-opening-label" for="lw-narration-select">视角</label>
+                <select id="lw-narration-select" class="lw-opening-select" aria-label="切换活世界叙事视角">
+                  <option value="limited">严格限知</option>
+                  <option value="dramatic">戏剧旁白</option>
+                  <option value="__default__">跟随作品默认</option>
+                </select>
+              </div>
+              <div id="play-assist-hub" class="od-rel" style="position: relative; display: inline-flex;" hidden>
+                <button type="button" id="btn-play-assist-hub" class="btn-secondary lw-panel-toggle-btn" data-action="toggle-popover" data-pop="play-assist" aria-expanded="false" aria-controls="popover-play-assist" title="打开作品辅助台（面板 / 风灵月影 / 场景配乐）">
+                  <span>辅助台</span>
+                </button>
+                <div id="popover-play-assist" class="floating-popover popover-play-assist" hidden>
+                  <div class="od-stack" style="--od-gap: 6px;">
+                    <button type="button" id="btn-lw-panel-toggle" class="drawer-item" data-action="toggle-lw-side-panel" aria-expanded="false" title="展开/收起作品交互面板" hidden>
+                      <span>作品面板</span>
+                    </button>
+                    <button type="button" id="btn-lw-trainer-toggle" class="drawer-item" data-action="toggle-lw-trainer-drawer" aria-expanded="false" title="打开风灵月影控制台（硬账修改与命运干涉）" hidden>
+                      <span>风灵月影</span>
+                    </button>
+                    <div id="play-bgm-slot" class="play-bgm-slot-inline" hidden></div>
+                  </div>
+                </div>
+              </div>
+              <button type="button" id="btn-play-writing-top" class="icon-btn" data-action="play-writing-preset" aria-label="本档写作预设" title="本档写作预设（文风、字数与写作要求）" hidden>
+                <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+              </button>
+              <div class="od-rel" style="position: relative; display: inline-flex;">
+                <button type="button" id="btn-tool-script" class="icon-btn" data-action="toggle-popover" data-pop="tool-script" aria-expanded="false" aria-controls="popover-play-render" aria-label="卡内交互与渲染" title="卡内交互与渲染（UI 模板 / 推荐行动选项 / 脚本）">
+                  <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                </button>
+                <div id="popover-play-render" class="floating-popover popover-play-render" style="right: 0; top: calc(100% + 6px); min-width: 280px;" hidden></div>
+              </div>
+              <button type="button" id="btn-toggle-play-bg" class="icon-btn is-active" data-action="toggle-play-bg" aria-pressed="true" aria-label="切换封面背景" title="显示或隐藏封面背景">
+                <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              </button>
+            </div>
+          </header>
+
+          <!-- Center Story Stream + Left Floor Quick-Jump Index + Fullstage Takeover -->
+          <div class="play-stage-body">
+            <nav id="play-floor-index" class="play-floor-index" aria-label="楼层快速跳转索引"></nav>
+            <div id="story-stream-scroll" class="story-stream-scroll">
+              <div id="story-stream-inner" class="story-stream-inner"></div>
+              <div id="play-st-stage-apps-host" class="play-st-stage-apps-host" aria-label="ST 隔离舞台应用" hidden></div>
+            </div>
+            <button type="button" id="btn-play-scroll-bottom" class="play-scroll-bottom-btn" data-action="play-scroll-bottom" hidden>
+              <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 14px; height: 14px;"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+              <span>回到底部</span>
+            </button>
+            <div id="play-card-fullstage" class="play-card-fullstage" aria-label="卡片自包含交互画幅" hidden></div>
+            <div id="lw-stage-v2-host" class="lw-stage-v2-host" aria-label="Living-World 作品舞台" hidden>
+              <div class="lw-stage-escape-bar" role="toolbar" aria-label="作品舞台系统控制">
+                <strong id="lw-stage-v2-title" class="od-truncate lw-stage-escape-title">Living-World 作品舞台</strong>
+                <span id="lw-stage-v2-status" class="lw-stage-escape-status" hidden></span>
+                <div class="lw-stage-escape-actions">
+                  <button type="button" id="btn-lw-stage-retry-chronicler" class="btn-ghost btn-xs is-warning" data-action="play-msg-retry-stage" data-stage="chronicler" data-msg-id="" hidden>重跑本轮场记</button>
+                  <button type="button" class="btn-ghost btn-xs" data-action="lw-stage-open-input">打开输入</button>
+                  <button type="button" class="btn-ghost btn-xs" data-action="lw-stage-toggle-reading">切回阅读</button>
+                  <button type="button" class="btn-ghost btn-xs" data-action="lw-stage-back-works">返回书架</button>
+                </div>
+              </div>
+              <div class="lw-stage-v2-slot" data-stage-iframe-slot></div>
+            </div>
+          </div>
+
+          <!-- Bottom Floating Input Island (Restrained 3 Left Icons + Model Picker + Send) -->
+          <footer class="play-island-wrap">
+            <div id="play-model-onboarding" class="play-model-onboarding">
+              <span>还没有连接对话模型，配好密钥后就能开聊。</span>
+              <button type="button" class="btn-secondary" data-action="open-settings-modal" data-sec="models">去配模型</button>
+            </div>
+            <div id="play-recovery-bar" class="play-recovery-bar" role="status" hidden></div>
+            <div id="play-draft-strip" class="play-draft-strip" role="status" hidden></div>
+            <div id="lw-pending-bar" class="lw-pending-bar" hidden>
+              <span id="lw-pending-text">你在面板里做了新操作，发句话或点右侧按钮即可推进剧情</span>
+              <button type="button" class="btn-primary lw-pending-flush-btn" data-action="lw-flush-pending">同步推进</button>
+            </div>
+            <form class="input-island" aria-label="发送玩家消息">
+              <div id="popover-island-tool" class="floating-popover popover-island-tool" hidden></div>
+              <div id="popover-play-tuning" class="floating-popover popover-play-tuning" hidden></div>
+              <div id="popover-model-quick" class="floating-popover popover-model-quick" hidden></div>
+
+              <div id="play-live-progress-bar" class="play-live-progress-bar" style="padding: 6px 12px; font-size: 12px; color: var(--text-secondary); background: color-mix(in srgb, var(--accent) 8%, var(--bg-surface)); border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 8px;" hidden></div>
+              <div id="island-attachment-bar" class="island-attachment-bar" hidden></div>
+              <input id="play-chat-image-input" type="file" accept="image/*" multiple hidden>
+
+              <textarea id="island-textarea" class="island-textarea" rows="1" aria-label="行动与对白输入" placeholder="输入行动或对白……"></textarea>
+
+              <div class="island-Controls">
+                <div class="island-tools-left">
+                  <button type="button" id="btn-tool-image" class="tool-icon-btn" data-action="play-upload-image" aria-label="上传本地图片（多模态识图）" title="上传本地图片（支持多模态模型识图，也可 Ctrl+V 粘贴）">
+                    <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                  <button type="button" id="btn-tool-guide" class="tool-icon-btn" data-action="toggle-popover" data-pop="tool-guide" aria-expanded="false" aria-label="本局小纸条" title="本局小纸条（下轮生效，无需重开存档）">
+                    <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  </button>
+                  <button type="button" id="btn-tool-thinking" class="tool-icon-btn" data-action="toggle-show-thinking" aria-pressed="false" aria-label="显示思考与工具调用" title="显示思考与工具调用（默认隐藏）">
+                    <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+                  </button>
+                  <button type="button" id="btn-play-tuning-pill" class="model-pill-btn play-tuning-pill-btn" data-action="toggle-popover" data-pop="play-tuning" aria-expanded="false" aria-controls="popover-play-tuning" title="调整本档文风、字数与节奏" hidden>
+                    <span>玩法</span>
+                  </button>
+                </div>
+
+                <div class="island-tools-right">
+                  <span id="play-dsh-context-slot" class="play-dsh-context-slot" hidden></span>
+                  <button type="button" id="btn-model-pill" class="model-pill-btn" data-action="toggle-popover" data-pop="model" aria-expanded="false" aria-controls="popover-model-quick">
+                    <span>未配置模型</span>
+                  </button>
+                  <button type="button" id="btn-send-msg" class="send-btn" data-action="send-or-stop" aria-label="发送" title="Enter 发送 · Shift+Enter 换行 · 空输入长按续写 · 支持粘贴图片">
+                    <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 14-7-4 14-3-5-7-2Z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </footer>
+          <aside id="lw-side-drawer" class="lw-side-drawer" aria-label="Living-World 作品交互面板" hidden>
+            <header class="lw-panel-head">
+              <strong id="lw-side-title" class="od-truncate">作品面板</strong>
+              <button type="button" class="icon-btn lw-panel-close-btn" data-action="close-lw-side-panel" aria-label="收起作品面板" title="收起面板">×</button>
+            </header>
+            <iframe id="lw-side-iframe" class="lw-panel-iframe" sandbox="allow-scripts allow-downloads" title="Living-World 作品面板"></iframe>
+            <div id="lw-side-stage-slot" class="lw-panel-stage-slot" data-stage-iframe-slot hidden></div>
+          </aside>
+          <aside id="lw-trainer-drawer" class="lw-side-drawer lw-trainer-drawer" aria-label="风灵月影控制台" hidden>
+            <header class="lw-panel-head">
+              <strong class="od-truncate">风灵月影控制台</strong>
+              <button type="button" class="icon-btn lw-panel-close-btn" data-action="close-lw-trainer-drawer" aria-label="收起风灵月影" title="收起">×</button>
+            </header>
+            <div id="lw-trainer-drawer-body" class="lw-trainer-drawer-body"></div>
+          </aside>
+          <div id="lw-floating-popover" class="lw-floating-popover" aria-label="Living-World 悬浮交互面板" hidden>
+            <header class="lw-panel-head lw-panel-head--floating">
+              <strong id="lw-floating-title" class="od-truncate">作品悬浮面板</strong>
+              <button type="button" class="icon-btn lw-panel-close-btn" data-action="close-lw-floating-panel" aria-label="收起悬浮面板" title="收起面板">×</button>
+            </header>
+            <iframe id="lw-floating-iframe" class="lw-panel-iframe" sandbox="allow-scripts allow-downloads" title="Living-World 悬浮面板"></iframe>
+            <div id="lw-floating-stage-slot" class="lw-panel-stage-slot" data-stage-iframe-slot hidden></div>
+          </div>
+          <button type="button" id="lw-floating-orb" class="lw-floating-orb" data-action="toggle-lw-floating-panel" aria-expanded="false" aria-label="打开作品悬浮面板" title="打开/收起作品悬浮面板" hidden>
+            <svg class="od-icon lw-floating-orb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 5.5h3"/><circle cx="12" cy="18.2" r="0.8" fill="currentColor"/></svg>
+            <span id="lw-floating-badge" class="lw-floating-badge" hidden>0</span>
+          </button>
+        </div>
+        <div id="play-inspect-scrim" class="works-inspect-scrim" data-action="close-play-inspect" aria-hidden="true"></div>
+        <aside id="play-inspect-panel" class="works-inspect-panel" aria-label="当前作品详情检视" hidden></aside>
+        <aside id="play-at-diag-drawer" class="play-at-diag-drawer" aria-label="AT 本轮召回诊断" hidden></aside>
+      </section>
+
+      <!-- 1.5 记忆 (Memory View) -->
+      <section id="view-memory" class="view-panel" aria-label="记忆管理" hidden>
+        <header class="section-header memory-header memory-header--quad">
+          <div class="memory-header-row memory-header-row--top">
+            <div class="section-header-main">
+              <h2 id="memory-page-title" class="section-page-title">记忆</h2>
+              <div id="memory-subtabs" class="subtab-bar" role="tablist" aria-label="记忆档案分类"></div>
+            </div>
+            <div id="memory-top-right-controls" class="memory-quad-group memory-quad-group--right"></div>
+          </div>
+          <div id="memory-header-bottom-row" class="memory-header-row memory-header-row--bottom">
+            <div id="memory-filter-controls" class="memory-quad-group memory-quad-group--left"></div>
+            <div class="header-actions memory-header-actions">
+              <div id="memory-context-controls" class="memory-context-controls"></div>
+              <button type="button" class="btn-primary" data-action="memory-new-entry">+ 新增手记</button>
+            </div>
+          </div>
+        </header>
+        <div class="section-body">
+          <div id="memory-tab-content" class="content-max"></div>
+        </div>
+      </section>
+
+      <!-- 2. 作品 (Works Gallery View) -->
+      <section id="view-works" class="view-panel works-view-panel" aria-label="作品画廊" hidden>
+        <div id="works-ambient" class="works-ambient-backdrop" aria-hidden="true">
+          <img id="works-ambient-img" src="" width="1280" height="720" alt="">
+          <div class="works-ambient-scrim"></div>
+        </div>
+
+        <header class="section-header works-header">
+          <div class="works-header-row-top">
+            <div class="works-header-controls-left">
+              <div class="works-group-switch" role="group" aria-label="分类维度">
+                <button type="button" class="group-mode-btn is-active" data-action="set-works-group" data-group="recent" aria-pressed="true">最近游玩</button>
+                <button type="button" class="group-mode-btn" data-action="set-works-group" data-group="system" aria-pressed="false">按引擎</button>
+                <button type="button" class="group-mode-btn" data-action="set-works-group" data-group="workshop" aria-pressed="false">我的创作</button>
+              </div>
+            </div>
+
+            <div class="header-actions">
+              <label class="search-box" for="works-search-input">
+                <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="works-search-input" type="search" placeholder="书名或作者…" aria-label="搜索书名或作者">
+              </label>
+            </div>
+          </div>
+
+          <div id="works-link-banner" class="works-link-banner" hidden>
+            <div class="works-link-banner-info">
+              <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span id="works-link-banner-text">正在选择要关联至工坊制作助手的参考卡片（已选 0 张）</span>
+            </div>
+            <div class="works-link-banner-actions">
+              <button type="button" class="btn-secondary" data-action="works-cancel-link-to-workshop">取消</button>
+              <button type="button" class="btn-primary" data-action="works-confirm-link-to-workshop">确认关联并返回工坊</button>
+            </div>
+          </div>
+
+          <div id="works-col-edit-banner" class="works-link-banner" hidden>
+            <div class="works-link-banner-info">
+              <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <label class="works-col-edit-picker" for="works-col-edit-select">
+                <span>目标分组</span>
+                <select id="works-col-edit-select" class="form-select works-col-edit-select" aria-label="切换要管理的分组"></select>
+              </label>
+              <label class="works-col-edit-picker" for="works-col-edit-name" id="works-col-edit-name-wrap">
+                <span>分组名</span>
+                <input id="works-col-edit-name" class="form-input works-col-edit-name-input" type="text" placeholder="输入分组名称" aria-label="修改分组名称">
+              </label>
+              <span id="works-col-edit-banner-text">正在管理分组作品（已选 0 张）</span>
+            </div>
+            <div class="works-link-banner-actions">
+              <button type="button" class="btn-secondary" data-action="works-cancel-edit-collection">取消</button>
+              <button type="button" class="btn-primary" data-action="works-save-edit-collection">完成</button>
+            </div>
+          </div>
+
+          <div id="works-col-delete-confirm" class="works-link-banner is-danger" role="alertdialog" aria-live="polite" hidden>
+            <div class="works-link-banner-info">
+              <span id="works-col-delete-confirm-text">确定删除该自定义分组？（分组内作品不会被删除）</span>
+            </div>
+            <div class="works-link-banner-actions">
+              <button type="button" class="btn-secondary" data-action="cancel-delete-works-collection">取消</button>
+              <button type="button" class="btn-danger" data-action="confirm-delete-works-collection">确认删除</button>
+            </div>
+          </div>
+
+          <div class="works-header-row-pills">
+            <div class="works-header-pills-left">
+              <div id="works-category-pills" class="subtab-bar works-category-pills" role="tablist" aria-label="分类筛选标签" hidden></div>
+            </div>
+            <div class="works-header-tools-right">
+              <div id="works-collection-actions" class="works-collection-actions" hidden></div>
+              <span id="works-collection-divider" class="works-pills-divider" aria-hidden="true" hidden></span>
+              <button type="button" class="icon-btn works-header-icon-btn" data-action="open-import-modal" title="导入角色卡或存档" aria-label="导入">
+                <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </button>
+              <button type="button" id="btn-works-external-migration" class="icon-btn works-header-icon-btn" data-action="open-external-migration" title="迁移外部聊天记录或世界书/正则/预设 (.jsonl / .json)" aria-label="迁移外部存档">
+                <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+              </button>
+              <input id="works-import-file-input" type="file" accept=".png,.json,.jsonl,.charx,.zip,.rphpack" multiple hidden>
+              <button type="button" id="btn-works-export-toggle" class="icon-btn works-header-icon-btn" data-action="works-start-batch-export" title="批量导出作品" aria-label="导出">
+                <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </button>
+              <button type="button" id="btn-works-delete-toggle" class="icon-btn works-header-icon-btn is-danger-hover" data-action="works-start-batch-delete" title="批量删除作品" aria-label="删除">
+                <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+              </button>
+              <div id="works-batch-bar" class="works-batch-bar" hidden>
+                <span id="works-batch-count" class="works-batch-count">已选 0 项</span>
+                <button type="button" id="btn-works-batch-export-confirm" class="btn-primary" data-action="works-batch-export">确认导出</button>
+                <button type="button" id="btn-works-batch-delete-confirm" class="btn-danger" data-action="works-batch-delete">确认删除</button>
+                <button type="button" class="btn-secondary" data-action="exit-works-select">取消</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div id="works-scroll-body" class="section-body works-section-body">
+          <div id="works-grid-stage" class="works-grid-stage"></div>
+
+          <div id="works-3d-arena" class="works-3d-arena" data-formation="grid">
+            <div id="works-3d-viewport" class="works-3d-viewport" tabindex="0" role="region" aria-label="作品三维空间舞台">
+              <div class="works-3d-orbit-rings" aria-hidden="true">
+                <span class="vortex-abyss-glow"></span>
+                <span class="orbit-ring orbit-ring--outer"></span>
+                <span class="orbit-ring orbit-ring--spiral"></span>
+                <span class="orbit-ring orbit-ring--inner"></span>
+              </div>
+              <div id="works-3d-camera-hud" class="works-3d-camera-hud" role="group" aria-label="三维空间视角控制" hidden>
+                <span class="camera-hud-val" style="padding: 0 8px; font-size: 11.5px; opacity: 0.85;">各层独立左右滑动</span>
+                <button type="button" class="camera-hud-btn camera-hud-reset" data-action="works-camera-reset" title="所有层对齐回正">回正</button>
+              </div>
+              <div id="works-inspect-scrim" class="works-inspect-scrim" data-action="collapse-expanded-card" aria-hidden="true"></div>
+              <div id="works-3d-world" class="works-3d-world"></div>
+              <aside id="works-inspect-panel" class="works-inspect-panel" aria-label="作品详情检视" hidden></aside>
+            </div>
+
+            <div id="works-focus-dock" class="works-focus-dock" aria-live="polite" hidden></div>
+          </div>
+
+          <div id="works-empty-state" class="mascot-empty-state" hidden>
+            <img class="mascot-empty-art" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20135%22%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%22152%22%20height%3D%22107%22%20rx%3D%2222%22%20fill%3D%22%23e8f1fc%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%2234%22%20width%3D%2292%22%20height%3D%2266%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23b9d4f7%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M62%2056h56M62%2072h38%22%20stroke%3D%22%238fb9f0%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%2286%22%20r%3D%2214%22%20fill%3D%22%232b7de9%22%20opacity%3D%22.16%22%2F%3E%3Cpath%20d%3D%22M117%2086h10M122%2081v10%22%20stroke%3D%22%232b7de9%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" width="1448" height="1086" alt="小堡打开汉堡包包查看空列表">
+            <p class="mascot-empty-title">这里还没有找到对应的作品</p>
+            <p class="mascot-empty-sub">小堡翻了翻随身卡包，没找到匹配的卡片。试试换个筛选词，或直接把角色卡拖进来。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 工坊 (Engine-Grouped Card Rail + Manual Editor + Bottom Persistent AI Bar <-> Split Desk <-> Full Workspace Agent) -->
+      <section id="view-workshop" class="view-panel" aria-label="创作工坊" hidden>
+        <header class="section-header ws-ide-header" id="workshop-section-header">
+          <div class="ws-ide-header-left">
+            <h2 id="workshop-page-title" class="section-page-title">ST</h2>
+            <div id="workshop-subtabs" class="subtab-bar" role="tablist" aria-label="卡片结构分区"></div>
+          </div>
+          <div id="workshop-header-actions" class="header-actions"></div>
+        </header>
+        <div id="ws-save-receipt-bar" class="ws-save-receipt-bar" hidden></div>
+        <div class="section-body workshop-section-body" id="workshop-section-body">
+          <div class="workshop-workspace">
+            <aside id="workshop-card-rail" class="workshop-card-rail" aria-label="当前引擎作品列表"></aside>
+            <div class="rph-splitter rph-splitter--flex" data-resize-target="ws-rail" role="separator" aria-orientation="vertical" title="拖拽调节作品列表宽度，双击恢复默认"></div>
+            <div id="workshop-tab-content" class="content-max workshop-main-pane"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.2 引擎 (Installed Engines DIY Tuning — Subtabs = Engine's Own Category Tabs) -->
+      <section id="view-engines" class="view-panel" aria-label="引擎管理与调优" hidden>
+        <header class="section-header">
+          <div class="section-header-main">
+            <h2 id="engines-page-title" class="section-page-title">引擎</h2>
+            <div id="engines-subtabs" class="subtab-bar" role="tablist" aria-label="引擎功能分类"></div>
+          </div>
+          <div id="engines-header-actions" class="header-actions"></div>
+        </header>
+        <div class="section-body">
+          <div id="engines-tab-content" class="content-max"></div>
+        </div>
+      </section>
+
+      <!-- 3.5 插件 (Installed Plugins Management & Config) -->
+      <section id="view-plugins" class="view-panel" aria-label="插件管理与配置" hidden>
+        <header class="section-header">
+          <div class="section-header-main">
+            <h2 id="plugins-page-title" class="section-page-title">插件</h2>
+            <div id="plugins-subtabs" class="subtab-bar" role="tablist" aria-label="插件分类"></div>
+          </div>
+          <div id="plugins-header-actions" class="header-actions"></div>
+        </header>
+        <div class="section-body">
+          <div id="plugins-tab-content" class="content-max"></div>
+        </div>
+      </section>
+
+      <!-- 4. 扩展 (角色卡广场 · 引擎中心 · 插件市场) -->
+      <section id="view-extensions" class="view-panel" aria-label="扩展中心" hidden>
+        <header class="section-header">
+          <div class="section-header-main">
+            <h2 id="extensions-page-title" class="section-page-title">扩展</h2>
+            <div id="extensions-subtabs" class="subtab-bar" role="tablist" aria-label="扩展分类"></div>
+          </div>
+          <div id="extensions-header-actions" class="header-actions"></div>
+        </header>
+        <div class="section-body">
+          <div id="extensions-tab-content" class="content-max"></div>
+        </div>
+      </section>
+    </main>
+    <!-- Global Window Drag & Drop Card / Archive Import Overlay (Works on any page) -->
+    <div id="global-drop-overlay" class="works-drop-overlay global-drop-overlay" hidden>
+      <div class="works-drop-card">
+        <svg class="od-icon" style="--od-icon-size: 32px; color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <strong>松手即可导入角色卡或备份包</strong>
+        <span>支持 PNG / JSON / CHARX 角色卡与备份 ZIP；拖入对话输入框可作为图片发送。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Launch Installed Card Modal -->
+  <dialog id="dialog-launch-card" class="modal-dialog" aria-labelledby="title-launch-card">
+    <div class="modal-head">
+      <strong id="title-launch-card" class="modal-title">开始前确认</strong>
+      <button type="button" class="icon-btn" data-action="close-modal" data-modal-id="dialog-launch-card" aria-label="关闭窗口">
+        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div id="modal-launch-body" class="modal-body"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn-secondary" data-action="close-modal" data-modal-id="dialog-launch-card">取消</button>
+      <button type="button" class="btn-primary" data-action="confirm-launch-card">开始游玩</button>
+    </div>
+  </dialog>
+
+  <!-- On-Demand Runtime Download Modal -->
+  <dialog id="dialog-install-runtime" class="modal-dialog" aria-labelledby="title-install-runtime">
+    <div class="modal-head">
+      <strong id="title-install-runtime" class="modal-title">下载引擎</strong>
+      <button type="button" class="icon-btn" data-action="close-modal" data-modal-id="dialog-install-runtime" aria-label="关闭窗口">
+        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div id="modal-install-body" class="modal-body"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn-secondary" data-action="close-modal" data-modal-id="dialog-install-runtime">关闭</button>
+    </div>
+  </dialog>
+
+  <!-- Import Card Inspect-Style Confirmation Modal -->
+  <dialog id="dialog-import-card" class="modal-dialog modal-import-inspect" aria-labelledby="title-import-card">
+    <div id="import-inspect-body"></div>
+  </dialog>
+
+  <!-- Antigravity-Style Centered Settings Modal (4 Tabs: 玩家人设 / 模型与密钥 / 阅读外观 / 数据备份) -->
+  <dialog id="dialog-settings" class="modal-dialog modal-settings-shell" aria-label="客户端设置">
+    <div class="settings-modal-layout">
+      <aside class="settings-modal-nav" aria-label="设置分类">
+        <div class="settings-modal-nav-title">设置</div>
+        <div class="settings-modal-nav-list">
+          <button type="button" class="settings-modal-nav-item" data-action="select-settings-page" data-page="persona">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>玩家人设</span>
+          </button>
+          <button type="button" class="settings-modal-nav-item is-active" data-action="select-settings-page" data-page="models">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            <span>模型与密钥</span>
+          </button>
+          <button type="button" class="settings-modal-nav-item" data-action="select-settings-page" data-page="appearance">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            <span>阅读外观</span>
+          </button>
+          <button type="button" class="settings-modal-nav-item" data-action="select-settings-page" data-page="backup">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            <span>数据备份</span>
+          </button>
+        </div>
+      </aside>
+      <div id="view-settings" class="settings-modal-main">
+        <button type="button" class="icon-btn settings-modal-close-floating" data-action="close-modal" data-modal-id="dialog-settings" aria-label="关闭设置">
+          <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div id="settings-tab-content" class="settings-modal-body"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Help & Support Modal (Wide 2-Column Layout matching Settings Modal) -->
+  <dialog id="dialog-help" class="modal-dialog modal-help-shell" aria-label="帮助与支持">
+    <div class="settings-modal-layout help-modal-layout">
+      <aside class="settings-modal-nav help-modal-nav" aria-label="帮助分类">
+        <div class="settings-modal-nav-title">帮助与支持</div>
+        <div class="settings-modal-nav-list">
+          <button type="button" class="settings-modal-nav-item is-active" data-action="select-help-page" data-page="quickstart">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>快速入门</span>
+          </button>
+          <button type="button" class="settings-modal-nav-item" data-action="select-help-page" data-page="guides">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>功能导览</span>
+          </button>
+          <button type="button" class="settings-modal-nav-item" data-action="select-help-page" data-page="feedback">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>反馈与建议</span>
+          </button>
+          <button type="button" class="settings-modal-nav-item" data-action="select-help-page" data-page="community">
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>社区与版本</span>
+          </button>
+        </div>
+        <div class="settings-modal-nav-foot">
+          <span class="runtime-summary">Roleplay Harness</span>
+        </div>
+      </aside>
+      <div class="settings-modal-main help-modal-main">
+        <button type="button" class="icon-btn settings-modal-close-floating" data-action="close-modal" data-modal-id="dialog-help" aria-label="关闭帮助">
+          <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div id="help-modal-body" class="settings-modal-body help-modal-body"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Global Quick Find Modal (Ctrl/Cmd + K) -->
+  <dialog id="dialog-quick-find" class="modal-dialog modal-quick-find" aria-labelledby="title-quick-find">
+    <div class="modal-head">
+      <strong id="title-quick-find" class="modal-title">快速找卡</strong>
+      <button type="button" class="icon-btn" data-action="close-modal" data-modal-id="dialog-quick-find" aria-label="关闭窗口">
+        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body od-stack" style="--od-gap: 12px;">
+      <input id="quick-find-input" class="form-input" type="search" placeholder="输入作品名、题材或引擎（Enter 立即进入）…">
+      <div id="quick-find-results" class="quick-find-results"></div>
+    </div>
+  </dialog>
+
+  <!-- Play Edit History Floor Confirmation Dialog -->
+  <dialog id="dialog-play-edit-confirm" class="modal-dialog" aria-labelledby="title-play-edit-confirm">
+    <div class="modal-head">
+      <strong id="title-play-edit-confirm" class="modal-title">确认修改历史楼层</strong>
+      <button type="button" class="icon-btn" data-action="close-modal" data-modal-id="dialog-play-edit-confirm" aria-label="关闭窗口">
+        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div id="play-edit-confirm-body" class="modal-body"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn-secondary" data-action="close-modal" data-modal-id="dialog-play-edit-confirm">取消</button>
+      <button type="button" class="btn-danger" data-action="confirm-play-edit-rewind">确认修改并回退后续楼层</button>
+    </div>
+  </dialog>
+
+  <!-- Card Real-Time Capability Approval Dialog -->
+  <dialog id="dialog-card-perm-prompt" class="modal-dialog" aria-labelledby="title-card-perm-prompt">
+    <div class="modal-head">
+      <strong id="title-card-perm-prompt" class="modal-title">本卡请求运行权限</strong>
+      <button type="button" class="icon-btn" data-action="close-modal" data-modal-id="dialog-card-perm-prompt" aria-label="关闭窗口">
+        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div id="card-perm-prompt-body" class="modal-body"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn-secondary" data-action="resolve-card-perm" data-decision="deny">拒绝</button>
+      <button type="button" class="btn-secondary" data-action="resolve-card-perm" data-decision="once">仅本次允许</button>
+      <button type="button" class="btn-primary" data-action="resolve-card-perm" data-decision="always">本卡允许</button>
+    </div>
+  </dialog>
+
+  <!-- Settings: Auto-Fetch & Custom Model Picker Modal -->
+  <dialog id="dialog-add-models" class="modal-dialog modal-add-models" aria-labelledby="title-add-models">
+    <div class="modal-head">
+      <div class="od-field">
+        <strong id="title-add-models" class="modal-title">添加模型</strong>
+        <span id="add-models-subtitle" style="font-size: 12px; color: var(--text-muted);">正在获取可用模型列表…</span>
+      </div>
+      <div class="od-row" style="--od-gap: 4px;">
+        <button type="button" class="icon-btn" data-action="refresh-model-picker" title="重新拉取模型列表" aria-label="重新拉取">
+          <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+        <button type="button" class="icon-btn" data-action="close-modal" data-modal-id="dialog-add-models" aria-label="关闭窗口">
+          <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="add-models-body" class="modal-body" style="padding: 14px 18px; display: flex; flex-direction: column; gap: 10px;"></div>
+    <div id="add-models-foot" class="modal-foot" style="justify-content: space-between; align-items: center;"></div>
+  </dialog>
+
+  <!-- Story Book Workshop Modal (互动故事成书工坊) -->
+  <dialog id="dialog-story-book" class="modal-dialog" style="width: min(640px, 94vw);" aria-labelledby="title-story-book">
+    <div class="modal-head">
+      <div class="od-field">
+        <strong id="title-story-book" class="modal-title">导出为故事书</strong>
+        <span style="font-size: 12px; color: var(--text-muted);">把这段对话排版成干净的电子书，随时重温或收藏</span>
+      </div>
+      <button type="button" class="icon-btn" data-action="close-modal" data-modal-id="dialog-story-book" aria-label="关闭成书工坊">
+        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div id="story-book-body" class="modal-body" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;"></div>
+    <div id="story-book-foot" class="modal-foot" style="justify-content: space-between; align-items: center;"></div>
+  </dialog>
+
+  <!-- Workshop Legacy ST Card Upgrade Wizard Modal (工坊老卡一键升维重构) -->
+  <dialog id="dialog-card-upgrade" class="modal-dialog" style="width: min(680px, 94vw);" aria-labelledby="title-card-upgrade">
+    <div class="modal-head">
+      <div class="od-field">
+        <strong id="title-card-upgrade" class="modal-title">老卡升级与另存</strong>
+        <span style="font-size: 12px; color: var(--text-muted);">原卡完整保留不动，整理优化后另存为一部新作品</span>
+      </div>
+      <button type="button" class="icon-btn" data-action="close-modal" data-modal-id="dialog-card-upgrade" aria-label="关闭升维向导">
+        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div id="card-upgrade-body" class="modal-body" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;"></div>
+    <div id="card-upgrade-foot" class="modal-foot" style="justify-content: space-between; align-items: center;"></div>
+  </dialog>
+
+  <!-- Workshop Quick Preview Modal (Greeting / Script HTML Preview & Compare) -->
+  <dialog id="dialog-ws-preview" class="modal-dialog modal-ws-preview" aria-labelledby="title-ws-preview">
+    <div class="modal-head">
+      <strong id="title-ws-preview" class="modal-title">预览效果</strong>
+      <button type="button" class="icon-btn" data-action="close-modal" data-modal-id="dialog-ws-preview" aria-label="关闭预览">
+        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div id="ws-preview-body" class="modal-body"></div>
+  </dialog>
+
+  <!-- Mobile More Bottom Sheet (<= 767px) -->
+  <div id="mobile-more-backdrop" class="mobile-sheet-backdrop" data-action="close-mobile-more" hidden></div>
+  <div id="mobile-more-sheet" class="mobile-more-sheet" role="dialog" aria-label="更多入口" hidden>
+    <div class="mobile-sheet-handle" aria-hidden="true"></div>
+    <div class="mobile-sheet-section">
+      <div class="mobile-sheet-label">创作与调优</div>
+      <div class="mobile-sheet-grid">
+        <button type="button" class="mobile-sheet-item" data-action="select-workshop-workspace" data-workspace-id="__free__">自由创作</button>
+        <button type="button" class="mobile-sheet-item" data-action="select-engine-page" data-engine-id="sillytavern">引擎调优</button>
+        <button type="button" class="mobile-sheet-item" data-action="select-plugins-page" data-page="overview">已装插件</button>
+      </div>
+    </div>
+    <div class="mobile-sheet-section">
+      <div class="mobile-sheet-label">扩展与导入</div>
+      <div class="mobile-sheet-grid">
+        <button type="button" class="mobile-sheet-item" data-action="select-ext-page" data-page="shares">角色卡广场</button>
+        <button type="button" class="mobile-sheet-item" data-action="select-ext-page" data-page="systems">引擎中心</button>
+        <button type="button" class="mobile-sheet-item" data-action="select-ext-page" data-page="plugins">插件市场</button>
+      </div>
+    </div>
+    <div class="mobile-sheet-section">
+      <div class="mobile-sheet-label">系统</div>
+      <div class="mobile-sheet-grid">
+        <button type="button" class="mobile-sheet-item" data-action="open-help-modal">帮助</button>
+        <button type="button" class="mobile-sheet-item" data-action="open-settings-modal">设置</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>

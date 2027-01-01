@@ -1,0 +1,32 @@
+{
+  "format": "create-game-template",
+  "id": "empty",
+  "version": "0.1.0",
+  "protocolVersion": "0.2.0",
+  "description": "最小骨架：1 个地点、0 个 NPC、0 个物件，只有结构和注释。从零开始时用这个。",
+  "supportedProfiles": ["exploration", "intimate", "hybrid"],
+  "defaultProfile": "exploration",
+  "contentRatings": {
+    "exploration": "general",
+    "intimate": "mature",
+    "hybrid": "mature"
+  },
+  "profiles": {
+    "exploration": "profile/exploration.json",
+    "intimate": "profile/intimate.json",
+    "hybrid": "profile/hybrid.json"
+  },
+  "conformance": "core",
+  "contract": {
+    "places": 1,
+    "connections": 0,
+    "objects": 0,
+    "items": 0,
+    "npcs": 0,
+    "lockedDoors": 0
+  },
+  "notes": [
+    "empty 模板只给骨架：一个地点、没有 NPC、没有物件，冒烟测试用「搜索」走第一步。",
+    "加内容时优先补 world/places.json 与 world/connections.json，再补物件与 NPC。"
+  ]
+}

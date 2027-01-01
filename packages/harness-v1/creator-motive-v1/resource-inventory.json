@@ -1,0 +1,41 @@
+{
+  "contract": "creator-motive-resource-inventory@1",
+  "packageRoot": "packages/harness-v1/creator-motive-v1",
+  "status": "source-review-only",
+  "packageFiles": [
+    { "path": "package.json", "role": "manifest", "automaticUiLoad": false },
+    { "path": "entry.mjs", "role": "proposal-entry-source", "executedThisWave": false },
+    { "path": "agent.md", "role": "model-definition" },
+    { "path": "ui/panel.mjs", "role": "borrowed-client-ui-component", "automaticUiLoad": false },
+    { "path": "ui/panel.css", "role": "ui-component-styles", "automaticUiLoad": false }
+  ],
+  "reviewMetadata": ["resource-inventory.json"],
+  "hostProvided": [
+    {
+      "path": "packages/harness-v1/agent-study/author-ui/creator.html",
+      "role": "page",
+      "includedInPackage": false
+    },
+    {
+      "path": "packages/harness-v1/agent-study/author-ui/creator-app.mjs",
+      "role": "page-mount",
+      "includedInPackage": false
+    },
+    {
+      "path": "packages/harness-v1/agent-study/author-ui/creator-client.mjs",
+      "role": "http-client",
+      "includedInPackage": false
+    },
+    {
+      "path": "packages/harness-v1/agent-study/author-ui/style.css",
+      "role": "page-styles",
+      "includedInPackage": false
+    }
+  ],
+  "excluded": ["private-projects", "analysis", "TEMP", "model-configuration", "credentials"],
+  "limitations": [
+    "清单不是归档器、权限表或宿主UI协议；不递归收集目录",
+    "包内panel仍需宿主提供client、页面挂载和样式；当前不是自包含制作应用",
+    "本轮只审包源；未装载运行entry、UI或真实模型，未导出作品"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "world-runtime-contract",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared protocol, save format, fixtures and conformance tests for the common RP world runtime.",
+  "scripts": {
+    "test": "node tools/project-run.mjs --kind test -- --test tests/*.test.mjs",
+    "test:ui": "node tools/project-run.mjs --kind test --retention ui -- --test tests/desktop-product/v17-desktop-ui-build.test.mjs tests/mobile-ui/v27-mobile-ui-build.test.mjs",
+    "test:unit": "node tools/project-run.mjs --kind test --retention unit -- --test",
+    "test:offline": "node tools/project-run.mjs --kind test --retention offline -- --test",
+    "storage:sweep": "node tools/project-run.mjs --sweep",
+    "storage:restore": "node tools/project-run.mjs --restore",
+    "build:dev:v17": "node tools/project-run.mjs --kind build --retention dev:v17 -- tools/build-dev-client.mjs v17",
+    "build:dev:v27": "node tools/project-run.mjs --kind build --retention dev:v27 -- tools/build-dev-client.mjs v27",
+    "audit": "node tools/project-run.mjs -- src/audit.mjs",
+    "bench": "node tools/project-run.mjs -- src/benchmark.mjs",
+    "worldgen": "node tools/project-run.mjs -- tools/worldgen.mjs"
+  }
+}

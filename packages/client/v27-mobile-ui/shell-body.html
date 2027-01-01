@@ -1,0 +1,67 @@
+
+  <!-- Desktop Preview Frame Controls (auto-hidden on actual mobile <= 520px) -->
+  <div id="preview-bar" class="preview-bar" aria-label="手机端预览切换">
+    <div class="preview-bar-left">
+      <span class="preview-badge">手机竖屏视图</span>
+      <span class="preview-dim" id="preview-dim-label">390 × 844 竖屏预览</span>
+    </div>
+    <div class="preview-bar-right">
+      <button type="button" class="preview-toggle-btn is-active" data-preview-mode="frame">手机画框</button>
+      <button type="button" class="preview-toggle-btn" data-preview-mode="full">铺满窗口</button>
+    </div>
+  </div>
+
+  <!-- Mobile App Viewport Shell -->
+  <div id="preview-stage" class="preview-stage is-frame">
+    <div id="phone-shell" class="phone-shell" role="application" aria-label="Roleplay Harness 手机客户端">
+      <!-- Simulated iOS Status Bar (visible only in desktop phone-frame mode) -->
+      <div class="phone-status-bar" aria-hidden="true">
+        <span class="phone-status-time">16:20</span>
+        <span class="phone-status-island"></span>
+        <span class="phone-status-icons">5G · 96%</span>
+      </div>
+
+      <!-- Main Dynamic Screen Container -->
+      <main id="m-screen" class="m-screen"></main>
+
+      <!-- Bottom 5-Tab Native Bar (Qidian-Style Flush Bar with Standalone Center Emblem) -->
+      <nav id="m-tabbar" class="m-tabbar" aria-label="主导航">
+        <button type="button" class="m-tab-btn is-active" data-tab="play" aria-current="page">
+          <svg class="m-icon m-tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path class="m-tab-fill" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>游玩</span>
+        </button>
+        <button type="button" class="m-tab-btn" data-tab="workshop">
+          <svg class="m-icon m-tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path class="m-tab-fill" d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>工坊</span>
+        </button>
+        <button type="button" class="m-tab-btn m-tab-btn--center" data-tab="extensions" aria-label="扩展生态" title="扩展生态">
+          <span class="m-tab-rph-emblem" aria-hidden="true">
+            <img id="m-tab-rph-img" class="m-tab-rph-img" src="assets/brand/burger-bag-closed.webp" alt="">
+          </span>
+          <span class="m-tab-center-pill">扩展</span>
+        </button>
+        <button type="button" class="m-tab-btn" data-tab="engines">
+          <svg class="m-icon m-tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect class="m-tab-fill" x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+          <span>引擎</span>
+        </button>
+        <button type="button" class="m-tab-btn" data-tab="plugins">
+          <svg class="m-icon m-tab-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><circle class="m-tab-fill" cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
+          <span>插件</span>
+        </button>
+      </nav>
+
+      <!-- QQ-Style Left Side Drawer -->
+      <div id="m-drawer-scrim" class="m-scrim" hidden data-action="close-drawer"></div>
+      <aside id="m-left-drawer" class="m-left-drawer" aria-label="个人中心与设置抽屉" hidden></aside>
+
+      <!-- Reusable Native Bottom Sheet (Half / Full Overlay) -->
+      <div id="m-sheet-scrim" class="m-scrim m-scrim--sheet" hidden data-action="close-sheet"></div>
+      <section id="m-bottom-sheet" class="m-bottom-sheet" role="dialog" aria-modal="true" hidden></section>
+
+      <!-- Standalone Top Dropdown Layer (updates without re-rendering #m-screen) -->
+      <div id="m-top-dropdown-layer" class="m-top-dropdown-layer" hidden></div>
+
+      <!-- Floating Toast -->
+      <div id="m-toast" class="m-toast" role="status" aria-live="polite" hidden></div>
+    </div>
+  </div>

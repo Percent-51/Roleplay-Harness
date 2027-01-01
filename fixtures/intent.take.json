@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "kind": "take",
+  "object": "鸡蛋",
+  "target": "口袋",
+  "approach": "轻一点，别碰响",
+  "confidence": 0.82,
+  "assumptions": [],
+  "needsClarification": false
+}

@@ -1,0 +1,178 @@
+{
+  "workId": "lwn-apocalypse-dorm",
+  "title": "末日边缘 · 宿舍黄昏",
+  "source": {
+    "id": "apocalypse-edge-v3::dorm-quiet-dusk",
+    "present": [
+      "npc_旭风",
+      "npc_赵有才"
+    ],
+    "actors": [
+      {
+        "id": "npc_旭风",
+        "name": "旭风"
+      },
+      {
+        "id": "npc_赵有才",
+        "name": "赵有才"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "start",
+        "kind": "opening",
+        "audience": "public",
+        "text": "秋日傍晚的海风顺着半开的铝合金推拉窗灌进四号寝室，把阳台晾衣绳上的校服吹得轻轻拍打护栏，远处大会堂方向隐约传来迎新晚会沉闷的鼓点震动。书桌上的智能手机屏幕刚亮起又暗下去，状态栏停着周日傍晚七点三十分的时间读数与满格的无线网图标。\n\n靠阳台一侧的空地上，旭风稳稳放下最后一组哑铃，拿搭在肩上的白毛巾擦掉下颌汗水，抬腕看了一眼手表；对面下铺的赵有才正把一袋刚从北门买回来的红肠和火腿肠往桌角一丢，嘴里叼着根没点的烟，斜眼瞥见你坐起身，随手把打火机扔回铁皮盒里：“哟，睡迷糊了？老黄去礼堂占座前喊你半天没搭理，我还当你今晚不打算出门了。”\n\n旭风拧开保温杯喝了一口温水，目光落在你刚收回手掌的脖颈与略显急促的呼吸起伏上，停顿两秒后平静开口：“社团群里刚点完名，离晚会散场还有一个多钟头。你脸色不太对，是去医务室看看，还是今晚有别的安排？”"
+      },
+      {
+        "id": "npc_旭风::identity::0",
+        "kind": "material",
+        "audience": [
+          "npc_旭风"
+        ],
+        "text": "燕大室友·冷静战略筹划脑"
+      },
+      {
+        "id": "npc_旭风::anchorA::0",
+        "kind": "material",
+        "audience": [
+          "npc_旭风"
+        ],
+        "text": "商人世家养出的\"别人家的孩子\"——对自我要求极高，对认定的人无条件托底。"
+      },
+      {
+        "id": "npc_旭风::desireFearB::0",
+        "kind": "material",
+        "audience": [
+          "npc_旭风"
+        ],
+        "text": "表面动机：把手头每件事做到位——学业、家业准备、健身计划"
+      },
+      {
+        "id": "npc_旭风::boundaryF::0",
+        "kind": "material",
+        "audience": [
+          "npc_旭风"
+        ],
+        "text": "双层：①托底底线——不出卖兄弟，关键时刻以自己为代价保住认定的人"
+      },
+      {
+        "id": "npc_旭风::voiceV::0",
+        "kind": "material",
+        "audience": [
+          "npc_旭风"
+        ],
+        "text": "条理清晰，从不提高音量抱怨，习惯直接给出A/B执行方案与时间节点。"
+      },
+      {
+        "id": "npc_旭风::voiceTic::0",
+        "kind": "material",
+        "audience": [
+          "npc_旭风"
+        ],
+        "text": "谈正事前会先看一眼腕表确认剩余分钟数。"
+      },
+      {
+        "id": "npc_旭风::dailyLoop::0",
+        "kind": "material",
+        "audience": [
+          "npc_旭风"
+        ],
+        "text": "严格按计划在宿舍与体育馆做力量训练、梳理家族海外贸易联络线、复盘学业日程。"
+      },
+      {
+        "id": "npc_旭风::secretAgenda::0",
+        "kind": "material",
+        "audience": [
+          "npc_旭风"
+        ],
+        "text": "早就不满足于按部就班接手家族生意，一旦确认世界规则剧变，渴望用最顶级的人事统筹力搭建真正扛得住风浪的班底。"
+      },
+      {
+        "id": "npc_赵有才::identity::0",
+        "kind": "material",
+        "audience": [
+          "npc_赵有才"
+        ],
+        "text": "燕大室友·嘴毒心热铁血死党"
+      },
+      {
+        "id": "npc_赵有才::anchorA::0",
+        "kind": "material",
+        "audience": [
+          "npc_赵有才"
+        ],
+        "text": "宿舍里的愤青——嘴上刻薄得谁都看不惯，心里那点义气却比谁都重"
+      },
+      {
+        "id": "npc_赵有才::desireFearB::0",
+        "kind": "material",
+        "audience": [
+          "npc_赵有才"
+        ],
+        "text": "表面动机：蹲着过自己的小日子——对眼前世界一贯提不起敬意。"
+      },
+      {
+        "id": "npc_赵有才::boundaryF::0",
+        "kind": "material",
+        "audience": [
+          "npc_赵有才"
+        ],
+        "text": "对内不背叛——绝不背着核心圈搞事，不碰兄弟的女人"
+      },
+      {
+        "id": "npc_赵有才::voiceV::0",
+        "kind": "material",
+        "audience": [
+          "npc_赵有才"
+        ],
+        "text": "平时嘴损爱吐槽社会不公，真到兄弟遇险时话少拳硬，一句废话没有直接往前冲。"
+      },
+      {
+        "id": "npc_赵有才::voiceTic::0",
+        "kind": "material",
+        "audience": [
+          "npc_赵有才"
+        ],
+        "text": "不耐烦时爱啧一声扭脖子，护住身后人时习惯把指关节捏得咔吧响。"
+      },
+      {
+        "id": "npc_赵有才::dailyLoop::0",
+        "kind": "material",
+        "audience": [
+          "npc_赵有才"
+        ],
+        "text": "窝在宿舍床铺看闲书发牢骚、去北门批发街买便宜烟和泡面、替受欺负的熟人出头。"
+      },
+      {
+        "id": "npc_赵有才::secretAgenda::0",
+        "kind": "material",
+        "audience": [
+          "npc_赵有才"
+        ],
+        "text": "憋着一口在按资排辈的旧秩序里出不了头的闷气，骨子里把过命兄弟情义看得比自己性命重十倍。"
+      }
+    ]
+  },
+  "openingGrant": {
+    "sourceRevision": "lwn-3503aaf09c41b58409eca40af5b4017b058a58170450874a0ff3388d2178e739",
+    "slices": [
+      {
+        "start": 0,
+        "end": 67,
+        "to": "scene"
+      },
+      {
+        "start": 90,
+        "end": 99,
+        "to": "scene"
+      },
+      {
+        "start": 116,
+        "end": 366,
+        "to": "scene"
+      }
+    ]
+  },
+  "writingGuide": "2. 【克制白描去AI味】：外貌、环境与情绪一律转化为可观察的功能性动作与物理细节（用“拇指反复摩挲矿泉水瓶盖锯齿”“摘下眼镜拿衣角慢擦镜片”“走廊声控灯熄灭前那半秒继电器轻响”替代“眼底闪过深渊寒芒”“心中泛起苦涩涟漪”）；零早古霸总油腻腔，零直白情绪说明书，严控破折号与感叹号密度。"
+}

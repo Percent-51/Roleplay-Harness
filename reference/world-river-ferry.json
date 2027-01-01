@@ -1,0 +1,68 @@
+{
+  "id": "river-ferry",
+  "pack": {
+    "id": "river-ferry",
+    "version": "0.1.0",
+    "defaultNpcLocation": "cabin",
+    "intentAliases": {
+      "take": { "objectId": "locker", "itemId": "bread", "objectWords": ["储物柜", "柜子"], "itemWords": ["面包", "吃的"] },
+      "put": { "objectId": "locker", "itemId": "bread", "objectWords": ["储物柜", "柜子"], "itemWords": ["面包", "吃的"] },
+      "check": { "npcId": "ferrywoman", "objectId": "locker", "itemId": "bread" }
+    }
+  },
+  "places": {
+    "deck": { "id": "deck", "name": "渡船甲板" },
+    "cabin": { "id": "cabin", "name": "渡船船舱" }
+  },
+  "connections": [
+    { "from": "deck", "to": "cabin", "doorId": "hatch", "bidirectional": true, "minutes": 1 }
+  ],
+  "npcs": {
+    "ferrywoman": {
+      "id": "ferrywoman",
+      "name": "摆渡女人",
+      "role": "ferry_operator"
+    }
+  },
+  "objects": {
+    "locker": {
+      "id": "locker",
+      "name": "储物柜",
+      "place": "cabin",
+      "ownerId": "ferrywoman",
+      "initialContents": [
+        { "itemId": "bread", "quantity": 2 }
+      ]
+    },
+    "bench": {
+      "id": "bench",
+      "name": "长凳",
+      "place": "deck",
+      "ownerId": "ferrywoman"
+    },
+    "hatch": {
+      "id": "hatch",
+      "name": "舱口",
+      "place": "deck",
+      "ownerId": "ferrywoman",
+      "door": {
+        "closed": true,
+        "locked": false,
+        "noiseLevel": 1
+      }
+    },
+    "lantern": {
+      "id": "lantern",
+      "name": "灯",
+      "place": "cabin",
+      "ownerId": "ferrywoman"
+    }
+  },
+  "items": {
+    "bread": {
+      "itemId": "bread",
+      "name": "面包",
+      "weight": 0.2
+    }
+  }
+}
