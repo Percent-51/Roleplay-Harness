@@ -9,6 +9,7 @@ import subprocess
 import shutil
 from tempfile import TemporaryDirectory, mkdtemp
 import zipfile
+from xml.etree import ElementTree
 
 
 def storage_root():
@@ -21,12 +22,15 @@ def storage_root():
 SIGNING = storage_root() / 'signing'
 PREVIEW_SHA256 = 'B17F6CF83601A6AE04ABC042F1D1CC58D88635349AD27C9E433EB6BF76604FA4'
 FIRST_PREVIEW = 30
+JAVA_PACKAGE = 'io.github.rph.androidfull'
+PUBLIC_ID = 'io.github.percent51.roleplayharness'
+PUBLIC_APK = 'RoleplayHarness-Android-arm64.apk'
 
 
-def preview_password():
+def signing_password(public=False):
     # Never propagate the signing environment into the staging or Java process.
     injected = os.environ.pop('RPH_PREVIEW_STORE_PASSWORD', None)
-    if injected is not None:
+    if not public and injected is not None:
         password = injected.encode('utf-8')
     else:
         import ctypes as c
@@ -35,32 +39,33 @@ def preview_password():
         class Blob(c.Structure):
             _fields_ = [('size', w.DWORD), ('data', c.c_void_p)]
 
-        raw = (SIGNING / 'rph-preview.password.dpapi').read_bytes()
+        filename = 'rph-public.password.dpapi' if public else 'rph-preview.password.dpapi'
+        raw = (SIGNING / filename).read_bytes()
         data = c.create_string_buffer(raw)
         source, output = Blob(len(raw), c.addressof(data)), Blob()
         unprotect = c.WinDLL('crypt32', use_last_error=True).CryptUnprotectData
         unprotect.argtypes = [c.POINTER(Blob), c.c_void_p, c.c_void_p, c.c_void_p, c.c_void_p, w.DWORD, c.POINTER(Blob)]
         unprotect.restype = w.BOOL
         if not unprotect(c.byref(source), None, None, None, None, 1, c.byref(output)):
-            raise RuntimeError('当前 Windows 用户无法解锁内测签名')
+            raise RuntimeError('当前 Windows 用户无法解锁签名凭据')
         try:
             password = c.string_at(output.data, output.size)
         finally:
             c.memset(output.data, 0, output.size)
             c.windll.kernel32.LocalFree(c.c_void_p(output.data))
     if not password or b'\n' in password or b'\r' in password:
-        raise ValueError('内测签名口令无效')
+        raise ValueError('签名口令无效')
     return password
 
 
-def check_preview_key(jdk, keystore, password):
+def check_signing_key(jdk, keystore, password, alias, expected):
     result = subprocess.run([jdk / 'bin/keytool.exe', '-J-Duser.language=en', '-J-Duser.country=US',
-                             '-list', '-v', '-storetype', 'PKCS12', '-keystore', keystore, '-alias', 'rph-preview'],
+                             '-list', '-v', '-storetype', 'PKCS12', '-keystore', keystore, '-alias', alias],
                             input=password + b'\n', capture_output=True, check=True)
     fingerprint = re.search(rb'SHA256:\s*([A-Fa-f0-9:]+)', result.stdout)
     if (b'PrivateKeyEntry' not in result.stdout or not fingerprint or
-            fingerprint[1].replace(b':', b'').upper() != PREVIEW_SHA256.encode()):
-        raise ValueError('内测签名身份不匹配')
+            fingerprint[1].replace(b':', b'').upper() != expected.encode()):
+        raise ValueError('签名身份不匹配')
 
 
 def apk_version(tools, apk):
@@ -71,12 +76,16 @@ def apk_version(tools, apk):
     return int(match[1])
 
 
-def verify_preview_apk(jdk, tools, apk):
+def verify_certificate(jdk, tools, apk, expected):
     report = subprocess.check_output([jdk / 'bin/java.exe', '-jar', tools / 'lib/apksigner.jar',
                                       'verify', '--print-certs', apk])
     signers = re.findall(rb'certificate SHA-256 digest: ([a-fA-F0-9]+)', report)
-    if [digest.upper() for digest in signers] != [PREVIEW_SHA256.encode()]:
-        raise ValueError('APK 并非本项目专用内测签名')
+    if [digest.upper() for digest in signers] != [expected.encode()]:
+        raise ValueError('APK 签名与本渠道不一致')
+
+
+def verify_preview_apk(jdk, tools, apk):
+    verify_certificate(jdk, tools, apk, PREVIEW_SHA256)
     return apk_version(tools, apk)
 
 
@@ -89,6 +98,67 @@ def check_version(code, previous):
         raise ValueError('前包版本早于首版内测')
     if previous is not None and code <= previous:
         raise ValueError('内测版本号必须高于上一版')
+
+
+def public_options(args):
+    if not args.public_id:
+        if args.public_release or args.public_cert_sha256 is not None or args.previous_public:
+            raise ValueError('公开签名参数必须配合 --public-id')
+        return
+    if not args.build_v27 or not args.release_head or args.dry_run or args.apk_name is not None:
+        raise ValueError('--public-id 需要 --build-v27 --release-head，使用固定输出文件名')
+    if not (args.unsigned or args.public_release):
+        raise ValueError('--public-id 只允许 --unsigned 或 --public-release')
+    if args.version_code is None or not 1 <= args.version_code <= 2100000000:
+        raise ValueError('请指定有效的 --version-code')
+    if not re.fullmatch(r'[0-9][a-zA-Z0-9.+_-]*', args.version_name or ''):
+        raise ValueError('请指定以数字开头的公开版本名 --version-name')
+    if args.unsigned:
+        if args.public_cert_sha256 is not None or args.previous_public:
+            raise ValueError('未签候选不接收签名或前包参数')
+        return
+    if not re.fullmatch('[0-9A-Fa-f]{64}', args.public_cert_sha256 or ''):
+        raise ValueError('请提供已独立核定的公开证书指纹 --public-cert-sha256')
+    args.public_cert_sha256 = args.public_cert_sha256.upper()
+    if args.public_cert_sha256 == PREVIEW_SHA256:
+        raise ValueError('公开版不能使用内测证书')
+    if (args.version_code == 1) != (args.previous_public is None):
+        raise ValueError('首次公开版使用 1；升级必须提供 --previous-public')
+
+
+def public_manifest(source):
+    # Only the application ID changes. Component and generated R names stay in the Java package.
+    ElementTree.register_namespace('android', 'http://schemas.android.com/apk/res/android')
+    tree = ElementTree.parse(source)
+    manifest = tree.getroot()
+    if manifest.get('package') != JAVA_PACKAGE:
+        raise ValueError('原生清单与 Java 包不一致')
+    manifest.set('package', PUBLIC_ID)
+    name = '{http://schemas.android.com/apk/res/android}name'
+    for tag, cls in [('activity', 'FullAppActivity'), ('service', 'TurnKeepAliveService')]:
+        component = manifest.find('application/' + tag)
+        if component is None or component.get(name) != '.' + cls:
+            raise ValueError('原生组件声明已变化：' + cls)
+        component.set(name, JAVA_PACKAGE + '.' + cls)
+    return tree
+
+
+def public_version(tools, apk, version_name=None):
+    info = subprocess.check_output([tools / 'aapt2.exe', 'dump', 'badging', apk.name], cwd=apk.parent)
+    package = re.search(rb"^package: name='([^']+)' versionCode='([0-9]+)' versionName='([^']*)'", info, re.M)
+    launch = re.search(rb"^launchable-activity: name='([^']+)'", info, re.M)
+    if (not package or package[1] != PUBLIC_ID.encode() or not launch or
+            launch[1] != (JAVA_PACKAGE + '.FullAppActivity').encode() or
+            (version_name is not None and package[3] != version_name.encode())):
+        raise ValueError('公开 APK 包名、版本或启动入口不符')
+    return int(package[2])
+
+
+def check_public_predecessor(jdk, tools, args):
+    if args.previous_public:
+        verify_certificate(jdk, tools, args.previous_public, args.public_cert_sha256)
+        if not 1 <= public_version(tools, args.previous_public) < args.version_code:
+            raise ValueError('公开版本号必须高于上次发布的公开 APK')
 
 
 def debug_keystore(jdk, override, home=None):
@@ -280,16 +350,25 @@ def main():
     signing = parser.add_mutually_exclusive_group()
     signing.add_argument('--unsigned', action='store_true', help='完成 APK 组装及独立回读，不访问任何签名凭据')
     parser.add_argument('--release-head', help='双端固定同一当前 Git 提交，使用已提交客户端与后端')
+    parser.add_argument('--public-id', action='store_true', help='使用独立的公开版应用 ID')
+    signing.add_argument('--public-release', action='store_true', help='仅以专用公开证书签名 v27')
+    parser.add_argument('--public-cert-sha256', help='独立核定的公开版证书指纹，64 位十六进制')
+    parser.add_argument('--previous-public', type=Path, help='升级用的上次已发布公开 APK')
     signing.add_argument('--preview', action='store_true', help='专用 Private Preview 签名，仅允许同次构建 v27')
     parser.add_argument('--backend-head', help='仅 v27 干跑：按当前完整 Git HEAD 取未提交后端文件的原文')
     parser.add_argument('--previous-preview', type=Path, help='上次发出的内测 APK，升级时校验签名和版本')
     parser.add_argument('--dry-run', action='store_true', help='核验构建输入、证书和载荷，不组装签名 APK')
     signing.add_argument('--debug-keystore', type=Path, help='指定已有调试签名；默认复用探针或 Android 用户调试签名，缺失则生成')
-    parser.add_argument('--version-code', type=int, default=1)
-    parser.add_argument('--version-name', type=str, default='0.2-full-app')
+    parser.add_argument('--version-code', type=int)
+    parser.add_argument('--version-name')
     parser.add_argument('--apk-name', type=str)
     args = parser.parse_args()
     try:
+        public_options(args)
+        if args.version_code is None:
+            args.version_code = 1
+        if args.version_name is None:
+            args.version_name = '0.2-full-app'
         opening_files(args.opening_media_dir, args.build_v27)
     except ValueError as error:
         parser.error(str(error))
@@ -311,22 +390,25 @@ def main():
     android = sdk / 'platforms/android-34/android.jar'
     if args.previous_preview and not args.preview:
         parser.error('--previous-preview 需要 --preview')
-    if args.unsigned:
+    if args.unsigned or args.public_release:
         os.environ.pop('RPH_PREVIEW_STORE_PASSWORD', None)
+        if args.public_release:
+            check_public_predecessor(jdk, tools, args)
     elif args.preview:
         if not args.build_v27:
             parser.error('--preview 只允许 --build-v27')
-        password = preview_password()
+        password = signing_password()
         keystore, alias = SIGNING / 'rph-preview.keystore', 'rph-preview'
         previous = verify_preview_apk(jdk, tools, args.previous_preview) if args.previous_preview else None
         check_version(args.version_code, previous)
-        check_preview_key(jdk, keystore, password)
+        check_signing_key(jdk, keystore, password, alias, PREVIEW_SHA256)
     else:
         os.environ.pop('RPH_PREVIEW_STORE_PASSWORD', None)
         password, alias = b'android', 'androiddebugkey'
         if not args.dry_run or args.debug_keystore is not None:
             keystore = debug_keystore(jdk, args.debug_keystore)
-    apk_name = args.apk_name or ('rph-private-preview.apk' if args.preview else 'rph-android-full-app-debug.apk')
+    default_name = 'rph-private-preview.apk' if args.preview else 'rph-android-full-app-debug.apk'
+    apk_name = PUBLIC_APK if args.public_id else args.apk_name or default_name
     if Path(apk_name).name != apk_name or not apk_name.lower().endswith('.apk') or apk_name.lower() in ('unsigned.apk', 'aligned.apk'):
         parser.error('--apk-name 必须为独立 APK 文件名')
     try:
@@ -364,7 +446,10 @@ def main():
         resources = out / 'res-input'
         shutil.copytree(app / 'res', resources)
         manifest = out / 'AndroidManifest.xml'
-        shutil.copyfile(app / 'AndroidManifest.xml', manifest)
+        if args.public_id:
+            public_manifest(app / 'AndroidManifest.xml').write(manifest, encoding='utf-8', xml_declaration=True)
+        else:
+            shutil.copyfile(app / 'AndroidManifest.xml', manifest)
         generated = out / 'generated'
         generated.mkdir()
         run(tools / 'aapt2.exe', 'compile', '--dir', resources, '-o', out / 'resources.zip')
@@ -372,6 +457,7 @@ def main():
             '--manifest', manifest, '--min-sdk-version', '29',
             '--target-sdk-version', '34', '--version-code', str(args.version_code),
             '--version-name', args.version_name,
+            *(['--custom-package', JAVA_PACKAGE] if args.public_id else []),
             '--java', generated, out / 'resources.zip')
         run(jdk / 'bin/javac.exe', '-encoding', 'UTF-8', '-source', '8', '-target', '8',
             '-bootclasspath', os.pathsep.join([str(tools / 'core-lambda-stubs.jar'), str(android)]),
@@ -405,18 +491,34 @@ def main():
             if actual != args.release_head:
                 raise ValueError('组装中 HEAD 已变化，不接受混版候选')
             subprocess.run(['git', 'diff', '--quiet', args.release_head, '--', '.'], cwd=app, check=True)
-        if args.unsigned:
+        if args.public_id and public_version(tools, out / 'aligned.apk', args.version_name) != args.version_code:
+            raise ValueError('公开版未签候选版本号不一致')
+        if args.unsigned or args.public_release:
             verify_v27(out / 'aligned.apk', out, libraries, args.opening_media_dir)
+        if args.unsigned:
             run(tools / 'aapt2.exe', 'dump', 'badging', out / 'aligned.apk')
             log.write('Unsigned v27 readback: full payload, client, license and ARM64 inventory verified\n')
             print(f'Unsigned APK checked: {out / "aligned.apk"}; not installable')
             return
+        if args.public_release:
+            # Do not unlock the long-term key until all checks on the actual input to signing pass.
+            keystore, alias = SIGNING / 'rph-public.keystore', 'rph-public'
+            for path in [keystore, SIGNING / 'rph-public.password.dpapi']:
+                real = path.resolve(strict=True)
+                if real.is_relative_to(app.parents[2]) or real.parent != SIGNING or not real.is_file():
+                    raise ValueError('公开签名文件必须位于仓外专用签名目录')
+            password = signing_password(public=True)
+            check_signing_key(jdk, keystore, password, alias, args.public_cert_sha256)
         apk = out / apk_name
         run(jdk / 'bin/java.exe', '-jar', tools / 'lib/apksigner.jar', 'sign',
             '--ks', keystore, '--ks-pass', 'stdin', '--key-pass', 'stdin',
             '--ks-key-alias', alias, '--v4-signing-enabled', 'false',
             '--out', apk, out / 'aligned.apk', stdin=(password + b'\n') * 2)
-        if args.preview:
+        if args.public_release:
+            verify_certificate(jdk, tools, apk, args.public_cert_sha256)
+            if public_version(tools, apk, args.version_name) != args.version_code:
+                raise ValueError('公开版签名后版本号不一致')
+        elif args.preview:
             if verify_preview_apk(jdk, tools, apk) != args.version_code:
                 raise ValueError('签名后版本号不一致')
         else:

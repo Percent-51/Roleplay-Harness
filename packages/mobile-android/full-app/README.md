@@ -23,6 +23,25 @@ python packages/mobile-android/full-app/build.py --build-v27 --out "$env:RPH_STO
 
 并发修改后端时，给 `--build-v27 --dry-run` 追加 `--backend-head (git rev-parse HEAD)`。仅干跑支持：装配器对 `packages/` 下在改的后端模块与说明文件从该提交取原文，不改工作树。客户端、原生壳和装配器本身须保持已提交状态。若 HEAD 变化、受影响路径集合变化或进入载荷的替换文件与该版本字节不符，预检失败。此选项不替代发行前净仓核验。
 
+### Android 公开渠道（独立安装）
+
+公开版使用 `io.github.percent51.roleplayharness`，与内测的 `io.github.rph.androidfull` 并存。两者显示名称均为 Roleplay Harness，应用数据互不共享。不要卸载旧应用来解决签名冲突；先在原应用备份，在新应用验证恢复效果。公开版只在构建目录修改清单，保留 Java 组件的完整类名与资源命名空间。
+
+从已提交的源码根构建公开 ID 的**未签候选**：
+
+```powershell
+if (!$env:RPH_STORAGE_ROOT) { $env:RPH_STORAGE_ROOT = Join-Path $HOME RPH-Storage }
+python packages/mobile-android/full-app/build.py --build-v27 --release-head (git rev-parse HEAD) --public-id --unsigned --version-code 1 --version-name 0.1.2 --out "$env:RPH_STORAGE_ROOT/builds/public-android-unsigned-1"
+```
+
+此命令核验包名、入口、版本和载荷，结果 `aligned.apk` 不能安装或发布。仅传 `--unsigned` 不改变原包名。公开 ID 只允许未签检查或专用签名，不会回退到内测或调试签名。
+
+正式签发由持有发布权限的维护者在受保护的 Windows 环境完成：
+
+1. 在仓外 `<RPH_STORAGE_ROOT>/signing/` 单独保管 `rph-public.keystore`（PKCS12，别名 `rph-public`）和 `rph-public.password.dpapi`（当前 Windows 用户的 DPAPI 密文，库和私钥同口令）。限制访问，另做可恢复的离机备份。除当前 Windows 用户外不可依赖这份 DPAPI 密文；构建工具不会创建或更换签名。
+2. 从已独立确认的发布记录取得公开签名证书的 SHA-256 指纹。使用上面的参数，把 `--unsigned` 换成 `--public-release --public-cert-sha256 <64位十六进制指纹>`，并使用全新的输出目录。不要从待发布的包反推预期指纹。命令行不接受口令；不在仓库、构建记录或发行附件内放入签名材料。
+3. 首次公开版 `--version-code 1`；升级必须传 `--previous-public <上次发出的公开 APK>`，使用相同应用 ID、相同签名和更大的版本号，同时更新 `--version-name`。与内测独立编号。签名前核实密钥证书及前包，签名后重新核对证书、应用身份与全部载荷。只发布已验证的 `RoleplayHarness-Android-arm64.apk`，不上传中间件。发布前还需验证首装、冷启动与保档升级。
+
 ### Private Preview 内测签名
 
 首版 IP1 使用 `--build-v27 --preview --version-code 30`，与旧调试包不同签，不能直接覆盖调试包。先备份数据。后续每版传 `--previous-preview <上次发出的 APK>` 和更大的 `--version-code`；构建器核验前包签名、包名和版本，再核验新包。不同签名、重复版本、未指定签名供件均拒绝发布为内测版。默认不带 `--preview` 仍走调试构建。

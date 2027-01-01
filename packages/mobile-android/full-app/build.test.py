@@ -1,4 +1,5 @@
 import runpy
+from argparse import Namespace
 import unittest
 from pathlib import Path, PureWindowsPath
 from unittest.mock import patch
@@ -95,6 +96,58 @@ class PrivatePreview(unittest.TestCase):
                 build['debug_keystore'](None, override)
             override.touch()
             self.assertEqual(build['debug_keystore'](None, override), override.resolve())
+
+
+class PublicChannel(unittest.TestCase):
+    # Only non-secret metadata is exercised here. These tests never create or access a key.
+    def options(self, **fields):
+        args = Namespace(public_id=True, unsigned=False, public_release=True,
+                         public_cert_sha256='ab' * 32, previous_public=None,
+                         build_v27=True, release_head='1' * 40, apk_name=None,
+                         dry_run=False, version_code=1, version_name='0.1.2')
+        vars(args).update(fields)
+        build['public_options'](args)
+        return args
+
+    def test_channel_selection(self):
+        self.options()
+        self.options(unsigned=True, public_release=False, public_cert_sha256=None)
+        self.options(version_code=2, previous_public=Path('previous.apk'))
+        for fields in [dict(public_id=False), dict(build_v27=False), dict(release_head=None),
+                       dict(public_release=False), dict(dry_run=True), dict(apk_name='other.apk'),
+                       dict(version_name=None), dict(version_code=0), dict(version_code=2),
+                       dict(previous_public=Path('previous.apk')), dict(public_cert_sha256=None),
+                       dict(public_cert_sha256=build['PREVIEW_SHA256'].lower()),
+                       dict(unsigned=True, public_release=False)]:
+            with self.subTest(fields=fields), self.assertRaises(ValueError):
+                self.options(**fields)
+
+    def test_components_keep_java_package(self):
+        tree = build['public_manifest'](Path(__file__).with_name('AndroidManifest.xml'))
+        self.assertEqual(tree.getroot().get('package'), 'io.github.percent51.roleplayharness')
+        android = '{http://schemas.android.com/apk/res/android}'
+        app = tree.find('application')
+        self.assertEqual(app.get(android + 'label'), 'Roleplay Harness')
+        self.assertEqual(app.find('activity').get(android + 'name'), 'io.github.rph.androidfull.FullAppActivity')
+        self.assertEqual(app.find('service').get(android + 'name'), 'io.github.rph.androidfull.TurnKeepAliveService')
+        self.assertEqual(app.find('service').get(android + 'exported'), 'false')
+
+    def test_signed_public_upgrade(self):
+        args = self.options(version_code=2, previous_public=Path('previous.apk'))
+        check = build['check_public_predecessor']
+        signed = b'Signer #1 certificate SHA-256 digest: ' + args.public_cert_sha256.encode() + b'\n'
+        manifest = (b"package: name='io.github.percent51.roleplayharness' versionCode='1' versionName='0.1.2'\n"
+                    b"launchable-activity: name='io.github.rph.androidfull.FullAppActivity' label='Roleplay Harness'\n")
+        with patch('subprocess.check_output', side_effect=[signed, manifest]):
+            check(Path('jdk'), Path('tools'), args)
+        for reports in [[signed + signed], [signed.replace(b'AB', b'CD')],
+                        [signed, manifest.replace(b'percent51.roleplayharness', b'rph.androidfull')],
+                        [signed, manifest.replace(b'FullAppActivity', b'OtherActivity')],
+                        [signed, manifest.replace(b"versionCode='1'", b"versionCode='2'")]]:
+            with self.assertRaises(ValueError), patch('subprocess.check_output', side_effect=reports):
+                check(Path('jdk'), Path('tools'), args)
+        with patch('subprocess.check_output', return_value=manifest), self.assertRaises(ValueError):
+            build['public_version'](Path('tools'), Path('current.apk'), '0.1.3')
 
 
 if __name__ == '__main__':
