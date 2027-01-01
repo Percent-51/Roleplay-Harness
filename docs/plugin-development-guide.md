@@ -94,14 +94,14 @@ node tools/local-plugins.mjs --directory $dir variables '{"scene-variables":{"sc
 
 `providers["scene-variables"].scene` 应为 `渡口`。不传场景时才得到 `未命名场景`。`namespaces` 默认只有插件 ID；确需其他空间时，在清单中列出完整的非空数组并让用户重新授权。只有变量提供者回调执行期间可以调用 `read()`，不需要读取时删掉 `variables.read`，也别调用它。
 
-## 一条命令验证四份样板
+## 从公开样板开始验证
 
-仓库根目录执行 `node --test tests/local-plugins/zip-examples.test.mjs`。需要 Node.js 24，另用 Python 3 标准库打包（Windows 使用 `py -3`，其他系统使用 `python3`）。每个样板从空目录复制两份源文件，打 ZIP、安装、核对权限、启用、实际调用、停用、确认效果消失、卸载并比对归档。测试使用独立临时目录，结束自动清理。
+[打开样板目录](../packages/local-plugins/examples/)，先对照每个样板的 `plugin.json` 和 `index.js`。按[命令行示例](#用命令行看清空格变化)先验证消息处理：同一条输入，启用后去掉尾部空格，停用后保留。再按上面的变量示例换一个场景名，检查返回值是否跟着变化。
 
 | 样板 | 启用后应看到的结果 |
 |---|---|
 | `tidy-message` | 去除消息尾空格，其余字段保留 |
-| `scene-variables` | 从自己的命名空间读到「桥头」 |
+| `scene-variables` | 从自己的命名空间读到输入的场景名，例如「渡口」 |
 | `scene-audio` | 「推开门，午后阳光洒在桌上」选中日常配乐和开门音效 ID，不启动播放器 |
 | `image-prompt-anime` | 生成含「船已靠岸」和「船主」的提示词，只返回文本 |
 

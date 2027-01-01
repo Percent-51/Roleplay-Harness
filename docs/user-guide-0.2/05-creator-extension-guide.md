@@ -1,6 +1,6 @@
-# 创作者扩展：自定义 UI、群聊包与开放运行系统
+# 创作者扩展：给作品加一个状态栏
 
-制作自定义 UI 从 `inline_card / hud / panel_stage` 声明开始；制作多房间群聊扩展包用 `social-chat-pack/v1`；新增运行系统先接原生身份和状态接口，再研究开放扩展插槽。
+想在对话旁显示当前位置？可以从下面的「旅程状态」开始。先让卡片显示出来，再把它接到作品已经公开的状态。只改排版和文字，不需要让作品运行脚本。
 
 ## 统一作品卡头与 PNG / JSON / CHARX / ZIP 封装
 
@@ -38,35 +38,8 @@
 
 作者脚本、动作引用、外部资源和不安全标签会进入适配事项。先完成逐卡能力审核，不在 HTML 里嵌认证信息或父页面访问逻辑。正文显示正则与提示词正则应分开；流式显示传完整累计文本，让显示管线暂存半截内部标签。CSS 随内容进入隔离沙箱，不插入宿主全局样式。
 
-## 群聊扩展包（social-chat-pack/v1）：用成员与可见范围防串戏
+## 状态栏和插件怎么选？
 
-除现役三大引擎外，仓内也保留多房间群聊扩展包协议（实验/扩展用途，当前主界面不作为默认主引擎展示）。最小群聊包示例，`schemaVersion` 必须为 `social-chat-pack/v1`：
-
-```json
-{
-  "schemaVersion": "social-chat-pack/v1",
-  "id": "campus-demo",
-  "title": "午后社团群",
-  "worldSummary": "社团成员准备周末展览。",
-  "player": { "id": "player", "name": "新成员" },
-  "characters": [
-    { "id": "lin", "name": "林舟", "bio": "负责布展", "persona": "耐心务实", "speechStyle": "短句，先确认细节" }
-  ],
-  "rooms": [
-    { "id": "club", "name": "展览筹备群", "kind": "group", "memberIds": ["player", "lin"] }
-  ],
-  "initialMessages": []
-}
-```
-
-房间类型为 `group / dm / feed`；私聊 `dm` 必须有两位成员，规范化器会补齐玩家与角色的缺省私聊。成员 ID 必须存在，初始消息的发送者要属于对应房间。写私密设定时显式指定可见人物，不把全量聊天、其他房间秘密或上帝视角数据送给普通人物。
-
-用独立作品和会话测试群聊包，检查群消息、私聊与撤回后的不同读者视角，再连接模型端口；包能解析不代表多轮玩法已验证。
-
-## 开放运行系统与插件研究入口
-
-三大内置引擎之外仍保留开放扩展插槽。研究新系统时，从仓库公开契约入口 `packages/runtime-adapters/`、`packages/agent-tavern-runtime/`、`packages/cooperative-rp-runtime/`、`packages/social-chat-runtime/pack.mjs` 和 `packages/client/runtime-shell/custom-ui/` 了解身份、状态、动作与表面协议；它们是开发入口，不是玩家设置里的任意脚本加载按钮。
-
-新适配器应保留自己的作品、会话、分支身份，明确打开、读取、提交、取消、关闭及导出路径。插件只能消费受权公开状态和已声明动作；是否随包启用由装配决定。先在独立测试中验证权限、持久化与关闭恢复，再提供可用入口，不要求玩家改系统文件来绕过授权。
+只想展示这部作品的地点、人物或物品，优先用上面的 UI 声明。想让多部作品都能使用同一项功能，例如整理消息末尾的空格，可以从[本地插件开发指南](../plugin-development-guide.md)的两个文件开始。先用自己的示例确认读取和写入范围，再决定是否启用。
 
 相关：[引擎选择](02-runtimes-overview.md) · [工坊草稿许可](03-import-and-workshop-agents.md) · [UI 授权与备份](04-memory-ui-and-backup.md)

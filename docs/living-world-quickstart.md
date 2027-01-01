@@ -1,4 +1,6 @@
-# 新手三步：先让一轮发生
+# 旧版固定团队示例：运行一轮对话
+
+这份示例供维护旧版作品的开发者使用。要在客户端游玩新版活世界，请看[开场与存档](user-guide-0.2/02-runtimes-overview.md)。
 
 从一个场景、两个人、三件待办事开始。先读[值班室的作品文件](../packages/cooperative-rp-runtime/works/minimal-start/work.json)，看看许宁原本准备先做哪件事。第二步用固定示例观察她如何改计划，再校验你自己的作品。
 
