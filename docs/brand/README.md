@@ -1,8 +1,18 @@
-# Roleplay Harness 品牌标识
+# Roleplay Harness 与小堡
+
+<p align="center">
+  <img src="home/rph.png" width="450" alt="海景琉璃字标，小堡站在通向海上城堡的小路前">
+</p>
 
 **RPH 现行主标是 D12.1 海景琉璃横排字标。** 三个字母共用一片海天。小堡站在 P 里，脚下的小路穿过海面，通往 H 里的城堡。
 
-[查看 D12.1 透明底原图](https://github.com/Percent-51/Percent-51/blob/ee1561867fe5d6b335c52b2f79e0a00b5a4b7ae7/RPH-D12.1.png)
+<p align="center">
+  <img src="home/xiaobao.png" width="150" alt="小堡在笔记本上写字">
+  &nbsp;&nbsp;&nbsp;
+  <img src="home/xiaobao-milk-tea.png" width="150" alt="小堡捧着奶茶">
+</p>
+
+[主标原图](home/rph.png) · [小堡记笔记](home/xiaobao.png) · [小堡喝奶茶](home/xiaobao-milk-tea.png)
 
 ## 介绍 RPH 时
 

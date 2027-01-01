@@ -4,34 +4,41 @@
 
 <h1 align="center">Roleplay Harness</h1>
 
-<p align="center"><strong>面向角色扮演与互动创作的开源 Agent Harness</strong></p>
+<p align="center"><strong>为长期互动世界而做的开源 Agent Harness</strong></p>
 <p align="center">
-  <a href="https://github.com/Percent-51/Roleplay-Harness/releases">版本发布</a> ·
-  <a href="docs/user-guide-0.2/01-quickstart.md">开始游玩</a> ·
-  <a href="docs/user-guide-0.2/03-import-and-workshop-agents.md">创作工坊</a> ·
-  <a href="docs/plugin-development-guide.md">开发插件</a> ·
-  <a href="docs/public/CONTRIBUTING.md">加入我们</a>
+  <a href="https://github.com/Percent-51/Roleplay-Harness/releases">下载与版本</a> ·
+  <a href="#运行一个离线示例">跑一个示例</a> ·
+  <a href="docs/user-guide-0.2/01-quickstart.md">客户端入门</a> ·
+  <a href="docs/public/CONTRIBUTING.md">加入开发</a> ·
+  <a href="docs/public/CONTRIBUTING.md#合作与投资">合作与投资</a> ·
+  <a href="#支持-rph">赞助</a>
 </p>
 
-两个人约好明早在东门见。临走前，其中一人回头说：“还是去西边那家茶铺吧。”
+**当 AI 能自己查资料、做决定，下一步就是让它在一个持续变化的世界里行动。**
 
-**谁听见了？谁答应了？到了明早，谁会去哪儿？**
+在 Roleplay Harness（RPH）里，作者可以写下世界的规则，把接下来怎么办留给 Agent。主笔遇到疑点可以自己翻书，人物能根据各自的经历决定是否赴约。引擎负责区分谁知道什么、哪件事真的发生了，以及哪些变化要留在这份存档里。
 
-我们做 RPH，是想让 AI 有能力自己查清这些事，也有余地决定故事往哪里走。人物可以误会、犹豫、临时变卦。程序要分得清谁在场、谁听到了哪句话、约定有没有改变，以及这段经历属于哪一份存档。
+我们把角色扮演作为检验这套架构的地方。一次精彩的回答很快就能看见；一个选择的分量，往往要等你离开、回来，甚至换一条分支再走一遍，才能看清。
 
-RPH 在本地运行，把游玩、创作和扩展放在同一个客户端里。你可以带着熟悉的角色卡来，和 Agent 一起改出新的玩法，也可以深入引擎，决定 AI 如何查阅资料、组织记忆和使用工具。
+RPH 在 **Windows 和 Android** 本地运行，把[引擎 DIY](#引擎-diy)、[创作工坊](docs/user-guide-0.2/03-import-and-workshop-agents.md)和[插件开发](docs/plugin-development-guide.md)放在一起。当前公开的是[双端源码](https://github.com/Percent-51/Roleplay-Harness/releases/tag/v0.1.1)。自行构建：[Windows](tools/public-source-export/README.md#在其他开发机构建) · [Android](packages/mobile-android/full-app/README.md#构建-apk)。
 
-**Windows · Android**　[v0.1.1 源码预览](https://github.com/Percent-51/Roleplay-Harness/releases/tag/v0.1.1) 已开放双端源码。安装包另行发布。自行构建：[Windows](tools/public-source-export/README.md#在其他开发机构建) · [Android](packages/mobile-android/full-app/README.md#构建-apk)
+## 一句“好”，引擎怎么接？
 
-## 为什么要做 Harness？
+> 店主：明天原定九点在东门见。要不改到五点，南门？
+>
+> 玩家：好。
 
-模型越聪明，越值得把判断交给它。我们希望 Agent 能主动翻阅设定、追溯一件事的来龙去脉，在需要时找人核实，而不必让作者预先写好所有分支。为了让这种自由经得起长期游玩，RPH 把几件事交给了运行时：
+这句话很短，却能把长上下文、人物视角和状态更新三个问题一起摆上桌。
 
-- **决定谁能看到什么。** 在活世界里，玩家读到的叙述和一个角色亲耳听到的话可以不同。对同一件事，两个人可以有各自合理的看法。
-- **让 Agent 有书可查，有旧事可追。** 在 Agent-Tavern 里，主笔可以按需查世界书、翻看旧对话。长局中，近期情节留在眼前，早期细节可以回到原文核对。
-- **把叙事和状态分开处理。** “我打算付钱”和“我已经付了钱”会带来不同的后果。作品可以声明状态与规则，正文、结算、记忆分步处理。若只缺记忆，可以补写这一环，保留已经喜欢的那段对白。
+| 要解决的问题 | RPH 怎样处理 | 看实现 |
+| --- | --- | --- |
+| AI 要查什么？ | 在 AT 里，主笔可以主动查世界书、翻历史。工具把找到的原文交回当前对话，主笔接着写。 | [工具调用与续写](packages/agent-tavern-runtime/engine.mjs) |
+| 这声“好”指哪次提议？ | AT 结算在条件满足时能拿到本次采用稿确实读过的上一答。旧提议用来解释当下的回答，不会因此再执行一遍。 | [上下文与结算](packages/agent-tavern-runtime/LONG_SESSION.md) |
+| 没在场的人怎么办？ | 在活世界里，人物按自己亲历或后来听说的内容行动。听到改约、愿意赴约、来得及赶到，是三件不同的事。 | [人物经历](packages/cooperative-rp-runtime/lwn/preview.md) · [日程与路程](packages/cooperative-rp-runtime/lwn/calendar.md) |
 
-我们用真实模型连续游玩，观察角色怎样理解过去、玩家换一种说法后故事怎样继续；也用可重复的实验，只改变一个人的见闻或一次交接，追踪差异从哪一步开始。接下来，我们会继续打磨长局记忆、角色自主行动，以及中断后从原档接着玩的体验。
+我们用真实模型连续游玩，也做只改变一个条件的对照实验：同样一句话，只换掉收件人、上一份提议，或最后采用的回复。这样才能分清，差异出在模型的判断、它拿到的材料，还是程序保存的结果。
+
+**想一起做下去？** 我们正在寻找核心开发者、模型与内容合作团队，也欢迎看好这个方向的投资人。[看看可以一起验证什么，以及我们愿意分享哪些研发积累 →](docs/public/CONTRIBUTING.md#合作与投资)
 
 ## 三种引擎，三种出发点
 
@@ -47,7 +54,7 @@ RPH 在本地运行，把游玩、创作和扩展放在同一个客户端里。�
 
 人物有各自的见闻、打算和行动时间。你离开以后，有人可能照计划赴约，有人也可能改主意。我们正在探索如何让一个世界在玩家视线之外继续变化。可以从示范作品《末日边缘》的不同开场进入，体验同一个世界里的不同处境。[选择开场](docs/user-guide-0.2/02-runtimes-overview.md)
 
-## 引擎 DIY：你想把哪些事交给 AI？
+## 引擎 DIY
 
 喜欢亲手编排提示词，还是想让主笔遇到疑问时自己去查？不同作品可以有不同的答案。
 
@@ -67,7 +74,7 @@ RPH 在本地运行，把游玩、创作和扩展放在同一个客户端里。�
 
 用**通用助手**讨论构思、选择引擎、整理创作简报。打开具体作品后，**作品 Agent** 可以读稿、查阅只读参考卡，提出针对具体字段的修改。你可以逐次确认、分级确认，或允许它自动写入工作稿。
 
-在手动编辑器里逐字打磨，再开一局独立试玩：下午五点半赶到渡口，还能上船吗？满意后再采用新版。老存档要不要跟进，由你另行决定。
+拿自己写的 ST 卡试一次：在桌面工坊把主开场白里告示的时间从 **18:00** 改为 **17:00**，点「保存开场白」再「试玩草稿」。确认新告示后，采用时选「另建传统卡作品」。用新作开局看五点的告示，回到原档，六点的告示还在。至于五点半赶到的玩家能不能上船，留给你设计的规则和人物去回应。
 
 改编长文时，还可以选取有权使用的原文，逐段审阅提取的人物与事实，再确认哪些内容进入 ST 或 AT 工作稿。[从导入到试玩](docs/user-guide-0.2/03-import-and-workshop-agents.md)
 
@@ -79,10 +86,9 @@ RPH 在本地运行，把游玩、创作和扩展放在同一个客户端里。�
 
 RPH 软件免费。在线模型和部分插件需要另行配置，可能把所需内容发送到你选择的服务商并产生费用。启用前请核对权限和服务商计费规则。
 
-<details>
-<summary><strong>开发者入口：离线自检与源码导读</strong></summary>
+## 运行一个离线示例
 
-### 在本机试一试
+想先看看主笔怎样接到工具查回的资料？从[旧灯示例](tests/agent-tavern-runtime/engine.test.mjs#L66-L88)开始。无需安装客户端或配置模型密钥。
 
 建议使用 Node.js 24.20.0。确保系统临时目录可写，在源码根目录运行：
 
@@ -92,7 +98,8 @@ node tools/self-check.mjs
 
 看到七组全部 `PASS`，就跑完了[随源码提供的离线测试](tools/public-source-export/README.md#offline-tests)。只需可写的系统临时目录，无需 Git、安装依赖或配置模型。自检不会启动客户端。根目录的 `npm test` 面向完整开发仓。
 
-### 读源码：这盏灯是谁留下的？
+<details>
+<summary><strong>沿着代码读一遍：这盏灯是谁留下的？</strong></summary>
 
 玩家只说：“我问灯的来历。”作者却早在世界书里写下了答案：“灯由前任守灯人留下。”
 
@@ -129,13 +136,16 @@ node --no-global-search-paths --test --test-isolation=none --test-name-pattern="
 
 ## 和我们一起做 RPH
 
+<img align="right" width="116" src="docs/brand/home/xiaobao-milk-tea.png" alt="小堡捧着奶茶，欢迎你加入 RPH">
+
 **我们会坚持让 RPH 免费、开源。** 我们希望玩家能自由选择怎么玩，作者能创造今天还没有的玩法，开发者也能把自己的想法带进这个生态，供更多人使用和改进。
 
-**参与共建。** 欢迎对 Agent 架构、长程记忆、多智能体协作、客户端体验和互动叙事感兴趣的伙伴。你可以从[贡献指南](docs/public/CONTRIBUTING.md)挑一个方向，也可以[告诉我们](https://github.com/Percent-51/Roleplay-Harness/issues/new)你最想解决的问题。我们尤其想认识愿意长期加入核心开发的伙伴。
+- **[加入核心开发](docs/public/CONTRIBUTING.md#加入核心开发)**：从一次查阅、一次改约，或者一个小插件开始，和我们一起把方法做成可以复用的工具。
+- **[技术合作与投资](docs/public/CONTRIBUTING.md#合作与投资)**：我们愿与深入共建的伙伴分享可交流的架构设计、模型实验、兼容性研究与长期游玩记录。
 
-**合作与投资。** 我们积累了引擎设计、模型实验、兼容性研究和长期游玩的实践资料。对有意深入共建的开发者、团队与投资机构，我们愿在尊重作品授权和用户隐私的前提下，分享可交流的研究记录、技术取舍与原型。欢迎[联系项目发起人](https://github.com/Percent-51)，或在 [Issues](https://github.com/Percent-51/Roleplay-Harness/issues/new) 留下可公开的合作方向。私密材料请勿公开提交。
+## 支持 RPH
 
-**支持 RPH。** 如果你喜欢这个项目，欢迎自愿赞助模型实验、研发和基础设施。两张收款码由项目发起人提供，点击可查看原图。赞助不涉及股权或投资回报。
+欢迎通过支付宝或微信自愿赞助模型实验、研发和基础设施。点击收款码可查看原图。赞助由项目发起人接收，不涉及股权或投资回报。
 
 <p align="center">
   <a href="docs/public/support/alipay.jpg"><img width="196" src="docs/public/support/alipay.jpg" alt="支付宝自愿赞助"></a>
