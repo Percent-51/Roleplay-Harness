@@ -1,15 +1,88 @@
-# Roleplay Harness（RPH）
+<p align="center">
+  <img src="docs/brand/home/rph.png" width="410" alt="RPH · 小堡沿着海岸，走向远处的城堡">
+</p>
 
-RPH 是一款在本地运行的 AI 角色扮演与创作平台。我们从熟悉的酒馆角色卡做起，想让作者写下的规矩派上用场，也给玩家留出选项之外的路。
+<h1 align="center">Roleplay Harness</h1>
 
-- **第一次读源码？** 从[一盏旧灯的例子](tests/agent-tavern-runtime/engine.test.mjs#L66-L88)开始。打开文件就能读，不需要安装客户端或配置模型。
-- **已经有客户端？** 跟着[第一次开玩](docs/user-guide-0.2/01-quickstart.md)导入一张熟悉的卡，先看开场，想接着聊时再配主模型。
+<p align="center"><strong>面向角色扮演与互动创作的开源 Agent Harness</strong></p>
+<p align="center">
+  <a href="https://github.com/Percent-51/Roleplay-Harness/releases">版本发布</a> ·
+  <a href="docs/user-guide-0.2/01-quickstart.md">开始游玩</a> ·
+  <a href="docs/user-guide-0.2/03-import-and-workshop-agents.md">创作工坊</a> ·
+  <a href="docs/plugin-development-guide.md">开发插件</a> ·
+  <a href="docs/public/CONTRIBUTING.md">加入我们</a>
+</p>
 
-**发布计划**：2027 年 1 月 1 日的 v0.1.1 是源码预览，1 月 3 日计划向社区介绍 v0.1.3。本次提供 [Windows 客户端源码](packages/client/v17-desktop-ui/)和 [Android 客户端源码](packages/client/v27-mobile-ui/)，另见 [Windows 构建说明](tools/public-source-export/README.md#在其他开发机构建)和 [Android 构建说明](packages/mobile-android/full-app/README.md#构建-apk)。安装包另行发布。源码里的包版本 `0.2.0`、接口 `rph-0.2` 和指南目录 `user-guide-0.2` 沿用内部版本号。
+两个人约好明早在东门见。临走前，其中一人回头说：“还是去西边那家茶铺吧。”
 
-[写在第一次开源之前](docs/public/first-letter.md) · [参与共建](docs/public/CONTRIBUTING.md) · [反馈模板](docs/public/feedback.md) · [品牌标识](docs/brand/README.md)
+**谁听见了？谁答应了？到了明早，谁会去哪儿？**
 
-## 在本机试一试
+我们做 RPH，是想让 AI 有能力自己查清这些事，也有余地决定故事往哪里走。人物可以误会、犹豫、临时变卦。程序要分得清谁在场、谁听到了哪句话、约定有没有改变，以及这段经历属于哪一份存档。
+
+RPH 在本地运行，把游玩、创作和扩展放在同一个客户端里。你可以带着熟悉的角色卡来，和 Agent 一起改出新的玩法，也可以深入引擎，决定 AI 如何查阅资料、组织记忆和使用工具。
+
+**Windows · Android**　[v0.1.1 源码预览](https://github.com/Percent-51/Roleplay-Harness/releases/tag/v0.1.1) 已开放双端源码。安装包另行发布。自行构建：[Windows](tools/public-source-export/README.md#在其他开发机构建) · [Android](packages/mobile-android/full-app/README.md#构建-apk)
+
+## 为什么要做 Harness？
+
+模型越聪明，越值得把判断交给它。我们希望 Agent 能主动翻阅设定、追溯一件事的来龙去脉，在需要时找人核实，而不必让作者预先写好所有分支。为了让这种自由经得起长期游玩，RPH 把几件事交给了运行时：
+
+- **决定谁能看到什么。** 在活世界里，玩家读到的叙述和一个角色亲耳听到的话可以不同。对同一件事，两个人可以有各自合理的看法。
+- **让 Agent 有书可查，有旧事可追。** 在 Agent-Tavern 里，主笔可以按需查世界书、翻看旧对话。长局中，近期情节留在眼前，早期细节可以回到原文核对。
+- **把叙事和状态分开处理。** “我打算付钱”和“我已经付了钱”会带来不同的后果。作品可以声明状态与规则，正文、结算、记忆分步处理。若只缺记忆，可以补写这一环，保留已经喜欢的那段对白。
+
+我们用真实模型连续游玩，观察角色怎样理解过去、玩家换一种说法后故事怎样继续；也用可重复的实验，只改变一个人的见闻或一次交接，追踪差异从哪一步开始。接下来，我们会继续打磨长局记忆、角色自主行动，以及中断后从原档接着玩的体验。
+
+## 三种引擎，三种出发点
+
+**SillyTavern · 从熟悉的作品开始**
+
+导入 PNG、JSON 或 CHARX，体验作者写下的人设、世界书、开场和卡内交互。遇到复杂作品，可以按卡管理脚本和界面权限。[了解导入与兼容](docs/user-guide-0.2/04-memory-ui-and-backup.md)
+
+**Agent-Tavern · 让主笔自己查资料（Beta）**
+
+在同一张卡上另开一个 AT 版本，保留原来的 ST 存档。试着追问一盏旧灯的来历，或者隔了很久再谈起当初的约定。主笔可以调用工具查阅线索，结合眼前的情境接着写。[阅读引擎设计](docs/agent-tavern-architecture.md)
+
+**Living-World · 人物也有自己的生活（技术预览）**
+
+人物有各自的见闻、打算和行动时间。你离开以后，有人可能照计划赴约，有人也可能改主意。我们正在探索如何让一个世界在玩家视线之外继续变化。可以从示范作品《末日边缘》的不同开场进入，体验同一个世界里的不同处境。[选择开场](docs/user-guide-0.2/02-runtimes-overview.md)
+
+## 引擎 DIY：你想把哪些事交给 AI？
+
+喜欢亲手编排提示词，还是想让主笔遇到疑问时自己去查？不同作品可以有不同的答案。
+
+| 想调什么 | 可以从哪里下手 |
+| --- | --- |
+| 原作的叙事节奏 | 在 ST 里编排角色资料、示例对话、历史与世界书的顺序，调整采样参数和上下文预算。 |
+| 长局里的记忆与写法 | 在 AT 里调整历史检索、记忆压缩、主笔文风，以及哪些决定要留给玩家。 |
+| 不同模型怎样配合 | 在 AT 里为主笔、状态结算、行动建议和摘要分别选模型，也可以沿用已有配置。 |
+
+[查看引擎指南](docs/user-guide-0.2/02-runtimes-overview.md) · [Windows 客户端源码](packages/client/v17-desktop-ui/) · [Android 客户端源码](packages/client/v27-mobile-ui/)
+
+## 创作工坊：和 Agent 一起把想法做成作品
+
+<img align="right" width="108" src="docs/brand/home/xiaobao.png" alt="正在记笔记的小堡，RPH 的实习档案管理员">
+
+> “把末班渡船从六点提前到五点。保留船工的性格和原来的开场，先让我看看要改哪几处。”
+
+用**通用助手**讨论构思、选择引擎、整理创作简报。打开具体作品后，**作品 Agent** 可以读稿、查阅只读参考卡，提出针对具体字段的修改。你可以逐次确认、分级确认，或允许它自动写入工作稿。
+
+在手动编辑器里逐字打磨，再开一局独立试玩：下午五点半赶到渡口，还能上船吗？满意后再采用新版。老存档要不要跟进，由你另行决定。
+
+改编长文时，还可以选取有权使用的原文，逐段审阅提取的人物与事实，再确认哪些内容进入 ST 或 AT 工作稿。[从导入到试玩](docs/user-guide-0.2/03-import-and-workshop-agents.md)
+
+## 插件：为作品接入新的能力
+
+- **阅读与氛围**　[分段翻译](packages/translation-plugin/)保留原文对照；[场景配乐与音效](packages/audio-scene-plugin/)可以按需点播；[剧情配图](packages/media-plugins/)把选中的场景画出来。
+- **资料与理解**　[识图辅助](packages/vision-bridge-plugin/)可以把图片转述给文本模型；[联网研究](packages/web-research-plugin/)按授权查找资料。
+- **调试与扩展**　通过[用量与上下文洞察](packages/context-insight-plugin/)了解模型用量。想做自己的工具，可以从[本地插件开发指南](docs/plugin-development-guide.md)里的消息整理示例开始，声明插件需要的权限。
+
+RPH 软件免费。在线模型和部分插件需要另行配置，可能把所需内容发送到你选择的服务商并产生费用。启用前请核对权限和服务商计费规则。
+
+<details>
+<summary><strong>开发者入口：离线自检与源码导读</strong></summary>
+
+### 在本机试一试
 
 建议使用 Node.js 24.20.0。确保系统临时目录可写，在源码根目录运行：
 
@@ -19,7 +92,7 @@ node tools/self-check.mjs
 
 看到七组全部 `PASS`，就跑完了[随源码提供的离线测试](tools/public-source-export/README.md#offline-tests)。只需可写的系统临时目录，无需 Git、安装依赖或配置模型。自检不会启动客户端。根目录的 `npm test` 面向完整开发仓。
 
-## 读源码：这盏灯是谁留下的？
+### 读源码：这盏灯是谁留下的？
 
 玩家只说：“我问灯的来历。”作者却早在世界书里写下了答案：“灯由前任守灯人留下。”
 
@@ -39,37 +112,41 @@ node --no-global-search-paths --test --test-isolation=none --test-name-pattern="
 
 看到「AT 工具查阅续轮」和 `pass 1`，就跑通了这个例子。示例存档保存在临时目录。
 
-## 再挑一个你关心的问题
+### 再挑一个你关心的问题
 
 - **迁入一段聊天，切换末条回复的候选稿时，数值跟着哪一稿走？** 看 [ST 聊天迁移](packages/compatibility/external-chat-migration/CONTRACT.md)中的“末楼换稿”。能恢复当前数值，不一定能从那一稿另开分支。
 - **店主说改到西窗，玩家只回了一个“好”，结算怎么理解？** 看 [AT 如何把上句交给结算](packages/agent-tavern-runtime/LONG_SESSION.md)，搜索 `previousReplyContext`。上句能帮助理解这个“好”，但不能单独证明已成交，也不能再扣一次钱。
 - **两个人约好分头去公园，为什么一个人还没到？** 看 [活世界的赴约时间](packages/cooperative-rp-runtime/lwn/calendar.md#明早是哪一天)。甲在 07:40 还亲眼看见排练厅熄灯，路上要走 15 分钟。到 07:55，他才有机会到达。乙没看见灯熄灭，得按自己的经历算。
 - **想找回旧开场，又想保住刚改好的世界书，怎么办？** 看 [工坊里程碑](packages/dsh-harness/CONTRACT.md#工坊里程碑续做与写入期体检)里的 `greetings`。在支持局部恢复的普通 ST 工作稿里，手机端选「只恢复开场白」并确认，主开场、备选和对应标题一起恢复，世界书留在当前版本。桌面端目前只提供整稿回滚。
 
-## 已有客户端：从一张熟悉的卡开始
-
-第一次玩传统角色卡，建议先用 SillyTavern（ST）看原作开场。留意作者设计的按钮：有的只填草稿，有的会直接发送或改变状态。想自己改措辞时，先看清按钮说明。
-
-| 你想做什么 | 从这里开始 |
-| --- | --- |
-| 配好主模型、导入第一张卡，或确认上次消息有没有发出 | [第一次开玩：配一个主模型，导入一张卡](docs/user-guide-0.2/01-quickstart.md) |
-| 保留 ST 原档，另试 AT 增强 Beta，或了解活世界技术预览 | [三大引擎与运行系统怎么选](docs/user-guide-0.2/02-runtimes-overview.md) |
-| 导入 PNG、JSON 或 CHARX，先看工坊建议再决定怎么改 | [开放角色卡导入与工坊草稿](docs/user-guide-0.2/03-import-and-workshop-agents.md) |
-| 查世界书、排查卡内按钮、备份或恢复进度 | [记忆、UI 权限与备份](docs/user-guide-0.2/04-memory-ui-and-backup.md) |
-| 给作品做状态栏，研究群聊包或接入新的运行系统 | [创作者扩展：自定义 UI、群聊包与开放运行系统](docs/user-guide-0.2/05-creator-extension-guide.md) |
-
-**费用与隐私**　RPH 软件免费。使用在线模型时，请求所需的对话和设定会发给你选择的服务商。一轮可能调用多次模型，能力探测、后台生成和状态补算也可能计费。请核对服务商账单，只在专用输入框填写密钥。发送结果不明时，先回到原档核对进度，别急着重发。
+</details>
 
 ## 哪个细节让你觉得和原作不一样？
 
-比如：“点了建议再取消，输入框里却多了一句话。”这样的描述就很有用。请告诉我们设备、软件版本、所用引擎、操作前后的变化，以及重新打开后能否继续。
+[提交反馈](docs/public/feedback.md)。比如：“点了建议再取消，输入框里却多了一句话。”这样的描述就很有用。请告诉我们设备、软件版本、所用引擎、操作前后的变化，以及重新打开后能否继续。
 
 客户端的[「反馈与建议」](docs/user-guide-0.2/01-quickstart.md#想找说明或反馈问题)可以整理反馈。生成本地反馈包不会自动发送。分享前请检查文字、日志、图片和图片元数据，移除密钥、身份信息与私人内容。无需公开整张卡或完整存档。
 
-## 承诺、许可与致谢
+## 和我们一起做 RPH
 
-**永远开源、永远公益、永久免费、永久非商用。**
+**我们会坚持让 RPH 免费、开源。** 我们希望玩家能自由选择怎么玩，作者能创造今天还没有的玩法，开发者也能把自己的想法带进这个生态，供更多人使用和改进。
 
-“永久非商用”是项目方对自身运营方式的承诺，不限制他人依适用许可证享有的商业使用权。项目源码请参阅 [GNU AGPL v3](LICENSE)；第三方组件请查阅[第三方许可与本项目使用边界](docs/third-party-licenses.md)及各模块随附的许可和声明。角色卡、插画、音频等作品请按各自授权使用。
+**参与共建。** 欢迎对 Agent 架构、长程记忆、多智能体协作、客户端体验和互动叙事感兴趣的伙伴。你可以从[贡献指南](docs/public/CONTRIBUTING.md)挑一个方向，也可以[告诉我们](https://github.com/Percent-51/Roleplay-Harness/issues/new)你最想解决的问题。我们尤其想认识愿意长期加入核心开发的伙伴。
+
+**合作与投资。** 我们积累了引擎设计、模型实验、兼容性研究和长期游玩的实践资料。对有意深入共建的开发者、团队与投资机构，我们愿在尊重作品授权和用户隐私的前提下，分享可交流的研究记录、技术取舍与原型。欢迎[联系项目发起人](https://github.com/Percent-51)，或在 [Issues](https://github.com/Percent-51/Roleplay-Harness/issues/new) 留下可公开的合作方向。私密材料请勿公开提交。
+
+**支持 RPH。** 如果你喜欢这个项目，欢迎自愿赞助模型实验、研发和基础设施。两张收款码由项目发起人提供，点击可查看原图。赞助不涉及股权或投资回报。
+
+<p align="center">
+  <a href="docs/public/support/alipay.jpg"><img width="196" src="docs/public/support/alipay.jpg" alt="支付宝自愿赞助"></a>
+  &nbsp;&nbsp;
+  <a href="docs/public/support/wechat.png"><img width="208" src="docs/public/support/wechat.png" alt="微信支付自愿赞助"></a>
+</p>
+
+[写在第一次开源之前](docs/public/first-letter.md) · [认识小堡和 RPH 标识](docs/brand/README.md)
+
+## 许可与致谢
+
+项目源码请参阅 [GNU AGPL v3](LICENSE)；第三方组件请查阅[第三方许可与本项目使用边界](docs/third-party-licenses.md)及各模块随附的许可和声明。角色卡、插画、音频等作品请按各自授权使用。
 
 感谢 [DeepSeek Harness](packages/agent-tavern-runtime/dsh-runtime/NOTICE.md)、[SillyTavern](packages/runtime-adapters/sillytavern/NOTICE.md)、[dsh-tavern](packages/agent-tavern-runtime/vendor/NOTICE.md)、[CicaTavern](packages/compatibility/st-compat/vendor/cica-injections/NOTICE.md) 等项目的作者与贡献者。点击项目名可查看相关模块的来源和使用说明。
